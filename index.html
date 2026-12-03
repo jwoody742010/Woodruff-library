@@ -399,25 +399,25 @@
                 <circle cx="155.5" cy="103.5" r="0.9" fill="#FDF8EE" stroke="none" />
                 <path d="M 150.5,107.5 Q 153,109.8 155.5,107.5" fill="none" stroke-width="1.3" />
               </g>
-            </g>
-          </svg>
+      <!-- Navigation Switcher & Cloud Sync Status -->
+      <div class="flex flex-wrap items-center gap-2.5 self-start md:self-auto">
+        <button id="cloud-sync-badge" type="button" onclick="openCloudSyncModal()"
+                title="Configure or view Cloud Sync status"
+                class="px-3 py-2 rounded-xl text-xs font-semibold transition cursor-pointer bg-forestMid/25 hover:bg-forestMid/45 border border-borderWarm/70 text-white flex items-center gap-2">
+          <span id="cloud-sync-dot" class="w-2 h-2 rounded-full bg-goldAccent animate-pulse"></span>
+          <span id="cloud-sync-label">Connecting Sync...</span>
         </button>
 
-        <h1 class="font-display text-2xl sm:text-3xl font-bold tracking-wide text-white lotr-text-shadow">
-          The Woodruff Library
-        </h1>
+        <nav class="flex items-center gap-2 bg-forestMid/20 p-1.5 rounded-xl border border-borderWarm/60">
+          <button id="nav-list-btn" onclick="switchView('list')" class="px-4 py-2 rounded-lg text-sm font-semibold transition cursor-pointer bg-goldAccent text-ink shadow-sm" style="text-shadow: none;">
+            Library Shelf
+          </button>
+          <button id="nav-blog-btn" onclick="switchView('blog')" class="px-4 py-2 rounded-lg text-sm font-semibold transition cursor-pointer text-white hover:text-goldAccent flex items-center gap-2">
+            <span>Journal Entries</span>
+            <span id="journal-count-badge" class="text-xs px-2 py-0.5 rounded-full bg-forest/25 border border-borderWarm/60 text-goldAccent font-bold">0</span>
+          </button>
+        </nav>
       </div>
-
-      <!-- Navigation Switcher -->
-      <nav class="flex items-center gap-2 bg-forestMid/20 p-1.5 rounded-xl border border-borderWarm/60 self-start md:self-auto">
-        <button id="nav-list-btn" onclick="switchView('list')" class="px-4 py-2 rounded-lg text-sm font-semibold transition cursor-pointer bg-goldAccent text-ink shadow-sm" style="text-shadow: none;">
-          Reading List
-        </button>
-        <button id="nav-blog-btn" onclick="switchView('blog')" class="px-4 py-2 rounded-lg text-sm font-semibold transition cursor-pointer text-white hover:text-goldAccent flex items-center gap-2">
-          <span>Journal Entries</span>
-          <span id="journal-count-badge" class="text-xs px-2 py-0.5 rounded-full bg-forest/25 border border-borderWarm/60 text-goldAccent font-bold">0</span>
-        </button>
-      </nav>
     </div>
   </header>
 
@@ -502,9 +502,12 @@
 
       <!-- Footer Export / Utility Strip -->
       <footer class="mt-8 bg-forest/18 backdrop-blur-[2px] border border-borderWarm/70 rounded-2xl px-5 py-4 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-white shadow-xl">
-        <p class="text-white font-medium">Your reading progress and journal notes are saved automatically in this browser.</p>
+        <p id="footer-sync-note" class="text-white font-medium">Your reading progress and journal notes are saved automatically.</p>
         <div class="flex flex-wrap items-center gap-2.5 shrink-0">
           <input type="file" id="custom-bg-input" accept="image/*" class="hidden" onchange="handleCustomBgUpload(event)" />
+          <button type="button" onclick="openCloudSyncModal()" class="px-3.5 py-2 rounded-lg bg-forestMid/20 border border-borderWarm/80 hover:border-goldAccent text-white font-semibold transition cursor-pointer">
+            Cloud Sync Settings
+          </button>
           <button type="button" onclick="document.getElementById('custom-bg-input').click()" class="px-3.5 py-2 rounded-lg bg-forestMid/20 border border-borderWarm/80 hover:border-goldAccent text-white font-semibold transition cursor-pointer">
             Set Background Image
           </button>
@@ -591,13 +594,78 @@
     </div>
   </div>
 
+  <!-- Cloud Sync Settings Modal -->
+  <div id="cloud-sync-modal" onclick="if(event.target === this) closeCloudSyncModal()" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4 overflow-y-auto">
+    <div class="bg-forest/90 backdrop-blur-md border-2 border-goldAccent rounded-2xl max-w-lg w-full p-6 shadow-2xl text-white my-8">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="font-display text-xl font-bold text-white">Automatic Cloud Sync</h3>
+        <button type="button" onclick="closeCloudSyncModal()" class="text-white/80 hover:text-goldAccent text-2xl font-bold px-2 cursor-pointer">&times;</button>
+      </div>
+      <p id="cloud-modal-status-desc" class="text-sm text-white/95 leading-relaxed mb-4">
+        Keep your checkmarks, quotes, and journal notes backed up in the cloud and synced across your phone and computer—even if you clear your browser cache.
+      </p>
+
+      <form onsubmit="saveCloudSyncSettings(event)" class="space-y-4">
+        <div>
+          <label for="sync-key-input" class="block text-xs font-display uppercase tracking-wider text-goldAccent font-bold mb-1.5">
+            Family Sync Key (Use the same key on all devices)
+          </label>
+          <input type="text" id="sync-key-input" required placeholder="woodruff-family-library" class="reflection-field" />
+        </div>
+
+        <div id="standalone-config-section">
+          <label for="firebase-config-textarea" class="block text-xs font-display uppercase tracking-wider text-goldAccent font-bold mb-1.5">
+            GitHub Pages Cloud Config (JSON or JS snippet)
+          </label>
+          <textarea id="firebase-config-textarea" rows="5"
+                    placeholder='Paste your web app config here (e.g. { "apiKey": "...", "authDomain": "...", "projectId": "..." })'
+                    class="reflection-field text-sm font-mono"></textarea>
+          <p class="text-xs text-white/85 mt-1.5 leading-relaxed">
+            To sync on GitHub Pages: create a free project at <span class="text-goldAccent font-semibold">console.firebase.google.com</span>, enable <span class="text-goldAccent font-semibold">Anonymous Sign-In</span> and <span class="text-goldAccent font-semibold">Firestore Database</span>, and paste your web app config above (or inside <code class="text-goldAccent">GITHUB_FIREBASE_CONFIG</code> in your HTML file).
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2.5 pt-3 border-t border-borderWarm/50">
+          <button type="button" onclick="forcePushCloudSync()" class="px-3.5 py-2 rounded-lg bg-forestMid/35 border border-borderWarm text-white text-xs font-semibold hover:border-goldAccent cursor-pointer">
+            Sync Now
+          </button>
+          <div class="flex items-center gap-2.5">
+            <button type="button" onclick="closeCloudSyncModal()" class="px-4 py-2 rounded-lg bg-forestMid/35 border border-borderWarm text-white text-sm font-semibold cursor-pointer">
+              Close
+            </button>
+            <button type="submit" class="px-5 py-2 rounded-lg bg-goldAccent text-ink text-sm font-bold hover:brightness-105 cursor-pointer" style="text-shadow: none;">
+              Save & Connect
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- Non-blocking Toast Notification -->
   <div id="toast-banner" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 bg-forest border-2 border-goldAccent text-white px-4 py-3 rounded-xl shadow-2xl text-sm font-semibold">
     <span class="w-2.5 h-2.5 rounded-full bg-goldAccent"></span>
     <span id="toast-message">Saved!</span>
   </div>
 
-  <script>
+  <script type="module">
+    import { initializeApp, getApps, deleteApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // =========================================================================
+    // 0. STANDALONE GITHUB PAGES CLOUD CONFIG (Optional: paste your config here
+    //    or paste it directly inside the app's "Cloud Sync Settings" button!)
+    // =========================================================================
+    const GITHUB_FIREBASE_CONFIG = {
+      apiKey: "",
+      authDomain: "",
+      projectId: "",
+      storageBucket: "",
+      messagingSenderId: "",
+      appId: ""
+    };
+
     // =========================================================================
     // 1. INITIAL BOOK CATALOG (41 Individual Titles, Series Expanded Line-by-Line)
     // =========================================================================
@@ -617,9 +685,9 @@
 
       // The Hobbit & The Lord of the Rings (Each Book on a Separate Line)
       { id: 'hobbit', title: 'The Hobbit', author: 'J.R.R. Tolkien', series: 'Middle-earth · Prelude', isbn: '9780547928227', color: '#166534' },
-      { id: 'lotr-1', title: 'The Fellowship of the Ring', author: 'J.R.R. Tolkien', series: 'The Lord of the Rings · Part I', isbn: '9780547928210', color: '#7F1D1D' },
-      { id: 'lotr-2', title: 'The Two Towers', author: 'J.R.R. Tolkien', series: 'The Lord of the Rings · Part II', isbn: '9780547928203', color: '#1E293B' },
-      { id: 'lotr-3', title: 'The Return of the King', author: 'J.R.R. Tolkien', series: 'The Lord of the Rings · Part III', isbn: '9780547928197', color: '#854D0E' },
+      { id: 'lotr-1', title: 'The Fellowship of the Ring', author: 'J.R.R. Tolkien', series: 'The Lord of the Rings · Book I', isbn: '9780547928210', color: '#7F1D1D' },
+      { id: 'lotr-2', title: 'The Two Towers', author: 'J.R.R. Tolkien', series: 'The Lord of the Rings · Book II', isbn: '9780547928203', color: '#1E293B' },
+      { id: 'lotr-3', title: 'The Return of the King', author: 'J.R.R. Tolkien', series: 'The Lord of the Rings · Book III', isbn: '9780547928197', color: '#854D0E' },
 
       { id: 'treasury-of-prayer', title: 'A Treasury of Prayer', author: 'E.M. Bounds', series: 'Devotional & Prayer', isbn: '9780871235770', color: '#3F2E56' },
 
@@ -655,10 +723,12 @@
     ];
 
     // =========================================================================
-    // 2. STATE & STORAGE MANAGEMENT
+    // 2. STATE, LOCAL MIRROR & AUTOMATIC FIRESTORE CLOUD SYNC
     // =========================================================================
     const STORAGE_KEY = 'commonplace_library_v1';
     const CUSTOM_BG_KEY = 'woodruff_custom_shire_bg';
+    const CLOUD_CONFIG_KEY = 'woodruff_firebase_config_v1';
+    const SYNC_KEY_STORAGE = 'woodruff_library_sync_key_v1';
     const CURRENT_YEAR = String(new Date().getFullYear());
 
     let state = {
@@ -666,22 +736,345 @@
       userData: {},
       filter: 'all',
       selectedYear: CURRENT_YEAR,
-      activeBookId: null
+      activeBookId: null,
+      currentView: 'list'
     };
 
-    function saveState() {
+    // Cloud Sync Runtime State
+    let cloudDb = null;
+    let cloudUser = null;
+    let cloudDocRef = null;
+    let cloudUnsubscribe = null;
+    let cloudSaveTimer = null;
+    let isCloudConnected = false;
+    let hasReceivedInitialSnapshot = false;
+
+    function getSyncKey() {
+      const raw = localStorage.getItem(SYNC_KEY_STORAGE) || 'woodruff-family-library';
+      const cleaned = raw.trim().toLowerCase().replace(/[^a-z0-9-_]/g, '-').replace(/-+/g, '-');
+      return cleaned || 'woodruff-family-library';
+    }
+
+    function updateSyncStatusUI(status, detailText = '') {
+      const dot = document.getElementById('cloud-sync-dot');
+      const label = document.getElementById('cloud-sync-label');
+      const footerNote = document.getElementById('footer-sync-note');
+      const modalDesc = document.getElementById('cloud-modal-status-desc');
+
+      if (!dot || !label) return;
+
+      if (status === 'connected') {
+        isCloudConnected = true;
+        dot.className = 'w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]';
+        label.textContent = 'Cloud Synced';
+        if (footerNote) {
+          footerNote.textContent = `Cloud Sync active (${getSyncKey()}) — your notes stay backed up across devices even if you clear browser cache.`;
+        }
+        if (modalDesc && detailText) modalDesc.textContent = detailText;
+      } else if (status === 'syncing') {
+        dot.className = 'w-2 h-2 rounded-full bg-goldAccent animate-ping';
+        label.textContent = 'Syncing...';
+      } else {
+        isCloudConnected = false;
+        dot.className = 'w-2 h-2 rounded-full bg-amber-400';
+        label.textContent = 'Local Only · Setup Sync';
+        if (footerNote) {
+          footerNote.textContent = 'Currently saving in this browser only. Click "Cloud Sync Settings" to sync across devices.';
+        }
+      }
+    }
+
+    function parseFirebaseConfigInput(rawInput) {
+      if (!rawInput) return null;
+      const trimmed = rawInput.trim();
+      if (!trimmed) return null;
+      try {
+        const direct = JSON.parse(trimmed);
+        if (direct && direct.projectId) return direct;
+      } catch (e) {
+        // Fallback: extract object literal from pasted JS snippet (`const firebaseConfig = { ... };`)
+        const match = trimmed.match(/\{[\s\S]*\}/);
+        if (match) {
+          try {
+            const jsonReady = match[0]
+              .replace(/([{,]\s*)([a-zA-Z0-9_]+)\s*:/g, '$1"$2":')
+              .replace(/'/g, '"')
+              .replace(/,\s*}/g, '}');
+            const parsed = JSON.parse(jsonReady);
+            if (parsed && parsed.projectId) return parsed;
+          } catch (err) {
+            return null;
+          }
+        }
+      }
+      return null;
+    }
+
+    function resolveActiveFirebaseConfig() {
+      // 1. Check built-in environment config first
+      if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+        try {
+          const envCfg = typeof __firebase_config === 'string' ? JSON.parse(__firebase_config) : __firebase_config;
+          if (envCfg && envCfg.projectId) {
+            return { config: envCfg, source: 'environment' };
+          }
+        } catch (e) {
+          console.warn('Invalid __firebase_config:', e);
+        }
+      }
+
+      // 2. Check user-saved config in browser storage
+      const savedRaw = localStorage.getItem(CLOUD_CONFIG_KEY);
+      if (savedRaw) {
+        const savedCfg = parseFirebaseConfigInput(savedRaw);
+        if (savedCfg && savedCfg.projectId) {
+          return { config: savedCfg, source: 'saved' };
+        }
+      }
+
+      // 3. Check inline GITHUB_FIREBASE_CONFIG constant
+      if (GITHUB_FIREBASE_CONFIG && GITHUB_FIREBASE_CONFIG.apiKey && GITHUB_FIREBASE_CONFIG.projectId) {
+        return { config: GITHUB_FIREBASE_CONFIG, source: 'inline' };
+      }
+
+      return null;
+    }
+
+    function saveLocalMirror() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify({
           books: state.books,
           userData: state.userData
         }));
       } catch (e) {
-        console.warn('Could not persist state to localStorage:', e);
+        console.warn('Could not persist local mirror:', e);
       }
     }
 
+    function pushStateToCloud(immediate = false) {
+      if (!cloudDb || !cloudUser || !cloudDocRef) return;
+
+      const executeWrite = async () => {
+        try {
+          updateSyncStatusUI('syncing');
+          const customBooks = state.books.filter(b => b.id && b.id.startsWith('custom-'));
+          await setDoc(cloudDocRef, {
+            userData: state.userData,
+            customBooks: customBooks,
+            updatedAt: new Date().toISOString(),
+            updatedBy: cloudUser.uid
+          }, { merge: true });
+          updateSyncStatusUI('connected');
+        } catch (err) {
+          console.error('Firestore write failed:', err);
+          updateSyncStatusUI('offline');
+          showToast('Cloud sync failed — check connection or sync settings.');
+        }
+      };
+
+      clearTimeout(cloudSaveTimer);
+      if (immediate) {
+        executeWrite();
+      } else {
+        cloudSaveTimer = setTimeout(executeWrite, 450);
+      }
+    }
+
+    function saveState(immediateCloud = false) {
+      saveLocalMirror();
+      pushStateToCloud(immediateCloud);
+    }
+
+    function mergeRemoteWithLocal(remoteData) {
+      const remoteUserData = (remoteData && typeof remoteData.userData === 'object') ? remoteData.userData : {};
+      const remoteCustomBooks = Array.isArray(remoteData && remoteData.customBooks) ? remoteData.customBooks : [];
+
+      // Merge books (keep all 41 initial books + any custom books from local or cloud)
+      const bookMap = new Map();
+      INITIAL_BOOKS.forEach(b => bookMap.set(b.id, b));
+      state.books.forEach(b => bookMap.set(b.id, b));
+      remoteCustomBooks.forEach(b => {
+        if (b && b.id) bookMap.set(b.id, b);
+      });
+      state.books = Array.from(bookMap.values());
+
+      // Merge per-book entries (prefer whichever entry has richer or more recent content)
+      const allIds = new Set([...Object.keys(state.userData), ...Object.keys(remoteUserData)]);
+      let localHadExtraData = false;
+
+      allIds.forEach(id => {
+        const localEntry = state.userData[id];
+        const remoteEntry = remoteUserData[id];
+
+        if (remoteEntry && !localEntry) {
+          state.userData[id] = { ...remoteEntry };
+        } else if (localEntry && !remoteEntry) {
+          localHadExtraData = true;
+        } else if (localEntry && remoteEntry) {
+          // If remote has notes/read state, adopt remote; if local has notes/read that remote lacks, preserve & push up
+          const localScore = (localEntry.read ? 2 : 0) + (localEntry.notes ? localEntry.notes.length : 0) + (localEntry.quote ? localEntry.quote.length : 0);
+          const remoteScore = (remoteEntry.read ? 2 : 0) + (remoteEntry.notes ? remoteEntry.notes.length : 0) + (remoteEntry.quote ? remoteEntry.quote.length : 0);
+          if (remoteScore >= localScore) {
+            state.userData[id] = { ...remoteEntry };
+          } else {
+            localHadExtraData = true;
+          }
+        }
+      });
+
+      saveLocalMirror();
+      refreshAllViews();
+
+      // If this was the first snapshot and local had existing progress not yet in Firestore, migrate it up
+      if (!hasReceivedInitialSnapshot && localHadExtraData) {
+        hasReceivedInitialSnapshot = true;
+        pushStateToCloud(true);
+      } else {
+        hasReceivedInitialSnapshot = true;
+      }
+    }
+
+    async function initCloudSync() {
+      const resolved = resolveActiveFirebaseConfig();
+      const standaloneSection = document.getElementById('standalone-config-section');
+      const syncKeyInput = document.getElementById('sync-key-input');
+      const configTextarea = document.getElementById('firebase-config-textarea');
+
+      if (syncKeyInput) syncKeyInput.value = getSyncKey();
+      if (configTextarea) {
+        configTextarea.value = localStorage.getItem(CLOUD_CONFIG_KEY) || '';
+      }
+
+      if (!resolved) {
+        updateSyncStatusUI('offline');
+        return;
+      }
+
+      if (standaloneSection && resolved.source === 'environment') {
+        standaloneSection.classList.add('hidden');
+      }
+
+      try {
+        if (cloudUnsubscribe) {
+          cloudUnsubscribe();
+          cloudUnsubscribe = null;
+        }
+
+        // Re-use or re-initialize Firebase app cleanly
+        const existingApps = getApps();
+        for (const existing of existingApps) {
+          await deleteApp(existing);
+        }
+
+        const app = initializeApp(resolved.config);
+        const auth = getAuth(app);
+        cloudDb = getFirestore(app);
+
+        // RULE 3: Authenticate BEFORE any Firestore queries/listeners
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(auth);
+        }
+
+        cloudUser = auth.currentUser;
+        if (!cloudUser) {
+          updateSyncStatusUI('offline');
+          return;
+        }
+
+        const syncKey = getSyncKey();
+        if (resolved.source === 'environment') {
+          const appId = typeof __app_id !== 'undefined' ? __app_id : 'woodruff-library';
+          // RULE 1: Strict path structure for shared public data
+          cloudDocRef = doc(cloudDb, 'artifacts', appId, 'public', 'data', 'libraries', syncKey);
+        } else {
+          cloudDocRef = doc(cloudDb, 'woodruff_libraries', syncKey);
+        }
+
+        hasReceivedInitialSnapshot = false;
+        cloudUnsubscribe = onSnapshot(
+          cloudDocRef,
+          (snap) => {
+            updateSyncStatusUI(
+              'connected',
+              `Connected! All checkmarks, quotes, and notes are automatically synced under key "${syncKey}".`
+            );
+            if (snap.exists()) {
+              mergeRemoteWithLocal(snap.data());
+            } else {
+              hasReceivedInitialSnapshot = true;
+              pushStateToCloud(true);
+            }
+          },
+          (error) => {
+            console.error('Firestore snapshot error:', error);
+            updateSyncStatusUI('offline');
+          }
+        );
+      } catch (err) {
+        console.error('Firebase initialization failed:', err);
+        updateSyncStatusUI('offline');
+      }
+    }
+
+    function openCloudSyncModal() {
+      const modal = document.getElementById('cloud-sync-modal');
+      const syncKeyInput = document.getElementById('sync-key-input');
+      const configTextarea = document.getElementById('firebase-config-textarea');
+      if (syncKeyInput) syncKeyInput.value = getSyncKey();
+      if (configTextarea) configTextarea.value = localStorage.getItem(CLOUD_CONFIG_KEY) || '';
+      if (modal) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+    }
+
+    function closeCloudSyncModal() {
+      const modal = document.getElementById('cloud-sync-modal');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
+    async function saveCloudSyncSettings(event) {
+      event.preventDefault();
+      const syncKeyInput = document.getElementById('sync-key-input');
+      const configTextarea = document.getElementById('firebase-config-textarea');
+
+      if (syncKeyInput && syncKeyInput.value.trim()) {
+        localStorage.setItem(SYNC_KEY_STORAGE, syncKeyInput.value.trim());
+      }
+
+      if (configTextarea && !document.getElementById('standalone-config-section').classList.contains('hidden')) {
+        const raw = configTextarea.value.trim();
+        if (raw) {
+          const parsed = parseFirebaseConfigInput(raw);
+          if (!parsed || !parsed.projectId) {
+            showToast('Could not read config — please paste valid Firebase JSON/config.');
+            return;
+          }
+          localStorage.setItem(CLOUD_CONFIG_KEY, JSON.stringify(parsed, null, 2));
+        }
+      }
+
+      closeCloudSyncModal();
+      showToast('Connecting to Cloud Sync...');
+      await initCloudSync();
+    }
+
+    function forcePushCloudSync() {
+      if (!isCloudConnected) {
+        showToast('Connect Cloud Sync first using the settings form.');
+        return;
+      }
+      pushStateToCloud(true);
+      showToast('Synced your library to the cloud!');
+    }
+
     // =========================================================================
-    // 3. SHIRE BACKGROUND UPLOAD & RESTORE HANDLERS (Attached globally)
+    // 3. SHIRE BACKGROUND UPLOAD & RESTORE HANDLERS
     // =========================================================================
     function applySavedCustomBg() {
       const savedBg = localStorage.getItem(CUSTOM_BG_KEY);
@@ -696,7 +1089,6 @@
         if (defaultSvg) defaultSvg.style.display = 'none';
         if (resetBtn) resetBtn.classList.remove('hidden');
       } else {
-        // Also check if user placed shire-bg.jpg alongside index.html on GitHub Pages
         const testImg = new Image();
         testImg.onload = function () {
           bgLayer.style.backgroundImage = "url('shire-bg.jpg')";
@@ -734,11 +1126,6 @@
       applySavedCustomBg();
       showToast('Restored default Shire artwork.');
     }
-
-    // Explicitly expose handlers on window so inline HTML attributes always resolve
-    window.applySavedCustomBg = applySavedCustomBg;
-    window.handleCustomBgUpload = handleCustomBgUpload;
-    window.resetCustomBg = resetCustomBg;
 
     // =========================================================================
     // 4. HELPERS (Escaping, ThriftBooks URL, Cover Rendering, Toast)
@@ -941,6 +1328,16 @@
       `;
     }
 
+    function refreshAllViews() {
+      updateProgressAndYearControls();
+      renderQuotesTicker();
+      if (state.currentView === 'list') {
+        renderBookList();
+      } else if (state.currentView === 'blog') {
+        renderBlogFeed();
+      }
+    }
+
     // =========================================================================
     // 6. READING LIST VIEW & ACTIONS
     // =========================================================================
@@ -1081,9 +1478,10 @@
     }
 
     // =========================================================================
-    // 7. INDIVIDUAL BOOK BLOG / REFLECTION PAGE (White Text & Matching Fields)
+    // 7. INDIVIDUAL BOOK BLOG / REFLECTION PAGE
     // =========================================================================
     function switchView(viewName) {
+      state.currentView = viewName;
       const listEl = document.getElementById('view-list');
       const reflEl = document.getElementById('view-reflection');
       const blogEl = document.getElementById('view-blog');
@@ -1270,10 +1668,10 @@
         state.selectedYear = finalDate.slice(0, 4);
       }
 
-      saveState();
+      saveState(true);
       updateProgressAndYearControls();
       renderQuotesTicker();
-      showToast('Journal entry saved!');
+      showToast(isCloudConnected ? 'Journal entry saved & synced to cloud!' : 'Journal entry saved!');
       openReflection(bookId);
     }
 
@@ -1296,7 +1694,7 @@
               Click “Write Notes” next to any book on your reading list to record your reflections and favorite quotes.
             </p>
             <button onclick="switchView('list')" class="mt-5 px-5 py-2.5 rounded-xl bg-goldAccent text-ink font-bold text-sm hover:brightness-105 cursor-pointer" style="text-shadow: none;">
-              Go to Reading List
+              Go to Library Shelf
             </button>
           </div>
         `;
@@ -1350,7 +1748,7 @@
     }
 
     // =========================================================================
-    // 9. ADD NEW BOOK MODAL & MARKDOWN EXPORT
+    // 9. ADD NEW BOOK MODAL, SEAL MODAL & MARKDOWN EXPORT
     // =========================================================================
     function openAddBookModal() {
       const modal = document.getElementById('add-book-modal');
@@ -1408,7 +1806,7 @@
       };
 
       state.books.push(newBook);
-      saveState();
+      saveState(true);
       updateProgressAndYearControls();
       renderBookList();
 
@@ -1444,6 +1842,29 @@
       showToast('Exported woodruff-library-journal.md!');
     }
 
+    // Expose all interactive functions on window for inline HTML handlers inside ES module
+    Object.assign(window, {
+      switchView,
+      setFilter,
+      toggleRead,
+      openReflection,
+      setReflectionRating,
+      saveReflection,
+      handleYearChange,
+      openAddBookModal,
+      closeAddBookModal,
+      addNewBook,
+      openSealModal,
+      closeSealModal,
+      exportMarkdown,
+      handleCustomBgUpload,
+      resetCustomBg,
+      openCloudSyncModal,
+      closeCloudSyncModal,
+      saveCloudSyncSettings,
+      forcePushCloudSync
+    });
+
     // =========================================================================
     // 10. INITIALIZATION
     // =========================================================================
@@ -1468,6 +1889,9 @@
       updateProgressAndYearControls();
       renderQuotesTicker();
       renderBookList();
+
+      // Connect automatic cloud sync
+      initCloudSync();
     }
 
     if (document.readyState === 'loading') {
