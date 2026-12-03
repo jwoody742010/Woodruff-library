@@ -1,13 +1,12 @@
-```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>The Woodruff Library — Reading List & Journal</title>
+  <title>The Woodruff Library</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Cinzel (Wizarding Title Font), Crimson Pro (Book Serif) & Inter (Clean UI) -->
+  <!-- Google Fonts: Cinzel (Display Headings), Crimson Pro (Book Serif) & Inter (Clean UI) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Crimson+Pro:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -21,16 +20,18 @@
             sans: ['Inter', 'system-ui', 'sans-serif'],
           },
           colors: {
-            parchment: '#F5EFE2',
+            parchment: '#FAF3E3',
+            ivoryField: '#FDF8EE',
             paper: '#E6DEC8',
-            ink: '#1F241B',
-            muted: '#5A6152',
-            forest: '#1E462F',
+            ink: '#16261B',
+            muted: '#4A5446',
+            forest: '#163824',
+            forestDeep: '#0E2116',
             forestLight: '#DCE8DF',
             terracotta: '#8F5B1E',
             terracottaLight: '#F4E8D4',
-            borderWarm: '#C4B89B',
-            goldAccent: '#D4AF37',
+            borderWarm: '#C5A059',
+            goldAccent: '#F7D070',
           }
         }
       }
@@ -38,37 +39,57 @@
   </script>
   <style>
     body {
-      background-color: #0D1712;
-      color: #1F241B;
+      background-color: #09140E;
+      color: #FFFFFF;
       font-family: 'Inter', sans-serif;
     }
     .font-editorial {
       font-family: 'Crimson Pro', Georgia, serif;
     }
-    .font-wizarding {
+    .font-display-serif {
       font-family: 'Cinzel', Georgia, serif;
+    }
+    .text-shadow-dark {
+      text-shadow: 0 2px 6px rgba(4, 10, 6, 0.9);
+    }
+    /* Unified high-contrast ivory parchment form input styling across all reflection fields */
+    .reflection-field {
+      background-color: #FDF8EE;
+      color: #16261B;
+      border: 1.5px solid #C5A059;
+      border-radius: 8px;
+      font-family: 'Crimson Pro', Georgia, serif;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .reflection-field::placeholder {
+      color: #6B7062;
+    }
+    .reflection-field:focus {
+      outline: none;
+      border-color: #F7D070;
+      box-shadow: 0 0 0 3px rgba(247, 208, 112, 0.32);
     }
     ::-webkit-scrollbar {
       width: 8px;
       height: 8px;
     }
     ::-webkit-scrollbar-track {
-      background: #101C16;
+      background: #0E2116;
     }
     ::-webkit-scrollbar-thumb {
-      background: #3F5746;
+      background: #3F5E49;
       border-radius: 9999px;
     }
     ::-webkit-scrollbar-thumb:hover {
-      background: #D4AF37;
+      background: #F7D070;
     }
     .book-cover-wrap {
-      box-shadow: 2px 4px 12px rgba(10, 20, 14, 0.35), inset 2px 0 3px rgba(255, 240, 200, 0.25);
+      box-shadow: 2px 4px 12px rgba(6, 15, 10, 0.42), inset 2px 0 3px rgba(255, 240, 200, 0.28);
       transition: transform 0.22s ease, box-shadow 0.22s ease;
     }
     .book-cover-wrap:hover {
       transform: translateY(-2px) scale(1.04);
-      box-shadow: 0 0 14px rgba(212, 175, 55, 0.48), 4px 8px 16px rgba(10, 20, 14, 0.4);
+      box-shadow: 0 0 14px rgba(247, 208, 112, 0.55), 4px 8px 16px rgba(6, 15, 10, 0.45);
     }
     @keyframes marqueeScroll {
       0% { transform: translateX(0); }
@@ -79,7 +100,7 @@
       50% { opacity: 0.9; }
     }
     @keyframes hearthGlow {
-      0%, 100% { opacity: 0.78; }
+      0%, 100% { opacity: 0.8; }
       50% { opacity: 1; }
     }
     .star-twinkle {
@@ -100,16 +121,16 @@
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-goldAccent/30 selection:text-ink relative overflow-x-hidden">
 
-  <!-- Full-Viewport Middle-earth Twilight Backdrop (Misty Mountains, Elven Stars & The Shire / Bag End) -->
+  <!-- Full-Viewport Middle-earth Twilight Backdrop (Misty Mountains, Crescent Moon & The Shire / Bag End) -->
   <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden" aria-hidden="true">
     <!-- Starlit Twilight Sky Gradient -->
-    <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_#1B332A_0%,_#10211B_52%,_#09120E_100%)]"></div>
+    <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_#173025_0%,_#0E2018_54%,_#07100B_100%)]"></div>
 
-    <!-- Eärendil Starlight & Golden Shire Lantern Mist -->
+    <!-- Starlight & Golden Shire Lantern Mist -->
     <div class="absolute top-12 right-[14%] w-44 h-44 rounded-full bg-amber-100/10 blur-2xl"></div>
-    <div class="absolute bottom-0 inset-x-0 h-64 bg-gradient-to-t from-amber-500/10 via-emerald-950/20 to-transparent"></div>
+    <div class="absolute bottom-0 inset-x-0 h-64 bg-gradient-to-t from-amber-500/10 via-emerald-950/25 to-transparent"></div>
 
-    <!-- Middle-earth Landscape SVG: Misty Mountains, Lothlórien Woods & Bag End Hobbit-hole -->
+    <!-- Middle-earth Landscape SVG: Misty Mountains, Party Tree & Bag End Hobbit-hole -->
     <svg class="w-full h-full object-cover" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" fill="none" xmlns="http://www.w3.org/2000/svg">
       <!-- Stars of Varda -->
       <circle cx="150" cy="105" r="1.5" fill="#FDE68A" class="star-twinkle" />
@@ -123,28 +144,28 @@
       <circle cx="560" cy="200" r="1.2" fill="#FDE68A" opacity="0.45" />
       <circle cx="980" cy="220" r="1.1" fill="#FEF3C7" opacity="0.5" />
 
-      <!-- Evening Star / Crescent Glow -->
-      <circle cx="1200" cy="140" r="32" fill="#FEF3C7" opacity="0.14" />
-      <circle cx="1200" cy="140" r="19" fill="#FDE68A" opacity="0.22" />
+      <!-- Crescent Moon Glow -->
+      <circle cx="1200" cy="135" r="34" fill="#FEF3C7" opacity="0.12" />
+      <path d="M1196 112 A 22 22 0 1 0 1218 148 A 17 17 0 1 1 1196 112 Z" fill="#FDE68A" opacity="0.72" />
 
-      <!-- Distant Misty Mountains & Lonely Mountain Peak -->
-      <path d="M0 680 L 140 540 L 265 635 L 410 470 L 545 615 L 690 430 L 835 595 L 980 485 L 1135 620 L 1280 510 L 1440 650 L 1440 900 L 0 900 Z" fill="#0D1B16" />
+      <!-- Distant Misty Mountains -->
+      <path d="M0 680 L 140 540 L 265 635 L 410 470 L 545 615 L 690 430 L 835 595 L 980 485 L 1135 620 L 1280 510 L 1440 650 L 1440 900 L 0 900 Z" fill="#0B1813" />
       <!-- Snow-dusted Mountain Ridges -->
-      <path d="M410 470 L 385 510 L 405 505 L 418 518 L 435 505 Z" fill="#D1FAE5" opacity="0.12" />
-      <path d="M690 430 L 660 478 L 682 470 L 698 485 L 720 472 Z" fill="#D1FAE5" opacity="0.14" />
-      <path d="M980 485 L 955 525 L 975 518 L 990 530 L 1008 518 Z" fill="#D1FAE5" opacity="0.11" />
+      <path d="M410 470 L 385 510 L 405 505 L 418 518 L 435 505 Z" fill="#D1FAE5" opacity="0.14" />
+      <path d="M690 430 L 660 478 L 682 470 L 698 485 L 720 472 Z" fill="#D1FAE5" opacity="0.16" />
+      <path d="M980 485 L 955 525 L 975 518 L 990 530 L 1008 518 Z" fill="#D1FAE5" opacity="0.13" />
 
       <!-- Rolling Hills of The Shire -->
-      <path d="M0 735 Q 320 650 690 730 T 1440 705 L 1440 900 L 0 900 Z" fill="#0A1410" />
-      <path d="M0 790 Q 460 725 920 795 T 1440 770 L 1440 900 L 0 900 Z" fill="#070E0B" />
+      <path d="M0 735 Q 320 650 690 730 T 1440 705 L 1440 900 L 0 900 Z" fill="#09130F" />
+      <path d="M0 790 Q 460 725 920 795 T 1440 770 L 1440 900 L 0 900 Z" fill="#060D0A" />
 
       <!-- Bag End Hobbit-Hole Nestled in the Hill & Party Tree Silhouette -->
-      <g fill="#060B09">
+      <g fill="#050A08">
         <!-- Hobbiton Hill Mound -->
         <path d="M440 830 Q 670 675 910 830 Z" />
         <!-- Chimney & Gentle Smoke Wisp -->
         <rect x="735" y="705" width="14" height="28" rx="2" />
-        <path d="M742 700 Q 735 685 745 672 Q 754 660 746 646" stroke="#D1FAE5" stroke-opacity="0.14" stroke-width="2.5" stroke-linecap="round" fill="none" />
+        <path d="M742 700 Q 735 685 745 672 Q 754 660 746 646" stroke="#D1FAE5" stroke-opacity="0.16" stroke-width="2.5" stroke-linecap="round" fill="none" />
         <!-- Party Tree Silhouette on the Left -->
         <rect x="332" y="675" width="12" height="75" />
         <circle cx="338" cy="655" r="42" />
@@ -154,45 +175,45 @@
         <path d="M490 795 Q 675 765 860 795" stroke="#162921" stroke-width="4" fill="none" />
       </g>
 
-      <!-- Warm Glowing Round Hobbit Windows & Round Front Door -->
+      <!-- Warm Glowing Round Hobbit Windows & Round Green Front Door -->
       <g class="shire-window">
         <!-- Round Bag End Front Door -->
-        <circle cx="675" cy="768" r="21" fill="#1E462F" stroke="#D4AF37" stroke-opacity="0.45" stroke-width="2" />
+        <circle cx="675" cy="768" r="21" fill="#1E462F" stroke="#F7D070" stroke-opacity="0.55" stroke-width="2" />
         <circle cx="675" cy="768" r="2.5" fill="#FBBF24" />
         <!-- Round Glowing Parlor Windows -->
         <circle cx="615" cy="770" r="11" fill="#FBBF24" />
-        <line x1="615" y1="759" x2="615" y2="781" stroke="#060B09" stroke-width="1.8" />
-        <line x1="604" y1="770" x2="626" y2="770" stroke="#060B09" stroke-width="1.8" />
+        <line x1="615" y1="759" x2="615" y2="781" stroke="#050A08" stroke-width="1.8" />
+        <line x1="604" y1="770" x2="626" y2="770" stroke="#050A08" stroke-width="1.8" />
 
         <circle cx="735" cy="770" r="11" fill="#FBBF24" />
-        <line x1="735" y1="759" x2="735" y2="781" stroke="#060B09" stroke-width="1.8" />
-        <line x1="724" y1="770" x2="746" y2="770" stroke="#060B09" stroke-width="1.8" />
+        <line x1="735" y1="759" x2="735" y2="781" stroke="#050A08" stroke-width="1.8" />
+        <line x1="724" y1="770" x2="746" y2="770" stroke="#050A08" stroke-width="1.8" />
 
-        <circle cx="565" cy="776" r="8" fill="#F59E0B" opacity="0.85" />
-        <circle cx="785" cy="776" r="8" fill="#F59E0B" opacity="0.85" />
+        <circle cx="565" cy="776" r="8" fill="#F59E0B" opacity="0.88" />
+        <circle cx="785" cy="776" r="8" fill="#F59E0B" opacity="0.88" />
       </g>
     </svg>
   </div>
 
-  <!-- Top Editorial Header (Deep Woodland & One Ring Gold Trim, Preserving Exact Title & Nav Text) -->
-  <header class="border-b border-goldAccent/35 bg-[#0E1A14]/92 backdrop-blur-md sticky top-0 z-30 shadow-lg">
+  <!-- Top Editorial Header (High-Contrast Deep Forest Green with Pure White & Gold Text) -->
+  <header class="border-b border-borderWarm bg-[#0E2116]/95 backdrop-blur-md sticky top-0 z-30 shadow-xl">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
       <div>
-        <h1 class="font-wizarding text-2xl sm:text-3xl font-bold tracking-wide text-amber-100 drop-shadow-xs">
+        <h1 class="font-display-serif text-2xl sm:text-3xl font-bold tracking-wide text-white text-shadow-dark">
           The Woodruff Library
         </h1>
       </div>
 
-      <!-- Main View Switcher (Checklist vs. Reading Blog Feed) -->
-      <nav class="flex items-center gap-1.5 bg-[#16281F] p-1 rounded-xl border border-goldAccent/30 self-start sm:self-auto">
+      <!-- Main View Switcher (Reading Shelf vs. Journal Entries) -->
+      <nav class="flex items-center gap-1.5 bg-[#153121] p-1 rounded-xl border border-borderWarm self-start sm:self-auto">
         <button id="tab-list" onclick="switchMainView('list')"
-          class="px-3.5 py-1.5 rounded-lg text-sm font-medium transition bg-parchment text-ink shadow-sm">
-          Reading List
+          class="px-3.5 py-1.5 rounded-lg text-sm font-semibold transition bg-parchment text-ink shadow-sm cursor-pointer">
+          Reading Shelf
         </button>
         <button id="tab-blog" onclick="switchMainView('blog')"
-          class="px-3.5 py-1.5 rounded-lg text-sm font-medium transition text-amber-100/80 hover:text-amber-100 flex items-center gap-1.5">
+          class="px-3.5 py-1.5 rounded-lg text-sm font-semibold transition text-white hover:text-goldAccent flex items-center gap-1.5 cursor-pointer">
           <span>Journal Entries</span>
-          <span id="notes-badge" class="text-xs bg-goldAccent/20 text-amber-200 px-1.5 py-0.5 rounded-full font-semibold">0</span>
+          <span id="notes-badge" class="text-xs bg-goldAccent text-ink px-1.5 py-0.5 rounded-full font-bold">0</span>
         </button>
       </nav>
     </div>
@@ -201,44 +222,44 @@
   <!-- Main Content Container -->
   <main class="relative z-10 flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
 
-    <!-- ==================== VIEW 1: READING LIST ==================== -->
+    <!-- ==================== VIEW 1: READING SHELF ==================== -->
     <div id="view-list" class="space-y-6">
 
       <!-- Top Banner: Completed Books Favorite Quotes Feed & Yearly Progress Card -->
-      <section class="bg-parchment/95 backdrop-blur-xs border border-goldAccent/40 rounded-2xl p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 sm:gap-6 shadow-xl">
+      <section class="bg-parchment border border-borderWarm rounded-2xl p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 sm:gap-6 shadow-xl text-ink">
         <!-- Scrolling Feed of Favorite Quotes from Completed Books -->
         <div class="flex-1 min-w-0 overflow-hidden">
           <div class="flex items-center justify-between mb-2">
-            <span class="font-wizarding text-[11px] uppercase tracking-[0.14em] font-semibold text-terracotta flex items-center gap-1.5">
-              <span class="w-1.5 h-1.5 rounded-full bg-goldAccent inline-block"></span>
-              <span>Favorite Quotes · Completed Books</span>
+            <span class="font-display-serif text-[11px] uppercase tracking-[0.14em] font-bold text-terracotta flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-terracotta inline-block"></span>
+              <span>Favorite Quotes &bull; Completed Books</span>
             </span>
-            <span id="quotes-feed-count" class="text-[11px] text-muted"></span>
+            <span id="quotes-feed-count" class="text-xs font-semibold text-ink"></span>
           </div>
 
-          <div id="quotes-feed-container" class="relative overflow-hidden rounded-xl bg-[#FBF7F0] border border-borderWarm py-3 px-4 min-h-[76px] flex items-center shadow-inner">
+          <div id="quotes-feed-container" class="relative overflow-hidden rounded-xl bg-ivoryField border border-borderWarm py-3 px-4 min-h-[76px] flex items-center shadow-inner">
             <!-- Populated dynamically via JS -->
           </div>
         </div>
 
         <!-- Yearly Reading Progress Card -->
-        <div class="bg-[#FBF7F0] border border-borderWarm rounded-xl p-4 md:w-[255px] shrink-0 shadow-xs">
+        <div class="bg-ivoryField border border-borderWarm rounded-xl p-4 md:w-[260px] shrink-0 shadow-xs text-ink">
           <div class="flex items-center justify-between mb-1.5 gap-2">
             <div class="flex items-center gap-1.5">
-              <span class="text-xs font-semibold uppercase tracking-wider text-muted">Completed in</span>
+              <span class="text-xs font-bold uppercase tracking-wider text-ink">Completed in</span>
               <select id="progress-year-select" onchange="updateStats()"
                 aria-label="Select year for books completed"
-                class="text-xs font-semibold text-forest bg-forestLight/70 border border-forest/25 rounded-md px-1.5 py-0.5 focus:outline-none focus:border-forest cursor-pointer">
+                class="text-xs font-bold text-white bg-forest border border-borderWarm rounded-md px-2 py-0.5 focus:outline-none focus:border-goldAccent cursor-pointer">
               </select>
             </div>
-            <span id="progress-year-count" class="font-wizarding text-lg font-bold text-forest">0 books</span>
+            <span id="progress-year-count" class="font-display-serif text-lg font-bold text-forest">0 books</span>
           </div>
-          <div class="w-full h-2.5 bg-paper rounded-full overflow-hidden">
+          <div class="w-full h-2.5 bg-paper rounded-full overflow-hidden border border-borderWarm/50">
             <div id="progress-bar" class="h-full bg-gradient-to-r from-terracotta via-amber-600 to-forest rounded-full transition-all duration-500" style="width: 0%"></div>
           </div>
-          <div class="flex items-center justify-between mt-2 text-xs text-muted">
+          <div class="flex items-center justify-between mt-2 text-xs font-medium text-ink">
             <span id="progress-overall">0 / 41 total</span>
-            <button onclick="openAddBookModal()" class="text-terracotta hover:underline font-medium">+ Add Book</button>
+            <button onclick="openAddBookModal()" class="text-terracotta hover:underline font-bold cursor-pointer">+ Add Book</button>
           </div>
         </div>
       </section>
@@ -248,19 +269,19 @@
         <!-- Status Filter Pills -->
         <div class="flex flex-wrap items-center gap-1.5">
           <button onclick="setFilter('all')" data-filter="all"
-            class="filter-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-forest text-amber-50 border border-goldAccent/45 transition shadow-sm">
+            class="filter-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-[#0E2116] text-white border border-goldAccent transition shadow-sm cursor-pointer">
             All Books
           </button>
           <button onclick="setFilter('unread')" data-filter="unread"
-            class="filter-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-parchment/95 border border-borderWarm text-muted hover:text-ink transition">
+            class="filter-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-parchment border border-borderWarm text-ink hover:bg-ivoryField transition cursor-pointer">
             To Read
           </button>
           <button onclick="setFilter('read')" data-filter="read"
-            class="filter-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-parchment/95 border border-borderWarm text-muted hover:text-ink transition">
+            class="filter-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-parchment border border-borderWarm text-ink hover:bg-ivoryField transition cursor-pointer">
             Finished
           </button>
           <button onclick="setFilter('noted')" data-filter="noted"
-            class="filter-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-parchment/95 border border-borderWarm text-muted hover:text-ink transition">
+            class="filter-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-parchment border border-borderWarm text-ink hover:bg-ivoryField transition cursor-pointer">
             With Notes
           </button>
         </div>
@@ -268,7 +289,7 @@
         <!-- Search & Series Dropdown -->
         <div class="flex items-center gap-2">
           <select id="series-filter" onchange="renderBooks()"
-            class="bg-parchment/95 border border-borderWarm rounded-lg px-3 py-1.5 text-xs sm:text-sm text-ink focus:outline-none focus:border-goldAccent">
+            class="bg-parchment border border-borderWarm rounded-lg px-3 py-1.5 text-xs sm:text-sm font-medium text-ink focus:outline-none focus:border-goldAccent cursor-pointer">
             <option value="all">All Series &amp; Authors</option>
             <option value="Narnia">Chronicles of Narnia (7)</option>
             <option value="Middle-earth">Middle-earth / Tolkien (6)</option>
@@ -281,8 +302,8 @@
 
           <div class="relative flex-1 sm:w-48">
             <input id="search-input" type="text" oninput="renderBooks()" placeholder="Search title or author..."
-              class="w-full bg-parchment/95 border border-borderWarm rounded-lg pl-8 pr-3 py-1.5 text-xs sm:text-sm text-ink placeholder:text-muted/70 focus:outline-none focus:border-goldAccent" />
-            <svg class="w-3.5 h-3.5 text-muted absolute left-2.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              class="w-full bg-parchment border border-borderWarm rounded-lg pl-8 pr-3 py-1.5 text-xs sm:text-sm text-ink placeholder:text-muted focus:outline-none focus:border-goldAccent" />
+            <svg class="w-3.5 h-3.5 text-ink absolute left-2.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/>
             </svg>
           </div>
@@ -294,14 +315,14 @@
         <!-- Populated dynamically via JS -->
       </section>
 
-      <!-- Footer Export / Utility Strip -->
-      <footer class="pt-6 pb-8 border-t border-goldAccent/25 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-amber-100/80">
-        <p>Your reading progress and journal notes are saved automatically in this browser.</p>
-        <div class="flex items-center gap-3">
-          <button onclick="exportMarkdown()" class="px-3 py-1.5 rounded-lg bg-parchment/95 border border-borderWarm hover:border-goldAccent text-ink font-medium transition">
+      <!-- Footer Export / Utility Strip (High-Contrast Solid Forest Panel with Pure White & Gold Text) -->
+      <footer class="mt-8 bg-[#0E2116]/95 border border-borderWarm rounded-2xl px-5 py-4 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-white shadow-lg">
+        <p class="text-[#FDF8EE] font-medium">Your reading progress and journal notes are saved automatically in this browser.</p>
+        <div class="flex items-center gap-3 shrink-0">
+          <button onclick="exportMarkdown()" class="px-3.5 py-2 rounded-lg bg-parchment border border-borderWarm hover:bg-ivoryField text-ink font-semibold transition cursor-pointer">
             Export Journal (.md)
           </button>
-          <button onclick="openAddBookModal()" class="px-3 py-1.5 rounded-lg bg-forest text-amber-50 border border-goldAccent/35 hover:bg-forest/90 font-medium transition">
+          <button onclick="openAddBookModal()" class="px-3.5 py-2 rounded-lg bg-forest text-white border border-goldAccent hover:bg-forest/80 font-semibold transition cursor-pointer">
             + Add New Book
           </button>
         </div>
@@ -310,14 +331,14 @@
 
     <!-- ==================== VIEW 2: JOURNAL / BLOG FEED ==================== -->
     <div id="view-blog" class="hidden space-y-6">
-      <div class="bg-parchment/95 border border-goldAccent/35 rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-end justify-between gap-3 shadow-lg">
+      <div class="bg-[#0E2116]/95 border border-borderWarm rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-end justify-between gap-3 shadow-xl text-white">
         <div>
-          <span class="font-wizarding text-xs uppercase tracking-widest text-terracotta font-semibold">Commonplace Entries</span>
-          <h2 class="font-wizarding text-2xl sm:text-3xl font-bold text-ink mt-1">Reading Reflections &amp; Notes</h2>
-          <p class="text-sm text-muted mt-1">All the book essays, quotes, and thoughts you have recorded so far.</p>
+          <span class="font-display-serif text-xs uppercase tracking-widest text-goldAccent font-bold">Commonplace Entries</span>
+          <h2 class="font-display-serif text-2xl sm:text-3xl font-bold text-white mt-1 text-shadow-dark">Reading Reflections &amp; Notes</h2>
+          <p class="text-sm text-[#FDF8EE] mt-1">All the book essays, quotes, and thoughts you have recorded so far.</p>
         </div>
-        <button onclick="switchMainView('list')" class="text-sm font-medium text-forest hover:underline self-start sm:self-auto">
-          &larr; Back to Book Checklist
+        <button onclick="switchMainView('list')" class="text-sm font-semibold text-goldAccent hover:underline self-start sm:self-auto cursor-pointer">
+          &larr; Back to Reading Shelf
         </button>
       </div>
 
@@ -326,25 +347,26 @@
       </div>
     </div>
 
-    <!-- ==================== VIEW 3: SINGLE BOOK BLOG PAGE / NOTE EDITOR ==================== -->
+    <!-- ==================== VIEW 3: SINGLE BOOK REFLECTION PAGE / NOTE EDITOR ==================== -->
     <div id="view-article" class="hidden">
-      <div class="mb-5 flex items-center justify-between">
-        <button onclick="closeBookPage()" class="inline-flex items-center gap-1.5 text-sm font-medium text-amber-100/85 hover:text-amber-100 transition">
+      <div class="mb-5 flex items-center justify-between bg-[#0E2116]/92 border border-borderWarm rounded-xl px-4 py-2.5 shadow-md">
+        <button onclick="closeBookPage()" class="inline-flex items-center gap-1.5 text-sm font-semibold text-white hover:text-goldAccent transition cursor-pointer">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
           </svg>
-          <span>Back to Reading List</span>
+          <span>Back to Reading Shelf</span>
         </button>
-        <span id="save-indicator" class="text-xs text-amber-300 font-medium opacity-0 transition-opacity">Saved to journal</span>
+        <span id="save-indicator" class="text-xs text-goldAccent font-bold opacity-0 transition-opacity">Saved to journal</span>
       </div>
 
-      <article class="bg-parchment/98 border border-goldAccent/45 rounded-2xl p-6 sm:p-10 shadow-2xl">
+      <!-- High-Contrast Deep Forest Green Panel with Pure White Text & Matching Ivory Parchment Form Fields -->
+      <article class="bg-[#0E2116]/95 border border-borderWarm rounded-2xl p-6 sm:p-10 shadow-2xl text-white">
         <!-- Article Header with Cover & ThriftBooks Link -->
-        <div class="flex flex-col sm:flex-row gap-6 sm:gap-8 pb-8 border-b border-borderWarm">
+        <div class="flex flex-col sm:flex-row gap-6 sm:gap-8 pb-8 border-b border-borderWarm/60">
           <a id="article-thrift-cover" href="#" target="_blank" rel="noopener noreferrer" title="Find this book on ThriftBooks"
             class="shrink-0 self-start group relative">
-            <div id="article-cover-box" class="w-32 sm:w-36 aspect-[2/3] rounded-lg overflow-hidden book-cover-wrap bg-paper"></div>
-            <span class="mt-2 inline-flex items-center gap-1 text-xs font-medium text-terracotta group-hover:underline">
+            <div id="article-cover-box" class="w-32 sm:w-36 aspect-[2/3] rounded-lg overflow-hidden book-cover-wrap bg-paper border border-borderWarm"></div>
+            <span class="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-goldAccent group-hover:underline">
               <span>ThriftBooks</span>
               <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
@@ -354,74 +376,87 @@
 
           <div class="flex-1 flex flex-col justify-between">
             <div>
-              <div id="article-series-badge" class="font-wizarding text-xs uppercase tracking-wider font-semibold text-terracotta mb-1"></div>
-              <h1 id="article-title" class="font-wizarding text-2xl sm:text-3xl font-bold text-ink leading-tight"></h1>
-              <p id="article-author" class="font-editorial italic text-xl text-muted mt-1"></p>
+              <div id="article-series-badge" class="font-display-serif text-xs uppercase tracking-wider font-bold text-goldAccent mb-1"></div>
+              <h1 id="article-title" class="font-display-serif text-2xl sm:text-3xl font-bold text-white leading-tight text-shadow-dark"></h1>
+              <p id="article-author" class="font-editorial italic text-xl text-[#FDF8EE] mt-1"></p>
             </div>
 
-            <!-- Reading Status, Date & Rating Controls -->
-            <div class="mt-6 pt-5 border-t border-borderWarm/70 flex flex-wrap items-center gap-4">
-              <label class="inline-flex items-center gap-2.5 cursor-pointer select-none bg-[#FBF7F0] px-3.5 py-2 rounded-xl border border-borderWarm hover:border-forest transition">
+            <!-- Reading Status, Date Finished & Rating Controls -->
+            <div class="mt-6 pt-5 border-t border-borderWarm/40 flex flex-wrap items-center gap-4">
+              <label class="inline-flex items-center gap-2.5 cursor-pointer select-none bg-[#163322] px-3.5 py-2 rounded-lg border border-borderWarm hover:border-goldAccent transition">
                 <input id="article-read-checkbox" type="checkbox" onchange="toggleArticleRead()"
-                  class="w-4 h-4 rounded accent-forest cursor-pointer" />
-                <span class="text-sm font-medium text-ink">Finished Reading</span>
+                  class="w-4 h-4 rounded accent-goldAccent cursor-pointer" />
+                <span class="text-sm font-semibold text-white">Finished Reading</span>
               </label>
 
-              <div class="flex items-center gap-2 bg-[#FBF7F0] px-3 py-1.5 rounded-xl border border-borderWarm">
-                <span class="text-xs text-muted">Date:</span>
+              <div class="flex items-center gap-2">
+                <label for="article-date" class="text-xs font-bold uppercase tracking-wider text-white">Date Finished:</label>
                 <input id="article-date" type="date" onchange="saveArticleFields()"
-                  class="bg-transparent text-xs sm:text-sm text-ink focus:outline-none" />
+                  class="reflection-field px-3 py-1.5 text-sm font-medium" />
               </div>
 
               <!-- Star Rating -->
-              <div class="flex items-center gap-1 bg-[#FBF7F0] px-3 py-1.5 rounded-xl border border-borderWarm" id="article-stars">
-                <!-- Stars injected by JS -->
+              <div class="flex items-center gap-1.5 bg-[#163322] px-3 py-1.5 rounded-lg border border-borderWarm">
+                <span class="text-xs font-bold uppercase tracking-wider text-white mr-1">Rating:</span>
+                <div id="article-stars" class="flex items-center gap-1">
+                  <!-- Stars injected by JS -->
+                </div>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- Blog Writing Area -->
+        <!-- Blog Writing Area (Unified Ivory Parchment Fields & Pure White Labels) -->
         <div class="mt-8 space-y-6">
           <div>
-            <label for="article-headline" class="block font-wizarding text-xs uppercase tracking-wider font-semibold text-muted mb-2">
-              Entry Headline / Thesis
+            <label for="article-headline" class="block font-display-serif text-xs uppercase tracking-wider font-bold text-white mb-2">
+              Entry Headline
             </label>
             <input id="article-headline" type="text" oninput="saveArticleFields()"
               placeholder="Give your reflection a title (e.g., 'On Joy, Longing, and the Shadowlands')..."
-              class="w-full font-editorial text-xl sm:text-2xl text-ink placeholder:text-muted/50 border-b border-borderWarm pb-2 focus:outline-none focus:border-forest bg-transparent" />
+              class="reflection-field w-full text-lg sm:text-xl font-semibold px-4 py-3.5" />
           </div>
 
           <div>
-            <label for="article-quote" class="block font-wizarding text-xs uppercase tracking-wider font-semibold text-muted mb-2">
+            <label for="article-quote" class="block font-display-serif text-xs uppercase tracking-wider font-bold text-white mb-2">
               Favorite Passage or Quote
             </label>
             <textarea id="article-quote" rows="2" oninput="saveArticleFields()"
               placeholder="Transcribe a memorable line or passage from the book..."
-              class="w-full font-editorial italic text-base sm:text-lg text-ink bg-[#FBF7F0] border border-borderWarm rounded-xl p-4 placeholder:text-muted/50 focus:outline-none focus:border-forest"></textarea>
+              class="reflection-field w-full italic text-base sm:text-lg px-4 py-3.5"></textarea>
           </div>
 
           <div>
             <div class="flex items-center justify-between mb-2">
-              <label for="article-notes" class="block font-wizarding text-xs uppercase tracking-wider font-semibold text-muted">
-                Personal Notes &amp; Essay
+              <label for="article-notes" class="block font-display-serif text-xs uppercase tracking-wider font-bold text-white">
+                Reflection &amp; Notes
               </label>
-              <span id="word-count" class="text-xs text-muted">0 words</span>
+              <span id="word-count" class="text-xs font-semibold text-[#FDF8EE]">0 words</span>
             </div>
             <textarea id="article-notes" rows="11" oninput="saveArticleFields()"
               placeholder="Write your thoughts, theological or literary takeaways, favorite characters, and how this book moved you..."
-              class="w-full font-editorial text-lg leading-relaxed text-ink bg-[#FBF7F0]/85 border border-borderWarm rounded-xl p-5 placeholder:text-muted/50 focus:outline-none focus:border-forest"></textarea>
+              class="reflection-field w-full text-lg leading-relaxed px-5 py-4"></textarea>
           </div>
 
-          <div class="flex items-center justify-between pt-2">
+          <!-- Saved Entry Live Preview on Book Page in Pure White -->
+          <div id="article-saved-preview" class="hidden pt-6 border-t border-borderWarm/50 space-y-3 text-white">
+            <div class="font-display-serif text-xs uppercase tracking-wider font-bold text-goldAccent">
+              Saved Reflection Preview
+            </div>
+            <h2 id="preview-headline" class="font-display-serif text-xl font-bold text-white"></h2>
+            <blockquote id="preview-quote" class="pl-4 border-l-2 border-goldAccent font-editorial italic text-lg text-white"></blockquote>
+            <p id="preview-notes" class="font-editorial text-lg leading-relaxed text-white whitespace-pre-line"></p>
+          </div>
+
+          <div class="flex items-center justify-between pt-4 border-t border-borderWarm/40">
             <a id="article-thrift-btn" href="#" target="_blank" rel="noopener noreferrer"
-              class="inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-terracotta hover:underline">
+              class="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-goldAccent hover:underline">
               <span>View editions on ThriftBooks</span>
               <span>&rarr;</span>
             </a>
             <button onclick="closeBookPage()"
-              class="px-5 py-2.5 rounded-xl bg-forest text-amber-50 border border-goldAccent/35 text-sm font-medium hover:bg-forest/90 transition shadow-xs">
-              Done &amp; Return to List
+              class="px-5 py-2.5 rounded-xl bg-parchment text-ink border border-borderWarm text-sm font-bold hover:bg-ivoryField transition shadow-sm cursor-pointer">
+              Done &amp; Return to Shelf
             </button>
           </div>
         </div>
@@ -431,11 +466,11 @@
   </main>
 
   <!-- Add Book Modal -->
-  <div id="add-book-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/65 backdrop-blur-xs p-4">
-    <div class="bg-parchment border border-goldAccent/45 rounded-2xl max-w-md w-full p-6 shadow-2xl">
-      <div class="flex items-center justify-between pb-3 border-b border-borderWarm">
-        <h3 class="font-wizarding text-lg font-bold text-ink">Add a Book to Your List</h3>
-        <button onclick="closeAddBookModal()" class="text-muted hover:text-ink p-1">
+  <div id="add-book-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-xs p-4">
+    <div class="bg-[#0E2116] border border-borderWarm rounded-2xl max-w-md w-full p-6 shadow-2xl text-white">
+      <div class="flex items-center justify-between pb-3 border-b border-borderWarm/60">
+        <h3 class="font-display-serif text-lg font-bold text-white">Add a Book to Your Shelf</h3>
+        <button onclick="closeAddBookModal()" class="text-white hover:text-goldAccent p-1 cursor-pointer">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
           </svg>
@@ -443,20 +478,20 @@
       </div>
       <form onsubmit="handleAddBook(event)" class="mt-4 space-y-4">
         <div>
-          <label class="block text-xs font-semibold uppercase tracking-wider text-muted mb-1">Book Title *</label>
+          <label class="block text-xs font-bold uppercase tracking-wider text-white mb-1">Book Title *</label>
           <input id="new-book-title" type="text" required placeholder="e.g., Orthodoxy"
-            class="w-full bg-[#FBF7F0] border border-borderWarm rounded-xl px-3.5 py-2 text-sm text-ink focus:outline-none focus:border-forest" />
+            class="reflection-field w-full px-3.5 py-2 text-base" />
         </div>
         <div>
-          <label class="block text-xs font-semibold uppercase tracking-wider text-muted mb-1">Author *</label>
+          <label class="block text-xs font-bold uppercase tracking-wider text-white mb-1">Author *</label>
           <input id="new-book-author" type="text" required placeholder="e.g., G.K. Chesterton"
-            class="w-full bg-[#FBF7F0] border border-borderWarm rounded-xl px-3.5 py-2 text-sm text-ink focus:outline-none focus:border-forest" />
+            class="reflection-field w-full px-3.5 py-2 text-base" />
         </div>
         <div class="grid grid-cols-2 gap-3">
           <div>
-            <label class="block text-xs font-semibold uppercase tracking-wider text-muted mb-1">Category / Series</label>
+            <label class="block text-xs font-bold uppercase tracking-wider text-white mb-1">Category / Series</label>
             <select id="new-book-category"
-              class="w-full bg-[#FBF7F0] border border-borderWarm rounded-xl px-3 py-2 text-sm text-ink focus:outline-none focus:border-forest">
+              class="reflection-field w-full px-3 py-2 text-sm font-sans">
               <option value="Classic Literature">Classic Literature</option>
               <option value="Devotional & Theology">Devotional &amp; Theology</option>
               <option value="C.S. Lewis">C.S. Lewis</option>
@@ -467,18 +502,18 @@
             </select>
           </div>
           <div>
-            <label class="block text-xs font-semibold uppercase tracking-wider text-muted mb-1">ISBN (Optional)</label>
+            <label class="block text-xs font-bold uppercase tracking-wider text-white mb-1">ISBN (Optional)</label>
             <input id="new-book-isbn" type="text" placeholder="For cover image"
-              class="w-full bg-[#FBF7F0] border border-borderWarm rounded-xl px-3 py-2 text-sm text-ink focus:outline-none focus:border-forest" />
+              class="reflection-field w-full px-3 py-2 text-sm font-sans" />
           </div>
         </div>
         <div class="pt-2 flex justify-end gap-2">
           <button type="button" onclick="closeAddBookModal()"
-            class="px-4 py-2 rounded-xl border border-borderWarm bg-[#FBF7F0] text-sm text-muted hover:text-ink">
+            class="px-4 py-2 rounded-xl border border-borderWarm bg-[#163322] text-sm font-semibold text-white hover:border-goldAccent cursor-pointer">
             Cancel
           </button>
           <button type="submit"
-            class="px-4 py-2 rounded-xl bg-forest text-amber-50 text-sm font-medium hover:bg-forest/90">
+            class="px-4 py-2 rounded-xl bg-parchment text-ink border border-borderWarm text-sm font-bold hover:bg-ivoryField cursor-pointer">
             Add to Shelf
           </button>
         </div>
@@ -487,37 +522,37 @@
   </div>
 
   <!-- Toast Notification -->
-  <div id="toast" class="fixed bottom-5 right-5 z-50 bg-[#19120E] text-amber-100 border border-goldAccent/40 px-4 py-2.5 rounded-xl text-sm shadow-xl opacity-0 pointer-events-none transition-opacity duration-300"></div>
+  <div id="toast" class="fixed bottom-5 right-5 z-50 bg-[#0E2116] text-white border border-goldAccent px-4 py-2.5 rounded-xl text-sm font-medium shadow-2xl opacity-0 pointer-events-none transition-opacity duration-300"></div>
 
   <script>
-    // Complete Curated Book List with Expanded Series (Narnia, Hobbit/LOTR, Malcolm Guite's Merlin's Isle)
+    // Complete 41-Book Curated List with Expanded Series (Narnia, Hobbit/LOTR, Malcolm Guite's Merlin's Isle)
     const INITIAL_BOOKS = [
       { id: 'mere-christianity', title: 'Mere Christianity', author: 'C.S. Lewis', category: 'C.S. Lewis', isbn: '9780060652920', color: '#2B4C59' },
 
       // The Chronicles of Narnia (All 7 Books Individually Listed)
-      { id: 'narnia-1', title: "The Magician's Nephew", author: 'C.S. Lewis', series: 'The Chronicles of Narnia · Book 1', category: 'Narnia', isbn: '9780064471107', color: '#3B5E4B' },
-      { id: 'narnia-2', title: 'The Lion, the Witch and the Wardrobe', author: 'C.S. Lewis', series: 'The Chronicles of Narnia · Book 2', category: 'Narnia', isbn: '9780064471046', color: '#7D352B' },
-      { id: 'narnia-3', title: 'The Horse and His Boy', author: 'C.S. Lewis', series: 'The Chronicles of Narnia · Book 3', category: 'Narnia', isbn: '9780064471060', color: '#8A5A2B' },
-      { id: 'narnia-4', title: 'Prince Caspian', author: 'C.S. Lewis', series: 'The Chronicles of Narnia · Book 4', category: 'Narnia', isbn: '9780064471053', color: '#2F486D' },
-      { id: 'narnia-5', title: 'The Voyage of the Dawn Treader', author: 'C.S. Lewis', series: 'The Chronicles of Narnia · Book 5', category: 'Narnia', isbn: '9780064471077', color: '#275D63' },
-      { id: 'narnia-6', title: 'The Silver Chair', author: 'C.S. Lewis', series: 'The Chronicles of Narnia · Book 6', category: 'Narnia', isbn: '9780064471091', color: '#4B5267' },
-      { id: 'narnia-7', title: 'The Last Battle', author: 'C.S. Lewis', series: 'The Chronicles of Narnia · Book 7', category: 'Narnia', isbn: '9780064471084', color: '#5E3847' },
+      { id: 'narnia-1', title: "The Magician's Nephew", author: 'C.S. Lewis', series: 'The Chronicles of Narnia #1', category: 'Narnia', isbn: '9780064471107', color: '#3B5E4B' },
+      { id: 'narnia-2', title: 'The Lion, the Witch and the Wardrobe', author: 'C.S. Lewis', series: 'The Chronicles of Narnia #2', category: 'Narnia', isbn: '9780064471046', color: '#7D352B' },
+      { id: 'narnia-3', title: 'The Horse and His Boy', author: 'C.S. Lewis', series: 'The Chronicles of Narnia #3', category: 'Narnia', isbn: '9780064471060', color: '#8A5A2B' },
+      { id: 'narnia-4', title: 'Prince Caspian', author: 'C.S. Lewis', series: 'The Chronicles of Narnia #4', category: 'Narnia', isbn: '9780064471053', color: '#2F486D' },
+      { id: 'narnia-5', title: 'The Voyage of the Dawn Treader', author: 'C.S. Lewis', series: 'The Chronicles of Narnia #5', category: 'Narnia', isbn: '9780064471077', color: '#275D63' },
+      { id: 'narnia-6', title: 'The Silver Chair', author: 'C.S. Lewis', series: 'The Chronicles of Narnia #6', category: 'Narnia', isbn: '9780064471091', color: '#4B5267' },
+      { id: 'narnia-7', title: 'The Last Battle', author: 'C.S. Lewis', series: 'The Chronicles of Narnia #7', category: 'Narnia', isbn: '9780064471084', color: '#5E3847' },
 
       { id: 'true-vine', title: 'The True Vine', author: 'Andrew Murray', category: 'Devotional & Theology', isbn: '9780883684160', color: '#395738' },
 
       // The Hobbit & The Lord of the Rings (4 Separate Volumes)
       { id: 'hobbit', title: 'The Hobbit', author: 'J.R.R. Tolkien', series: 'Middle-earth · Prelude', category: 'Middle-earth', isbn: '9780547928227', color: '#2E593F' },
-      { id: 'lotr-1', title: 'The Fellowship of the Ring', author: 'J.R.R. Tolkien', series: 'The Lord of the Rings · Part I', category: 'Middle-earth', isbn: '9780547928210', color: '#6E352C' },
-      { id: 'lotr-2', title: 'The Two Towers', author: 'J.R.R. Tolkien', series: 'The Lord of the Rings · Part II', category: 'Middle-earth', isbn: '9780547928203', color: '#37465B' },
-      { id: 'lotr-3', title: 'The Return of the King', author: 'J.R.R. Tolkien', series: 'The Lord of the Rings · Part III', category: 'Middle-earth', isbn: '9780547928197', color: '#4A3B59' },
+      { id: 'lotr-1', title: 'The Fellowship of the Ring', author: 'J.R.R. Tolkien', series: 'The Lord of the Rings #1', category: 'Middle-earth', isbn: '9780547928210', color: '#6E352C' },
+      { id: 'lotr-2', title: 'The Two Towers', author: 'J.R.R. Tolkien', series: 'The Lord of the Rings #2', category: 'Middle-earth', isbn: '9780547928203', color: '#37465B' },
+      { id: 'lotr-3', title: 'The Return of the King', author: 'J.R.R. Tolkien', series: 'The Lord of the Rings #3', category: 'Middle-earth', isbn: '9780547928197', color: '#4A3B59' },
 
-      { id: 'treasury-of-prayer', title: 'A Treasury of Prayer', author: 'E.M. Bounds', category: 'Devotional & Theology', isbn: '9780871235572', color: '#6B4C35' },
+      { id: 'treasury-of-prayer', title: 'A Treasury of Prayer', author: 'Leonard Ravenhill / E.M. Bounds', category: 'Devotional & Theology', isbn: '9780871235572', color: '#6B4C35' },
 
       // Malcolm Guite's Merlin's Isle: An Arthuriad Series
-      { id: 'merlins-isle-1', title: "Merlin's Isle: Galahad and the Grail", author: 'Malcolm Guite', series: "Merlin's Isle: An Arthuriad · Vol. 1", category: "Merlin's Isle", isbn: '9781951872700', color: '#2C493E' },
-      { id: 'merlins-isle-2', title: "Merlin's Isle: The Coming of Arthur", author: 'Malcolm Guite', series: "Merlin's Isle: An Arthuriad · Vol. 2", category: "Merlin's Isle", isbn: '9781951872724', color: '#6E3B2E' },
-      { id: 'merlins-isle-3', title: "Merlin's Isle: Days of the Round Table", author: 'Malcolm Guite', series: "Merlin's Isle: An Arthuriad · Vol. 3", category: "Merlin's Isle", isbn: '', color: '#374B66' },
-      { id: 'merlins-isle-4', title: "Merlin's Isle: The Passing of Arthur", author: 'Malcolm Guite', series: "Merlin's Isle: An Arthuriad · Vol. 4", category: "Merlin's Isle", isbn: '', color: '#4A3C52' },
+      { id: 'merlins-isle-1', title: 'Galahad and the Grail', author: 'Malcolm Guite', series: "Merlin's Isle: An Arthuriad #1", category: "Merlin's Isle", isbn: '9781951872700', color: '#2C493E' },
+      { id: 'merlins-isle-2', title: 'The Coming of Arthur', author: 'Malcolm Guite', series: "Merlin's Isle: An Arthuriad #2", category: "Merlin's Isle", isbn: '9781951872724', color: '#6E3B2E' },
+      { id: 'merlins-isle-3', title: 'Days of the Round Table', author: 'Malcolm Guite', series: "Merlin's Isle: An Arthuriad #3", category: "Merlin's Isle", isbn: '', color: '#374B66' },
+      { id: 'merlins-isle-4', title: 'The Passing of Arthur', author: 'Malcolm Guite', series: "Merlin's Isle: An Arthuriad #4", category: "Merlin's Isle", isbn: '', color: '#4A3C52' },
 
       { id: 'holiness', title: 'Holiness', author: 'J.C. Ryle', category: 'Devotional & Theology', isbn: '9781848714854', color: '#34495E' },
       { id: 'east-of-eden', title: 'East of Eden', author: 'John Steinbeck', category: 'Classic Literature', isbn: '9780140186390', color: '#4F6348' },
@@ -533,7 +568,7 @@
       { id: 'anna-karenina', title: 'Anna Karenina', author: 'Leo Tolstoy', category: 'Russian Classics', isbn: '9780143035008', color: '#69343A' },
       { id: 'tolstoy-confessions', title: 'A Confession', author: 'Leo Tolstoy', category: 'Russian Classics', isbn: '9780140444735', color: '#49545C' },
       { id: 'war-and-peace', title: 'War and Peace', author: 'Leo Tolstoy', category: 'Russian Classics', isbn: '9781400079988', color: '#2F4654' },
-      { id: 'morning-and-evening', title: 'Morning and Evening', author: 'Charles H. Spurgeon', category: 'Devotional & Theology', isbn: '9781565630758', color: '#5C4632' },
+      { id: 'morning-and-evening', title: 'Morning and Evening', author: 'Charles Spurgeon', category: 'Devotional & Theology', isbn: '9781565630758', color: '#5C4632' },
       { id: 'duties-of-parents', title: 'The Duties of Parents', author: 'J.C. Ryle', category: 'Devotional & Theology', isbn: '9781848715806', color: '#3E574D' },
       { id: 'silmarillion', title: 'The Silmarillion', author: 'J.R.R. Tolkien', series: 'Middle-earth · First Age', category: 'Middle-earth', isbn: '9780618391110', color: '#253C54' },
       { id: 'tom-bombadil', title: 'The Adventures of Tom Bombadil', author: 'J.R.R. Tolkien', series: 'Middle-earth · Poetry', category: 'Middle-earth', isbn: '9780007557271', color: '#48633B' },
@@ -586,25 +621,16 @@
       return `https://www.thriftbooks.com/browse/?b.search=${query}`;
     }
 
-    // Open ThriftBooks reliably in a new tab
-    function openThriftBooks(event, url) {
-      if (event) {
-        event.preventDefault();
-        event.stopPropagation();
-      }
-      window.open(url, '_blank', 'noopener,noreferrer');
-    }
-
     // Generate Book Cover HTML (Open Library Cover + Bespoke Clothbound Fallback)
     function getCoverHTML(book, size = 'sm') {
       const bg = book.color || '#2E4A3E';
       const titleClass = size === 'lg' ? 'text-xs leading-tight px-2.5' : 'text-[8px] leading-[1.15] px-1';
-      const authorClass = size === 'lg' ? 'text-[10px] mt-1.5 opacity-80' : 'hidden';
+      const authorClass = size === 'lg' ? 'text-[10px] mt-1.5 opacity-90' : 'hidden';
 
       const fallbackCover = `
-        <div class="w-full h-full flex flex-col items-center justify-center text-center text-[#FAF7F2] select-none relative p-1"
-             style="background: linear-gradient(145deg, ${bg} 0%, #1B1917 100%);">
-          <div class="absolute inset-1 border border-[#FAF7F2]/25 rounded-[3px] pointer-events-none"></div>
+        <div class="w-full h-full flex flex-col items-center justify-center text-center text-white select-none relative p-1"
+             style="background: linear-gradient(145deg, ${bg} 0%, #121814 100%);">
+          <div class="absolute inset-1 border border-white/30 rounded-[3px] pointer-events-none"></div>
           <span class="font-editorial font-semibold ${titleClass} line-clamp-4 drop-shadow-xs">${escapeHTML(book.title)}</span>
           <span class="font-sans ${authorClass} truncate max-w-full">${escapeHTML(book.author)}</span>
         </div>
@@ -635,14 +661,14 @@
       let overallCompleted = 0;
       let notesCount = 0;
 
-      const currentYear = String(new Date().getFullYear());
-      const yearSet = new Set([currentYear]);
+      const defaultYear = '2026';
+      const yearSet = new Set([defaultYear]);
 
       state.books.forEach(b => {
         const d = state.userData[b.id];
         if (d && d.read) {
           overallCompleted++;
-          const yr = d.date && d.date.length >= 4 ? d.date.slice(0, 4) : currentYear;
+          const yr = d.date && d.date.length >= 4 ? d.date.slice(0, 4) : defaultYear;
           yearSet.add(yr);
         }
         if (d && ((d.notes && d.notes.trim()) || (d.quote && d.quote.trim()) || (d.headline && d.headline.trim()))) {
@@ -651,19 +677,19 @@
       });
 
       const yearSelect = document.getElementById('progress-year-select');
-      const previousSelected = yearSelect.value || currentYear;
+      const previousSelected = yearSelect.value || defaultYear;
       const sortedYears = Array.from(yearSet).sort((a, b) => Number(b) - Number(a));
       yearSelect.innerHTML = sortedYears
         .map(yr => `<option value="${yr}">${yr}</option>`)
         .join('');
-      yearSelect.value = sortedYears.includes(previousSelected) ? previousSelected : currentYear;
+      yearSelect.value = sortedYears.includes(previousSelected) ? previousSelected : defaultYear;
 
       const selectedYear = yearSelect.value;
       let yearCompleted = 0;
       state.books.forEach(b => {
         const d = state.userData[b.id];
         if (d && d.read) {
-          const yr = d.date && d.date.length >= 4 ? d.date.slice(0, 4) : currentYear;
+          const yr = d.date && d.date.length >= 4 ? d.date.slice(0, 4) : defaultYear;
           if (yr === selectedYear) {
             yearCompleted++;
           }
@@ -702,7 +728,7 @@
 
       if (completedQuotes.length === 0) {
         container.innerHTML = `
-          <p class="font-editorial italic text-sm text-muted">
+          <p class="font-editorial italic text-sm sm:text-base text-ink/85">
             Check off a book and add a favorite passage in its notes—your saved quotes will scroll here.
           </p>
         `;
@@ -711,11 +737,11 @@
 
       const buildItemHTML = (item) => `
         <button type="button" onclick="openBookPage('${item.book.id}')"
-          class="text-left group inline-flex flex-col justify-center shrink-0 max-w-md sm:max-w-lg px-4 py-1 border-r border-borderWarm/80 last:border-r-0 hover:bg-parchment/60 rounded-lg transition">
+          class="text-left group inline-flex flex-col justify-center shrink-0 max-w-md sm:max-w-lg px-4 py-1 border-r border-borderWarm/80 last:border-r-0 hover:bg-parchment/70 rounded-lg transition cursor-pointer">
           <p class="font-editorial italic text-sm sm:text-[15px] text-ink leading-snug line-clamp-2 group-hover:text-forest transition">
             &ldquo;${escapeHTML(item.quote)}&rdquo;
           </p>
-          <span class="text-[11px] text-muted mt-1 font-medium">
+          <span class="text-[11px] text-muted mt-1 font-semibold">
             — ${escapeHTML(item.book.title)}, <span class="italic">${escapeHTML(item.book.author)}</span>
           </span>
         </button>
@@ -748,9 +774,9 @@
       state.filter = filterName;
       document.querySelectorAll('.filter-btn').forEach(btn => {
         if (btn.dataset.filter === filterName) {
-          btn.className = 'filter-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-forest text-amber-50 border border-goldAccent/45 transition shadow-sm';
+          btn.className = 'filter-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-[#0E2116] text-white border border-goldAccent transition shadow-sm cursor-pointer';
         } else {
-          btn.className = 'filter-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-parchment/95 border border-borderWarm text-muted hover:text-ink transition';
+          btn.className = 'filter-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-parchment border border-borderWarm text-ink hover:bg-ivoryField transition cursor-pointer';
         }
       });
       renderBooks();
@@ -782,9 +808,9 @@
 
       if (filtered.length === 0) {
         container.innerHTML = `
-          <div class="bg-parchment/95 border border-borderWarm rounded-2xl p-10 text-center">
-            <p class="font-wizarding text-lg text-ink">No books match your current filter.</p>
-            <p class="text-sm text-muted mt-1">Try clearing your search or switching filter tabs.</p>
+          <div class="bg-[#0E2116]/95 border border-borderWarm rounded-2xl p-10 text-center text-white shadow-lg">
+            <p class="font-display-serif text-lg font-bold text-white">No books match your current filter.</p>
+            <p class="text-sm text-[#FDF8EE] mt-1">Try clearing your search or switching filter tabs.</p>
           </div>
         `;
         return;
@@ -798,14 +824,14 @@
         const snippet = d.headline || d.notes || '';
 
         return `
-          <div class="group bg-parchment/95 backdrop-blur-xs border ${isRead ? 'border-forest/50 bg-[#E7EFE9]/95' : 'border-borderWarm'} hover:border-goldAccent rounded-xl p-3 sm:p-4 flex items-center gap-3.5 sm:gap-4 transition shadow-md">
+          <div class="group bg-parchment border ${isRead ? 'border-forest bg-[#E7EFE9]' : 'border-borderWarm'} hover:border-goldAccent rounded-xl p-3 sm:p-4 flex items-center gap-3.5 sm:gap-4 transition shadow-md text-ink">
 
             <!-- Completion Checkbox -->
             <button onclick="toggleRead('${book.id}')" aria-label="Mark ${escapeHTML(book.title)} as ${isRead ? 'unread' : 'finished'}"
               class="w-6 h-6 rounded-lg border-2 flex items-center justify-center shrink-0 transition cursor-pointer ${
                 isRead
-                  ? 'bg-forest border-forest text-amber-50'
-                  : 'border-muted/45 hover:border-forest bg-[#FBF7F0]'
+                  ? 'bg-forest border-forest text-white'
+                  : 'border-muted hover:border-forest bg-ivoryField'
               }">
               ${isRead ? `
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
@@ -816,7 +842,7 @@
 
             <!-- Clickable Book Cover -> Links directly to ThriftBooks -->
             <a href="${thriftUrl}" target="_blank" rel="noopener noreferrer"
-               onclick="openThriftBooks(event, '${thriftUrl}')"
+               onclick="window.open(this.href, '_blank'); return false;"
                title="Find '${escapeHTML(book.title)}' on ThriftBooks"
                class="w-11 h-16 sm:w-12 sm:h-[72px] rounded-md overflow-hidden shrink-0 book-cover-wrap relative z-10 block cursor-pointer">
               ${getCoverHTML(book, 'sm')}
@@ -824,20 +850,20 @@
 
             <!-- Title, Author & Series Meta -->
             <div class="flex-1 min-w-0">
-              ${book.series ? `<div class="font-wizarding text-[10px] font-semibold uppercase tracking-wider text-terracotta truncate">${escapeHTML(book.series)}</div>` : ''}
+              ${book.series ? `<div class="font-display-serif text-[10px] font-bold uppercase tracking-wider text-terracotta truncate">${escapeHTML(book.series)}</div>` : ''}
               <div class="flex flex-wrap items-baseline gap-x-2">
                 <button onclick="openBookPage('${book.id}')"
                   class="text-left font-editorial text-xl sm:text-[22px] font-semibold leading-snug hover:text-terracotta transition cursor-pointer ${
-                    isRead ? 'line-through decoration-forest/45 text-ink/75' : 'text-ink'
+                    isRead ? 'line-through decoration-forest/60 text-ink/75' : 'text-ink'
                   }">
                   ${escapeHTML(book.title)}
                 </button>
-                <span class="text-xs sm:text-sm text-muted">by ${escapeHTML(book.author)}</span>
+                <span class="text-xs sm:text-sm font-medium text-muted">by ${escapeHTML(book.author)}</span>
               </div>
 
               ${snippet ? `
-                <p onclick="openBookPage('${book.id}')" class="text-xs text-muted mt-1 line-clamp-1 cursor-pointer hover:text-ink">
-                  <span class="text-forest font-semibold">Note:</span> ${escapeHTML(snippet)}
+                <p onclick="openBookPage('${book.id}')" class="text-xs text-ink/85 mt-1 line-clamp-1 cursor-pointer hover:text-forest">
+                  <span class="text-forest font-bold">Note:</span> ${escapeHTML(snippet)}
                 </p>
               ` : ''}
             </div>
@@ -845,9 +871,9 @@
             <!-- Right Actions: ThriftBooks Link & Blog Note Page Button -->
             <div class="flex items-center gap-2 shrink-0">
               <a href="${thriftUrl}" target="_blank" rel="noopener noreferrer"
-                 onclick="openThriftBooks(event, '${thriftUrl}')"
+                 onclick="window.open(this.href, '_blank'); return false;"
                  title="Search on ThriftBooks"
-                 class="hidden sm:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium text-muted hover:text-terracotta hover:bg-terracottaLight/70 transition">
+                 class="hidden sm:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold text-ink/80 hover:text-terracotta hover:bg-terracottaLight/80 transition">
                 <span>ThriftBooks</span>
                 <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
@@ -855,15 +881,15 @@
               </a>
 
               <button onclick="openBookPage('${book.id}')"
-                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition cursor-pointer ${
+                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer ${
                   hasNotes
-                    ? 'bg-forestLight text-forest border border-forest/25 hover:bg-forest hover:text-amber-50'
-                    : 'bg-[#FBF7F0] text-ink border border-borderWarm hover:border-goldAccent'
+                    ? 'bg-forest text-white border border-goldAccent hover:bg-forest/90'
+                    : 'bg-ivoryField text-ink border border-borderWarm hover:border-forest'
                 }">
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
                 </svg>
-                <span>${hasNotes ? 'Read Notes' : 'Write Notes'}</span>
+                <span>${hasNotes ? 'View Notes' : 'Write Notes'}</span>
               </button>
             </div>
 
@@ -891,7 +917,7 @@
       }
     }
 
-    // Open Single Book Blog Page / Note Editor
+    // Open Single Book Reflection Page / Note Editor
     function openBookPage(bookId) {
       const book = state.books.find(b => b.id === bookId);
       if (!book) return;
@@ -907,11 +933,11 @@
 
       const coverLink = document.getElementById('article-thrift-cover');
       coverLink.href = thriftUrl;
-      coverLink.onclick = (e) => openThriftBooks(e, thriftUrl);
+      coverLink.onclick = function () { window.open(this.href, '_blank'); return false; };
 
       const btnLink = document.getElementById('article-thrift-btn');
       btnLink.href = thriftUrl;
-      btnLink.onclick = (e) => openThriftBooks(e, thriftUrl);
+      btnLink.onclick = function () { window.open(this.href, '_blank'); return false; };
 
       document.getElementById('article-read-checkbox').checked = Boolean(d.read);
       document.getElementById('article-date').value = d.date || '';
@@ -921,6 +947,7 @@
 
       renderStars(d.rating || 0);
       updateWordCount();
+      updateArticleSavedPreview();
 
       document.getElementById('view-list').classList.add('hidden');
       document.getElementById('view-blog').classList.add('hidden');
@@ -962,7 +989,7 @@
       const container = document.getElementById('article-stars');
       container.innerHTML = [1, 2, 3, 4, 5].map(num => `
         <button type="button" onclick="setRating(${num})" aria-label="Rate ${num} stars"
-          class="text-base leading-none transition hover:scale-110 cursor-pointer ${num <= rating ? 'text-amber-500' : 'text-muted/35'}">
+          class="text-base leading-none transition hover:scale-110 cursor-pointer ${num <= rating ? 'text-goldAccent' : 'text-white/40'}">
           &#9733;
         </button>
       `).join('');
@@ -981,8 +1008,35 @@
         updatedAt: Date.now()
       };
       updateWordCount();
+      updateArticleSavedPreview();
       persist();
       flashSaved();
+    }
+
+    function updateArticleSavedPreview() {
+      const headline = document.getElementById('article-headline').value.trim();
+      const quote = document.getElementById('article-quote').value.trim();
+      const notes = document.getElementById('article-notes').value.trim();
+      const previewWrap = document.getElementById('article-saved-preview');
+
+      if (!headline && !quote && !notes) {
+        previewWrap.classList.add('hidden');
+        return;
+      }
+
+      previewWrap.classList.remove('hidden');
+      const hEl = document.getElementById('preview-headline');
+      const qEl = document.getElementById('preview-quote');
+      const nEl = document.getElementById('preview-notes');
+
+      hEl.textContent = headline;
+      hEl.style.display = headline ? 'block' : 'none';
+
+      qEl.textContent = quote ? `“${quote}”` : '';
+      qEl.style.display = quote ? 'block' : 'none';
+
+      nEl.textContent = notes;
+      nEl.style.display = notes ? 'block' : 'none';
     }
 
     function updateWordCount() {
@@ -999,7 +1053,7 @@
       saveTimer = setTimeout(() => el.classList.add('opacity-0'), 1500);
     }
 
-    // Switch between Checklist & Blog Feed Views
+    // Switch between Reading Shelf & Blog Feed Views
     function switchMainView(view) {
       const tabList = document.getElementById('tab-list');
       const tabBlog = document.getElementById('tab-blog');
@@ -1009,14 +1063,14 @@
       if (view === 'list') {
         document.getElementById('view-list').classList.remove('hidden');
         document.getElementById('view-blog').classList.add('hidden');
-        tabList.className = 'px-3.5 py-1.5 rounded-lg text-sm font-medium transition bg-parchment text-ink shadow-sm';
-        tabBlog.className = 'px-3.5 py-1.5 rounded-lg text-sm font-medium transition text-amber-100/80 hover:text-amber-100 flex items-center gap-1.5';
+        tabList.className = 'px-3.5 py-1.5 rounded-lg text-sm font-semibold transition bg-parchment text-ink shadow-sm cursor-pointer';
+        tabBlog.className = 'px-3.5 py-1.5 rounded-lg text-sm font-semibold transition text-white hover:text-goldAccent flex items-center gap-1.5 cursor-pointer';
         renderBooks();
       } else {
         document.getElementById('view-list').classList.add('hidden');
         document.getElementById('view-blog').classList.remove('hidden');
-        tabBlog.className = 'px-3.5 py-1.5 rounded-lg text-sm font-medium transition bg-parchment text-ink shadow-sm flex items-center gap-1.5';
-        tabList.className = 'px-3.5 py-1.5 rounded-lg text-sm font-medium transition text-amber-100/80 hover:text-amber-100';
+        tabBlog.className = 'px-3.5 py-1.5 rounded-lg text-sm font-semibold transition bg-parchment text-ink shadow-sm flex items-center gap-1.5 cursor-pointer';
+        tabList.className = 'px-3.5 py-1.5 rounded-lg text-sm font-semibold transition text-white hover:text-goldAccent cursor-pointer';
         renderBlogFeed();
       }
     }
@@ -1031,13 +1085,13 @@
 
       if (entries.length === 0) {
         container.innerHTML = `
-          <div class="bg-parchment/95 border border-borderWarm rounded-2xl p-12 text-center shadow-lg">
-            <h3 class="font-wizarding text-xl text-ink">No journal entries yet</h3>
-            <p class="text-sm text-muted max-w-md mx-auto mt-2">
-              Click <strong>Write Notes</strong> next to any book on your reading list to compose your first reflection page.
+          <div class="bg-[#0E2116]/95 border border-borderWarm rounded-2xl p-12 text-center shadow-xl text-white">
+            <h3 class="font-display-serif text-xl font-bold text-white">No journal entries yet</h3>
+            <p class="text-sm text-[#FDF8EE] max-w-md mx-auto mt-2">
+              Click <strong>Write Notes</strong> next to any book on your reading shelf to compose your first reflection page.
             </p>
-            <button onclick="switchMainView('list')" class="mt-5 px-4 py-2 rounded-xl bg-forest text-amber-50 text-sm font-medium">
-              Go to Reading List
+            <button onclick="switchMainView('list')" class="mt-5 px-4 py-2 rounded-xl bg-parchment text-ink border border-borderWarm text-sm font-bold hover:bg-ivoryField cursor-pointer">
+              Go to Reading Shelf
             </button>
           </div>
         `;
@@ -1050,42 +1104,42 @@
         const stars = data.rating ? '&#9733;'.repeat(data.rating) : '';
 
         return `
-          <article class="bg-parchment/98 border border-goldAccent/35 rounded-2xl p-6 sm:p-8 shadow-xl flex flex-col sm:flex-row gap-6">
+          <article class="bg-[#0E2116]/95 border border-borderWarm rounded-2xl p-6 sm:p-8 shadow-xl flex flex-col sm:flex-row gap-6 text-white">
             <a href="${thriftUrl}" target="_blank" rel="noopener noreferrer"
-               onclick="openThriftBooks(event, '${thriftUrl}')"
-               class="w-24 sm:w-28 aspect-[2/3] rounded-lg overflow-hidden shrink-0 book-cover-wrap self-start relative z-10 block">
+               onclick="window.open(this.href, '_blank'); return false;"
+               class="w-24 sm:w-28 aspect-[2/3] rounded-lg overflow-hidden shrink-0 book-cover-wrap self-start relative z-10 block border border-borderWarm">
               ${getCoverHTML(book, 'lg')}
             </a>
 
             <div class="flex-1 min-w-0">
-              <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-muted mb-1.5">
-                <span class="font-wizarding uppercase tracking-wider font-semibold text-terracotta">${escapeHTML(book.title)} · ${escapeHTML(book.author)}</span>
-                <span>${formattedDate} ${stars ? `<span class="text-amber-500 ml-1.5">${stars}</span>` : ''}</span>
+              <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-[#FDF8EE] mb-1.5">
+                <span class="font-display-serif uppercase tracking-wider font-bold text-goldAccent">${escapeHTML(book.title)} &bull; ${escapeHTML(book.author)}</span>
+                <span class="font-medium">${formattedDate} ${stars ? `<span class="text-goldAccent ml-1.5">${stars}</span>` : ''}</span>
               </div>
 
-              <h3 onclick="openBookPage('${book.id}')" class="font-wizarding text-xl font-bold text-ink hover:text-terracotta cursor-pointer transition">
+              <h3 onclick="openBookPage('${book.id}')" class="font-display-serif text-xl font-bold text-white hover:text-goldAccent cursor-pointer transition">
                 ${escapeHTML(data.headline || `Reflections on ${book.title}`)}
               </h3>
 
               ${data.quote ? `
-                <blockquote class="mt-3 pl-4 border-l-2 border-terracotta/60 font-editorial italic text-base text-muted">
+                <blockquote class="mt-3 pl-4 border-l-2 border-goldAccent font-editorial italic text-base sm:text-lg text-[#FDF8EE]">
                   &ldquo;${escapeHTML(data.quote)}&rdquo;
                 </blockquote>
               ` : ''}
 
               ${data.notes ? `
-                <p class="mt-3 font-editorial text-lg text-ink/90 leading-relaxed whitespace-pre-line line-clamp-5">
+                <p class="mt-3 font-editorial text-lg text-white leading-relaxed whitespace-pre-line line-clamp-5">
                   ${escapeHTML(data.notes)}
                 </p>
               ` : ''}
 
-              <div class="mt-4 pt-3 border-t border-borderWarm/70 flex items-center gap-4 text-xs font-medium">
-                <button onclick="openBookPage('${book.id}')" class="text-forest hover:underline cursor-pointer">
+              <div class="mt-4 pt-3 border-t border-borderWarm/40 flex items-center gap-4 text-xs font-semibold">
+                <button onclick="openBookPage('${book.id}')" class="text-goldAccent hover:underline cursor-pointer">
                   Edit Entry &rarr;
                 </button>
                 <a href="${thriftUrl}" target="_blank" rel="noopener noreferrer"
-                   onclick="openThriftBooks(event, '${thriftUrl}')"
-                   class="text-muted hover:text-terracotta">
+                   onclick="window.open(this.href, '_blank'); return false;"
+                   class="text-white/90 hover:text-goldAccent">
                   Find on ThriftBooks
                 </a>
               </div>
@@ -1185,4 +1239,3 @@
   </script>
 </body>
 </html>
-```
