@@ -6,108 +6,139 @@
   <title>The Woodruff Library</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Cinzel (Display Headings), Crimson Pro (Book Serif) & Inter (Clean UI) -->
+  <!-- Google Fonts: Cinzel (Middle-earth / Tolkien Display) & Crimson Pro (Literary Book Serif) & Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Crimson+Pro:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Crimson+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script>
     tailwind.config = {
       theme: {
         extend: {
           fontFamily: {
-            display: ['Cinzel', 'Georgia', 'serif'],
-            serif: ['Crimson Pro', 'Georgia', 'serif'],
-            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['"Cinzel"', 'Georgia', 'serif'],
+            serif: ['"Crimson Pro"', 'Georgia', 'serif'],
+            sans: ['"Inter"', 'system-ui', 'sans-serif'],
           },
           colors: {
-            parchment: '#FAF3E3',
+            parchment: '#F5EEDB',
             ivoryField: '#FDF8EE',
-            paper: '#E6DEC8',
-            ink: '#16261B',
-            muted: '#4A5446',
-            forest: '#163824',
-            forestDeep: '#0E2116',
-            forestLight: '#DCE8DF',
-            terracotta: '#8F5B1E',
-            terracottaLight: '#F4E8D4',
-            borderWarm: '#C5A059',
+            forest: '#0E2116',
+            forestMid: '#163322',
             goldAccent: '#F7D070',
+            goldBorder: '#C5A059',
+            terracotta: '#9A3412',
+            terracottaLight: '#FFEDD5',
+            ink: '#16261B',
+            borderWarm: '#C5A059',
           }
         }
       }
-    }
+    };
   </script>
   <style>
     body {
-      background-color: #09140E;
+      font-family: 'Inter', system-ui, sans-serif;
+      background-color: #0E2018;
       color: #FFFFFF;
-      font-family: 'Inter', sans-serif;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.72);
     }
-    .font-editorial {
-      font-family: 'Crimson Pro', Georgia, serif;
+
+    /* Full-Viewport Shire & Middle-earth Backdrop */
+    .shire-artwork-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-color: #0E2018;
+      background-size: cover;
+      background-position: center bottom;
+      background-repeat: no-repeat;
+      transition: background-image 0.4s ease;
     }
-    .font-display-serif {
-      font-family: 'Cinzel', Georgia, serif;
+
+    .shire-artwork-scrim {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background: linear-gradient(
+        180deg,
+        rgba(10, 24, 16, 0.22) 0%,
+        rgba(10, 24, 16, 0.12) 45%,
+        rgba(8, 18, 12, 0.28) 100%
+      );
     }
-    .text-shadow-dark {
-      text-shadow: 0 2px 6px rgba(4, 10, 6, 0.9);
-    }
-    /* Unified high-contrast ivory parchment form input styling across all reflection fields */
-    .reflection-field {
-      background-color: #FDF8EE;
-      color: #16261B;
-      border: 1.5px solid #C5A059;
-      border-radius: 8px;
-      font-family: 'Crimson Pro', Georgia, serif;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
-    }
-    .reflection-field::placeholder {
-      color: #6B7062;
-    }
-    .reflection-field:focus {
-      outline: none;
-      border-color: #F7D070;
-      box-shadow: 0 0 0 3px rgba(247, 208, 112, 0.32);
-    }
-    ::-webkit-scrollbar {
-      width: 8px;
-      height: 8px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #0E2116;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #3F5E49;
-      border-radius: 9999px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #F7D070;
-    }
+
+    /* Book Cover Hover & Depth */
     .book-cover-wrap {
-      box-shadow: 2px 4px 12px rgba(6, 15, 10, 0.42), inset 2px 0 3px rgba(255, 240, 200, 0.28);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35), inset 0 0 0 1px rgba(255, 255, 255, 0.18);
       transition: transform 0.22s ease, box-shadow 0.22s ease;
     }
     .book-cover-wrap:hover {
       transform: translateY(-2px) scale(1.04);
-      box-shadow: 0 0 14px rgba(247, 208, 112, 0.55), 4px 8px 16px rgba(6, 15, 10, 0.45);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.5), 0 0 0 2px #F7D070;
     }
+
+    /* Custom Checkbox */
+    .library-checkbox {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 1.45rem;
+      height: 1.45rem;
+      border: 2px solid #C5A059;
+      border-radius: 0.4rem;
+      background-color: rgba(14, 33, 22, 0.35);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.16s ease;
+      flex-shrink: 0;
+    }
+    .library-checkbox:hover {
+      border-color: #F7D070;
+      box-shadow: 0 0 0 3px rgba(247, 208, 112, 0.28);
+    }
+    .library-checkbox:checked {
+      background-color: #163322;
+      border-color: #F7D070;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 16 16' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M3.5 8.5L6.5 11.5L12.5 4.5' stroke='%23FFFFFF' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      background-size: 82% 82%;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    /* Matching Semi-Transparent Dark Glass Form Fields with White Text */
+    .reflection-field {
+      width: 100%;
+      background-color: rgba(14, 33, 22, 0.38);
+      backdrop-filter: blur(4px);
+      color: #FFFFFF;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.75);
+      color-scheme: dark;
+      border: 1.5px solid #C5A059;
+      border-radius: 8px;
+      padding: 0.65rem 0.9rem;
+      font-family: 'Crimson Pro', Georgia, serif;
+      font-size: 1.125rem;
+      line-height: 1.55;
+      transition: background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .reflection-field::placeholder {
+      color: rgba(255, 255, 255, 0.75);
+      font-style: italic;
+    }
+    .reflection-field:focus {
+      outline: none;
+      background-color: rgba(14, 33, 22, 0.62);
+      border-color: #F7D070;
+      box-shadow: 0 0 0 3px rgba(247, 208, 112, 0.35);
+    }
+
+    /* Scrolling Favorite Quotes Marquee */
     @keyframes marqueeScroll {
       0% { transform: translateX(0); }
       100% { transform: translateX(-50%); }
-    }
-    @keyframes twinkle {
-      0%, 100% { opacity: 0.25; }
-      50% { opacity: 0.9; }
-    }
-    @keyframes hearthGlow {
-      0%, 100% { opacity: 0.8; }
-      50% { opacity: 1; }
-    }
-    .star-twinkle {
-      animation: twinkle 4.2s ease-in-out infinite;
-    }
-    .shire-window {
-      animation: hearthGlow 3.4s ease-in-out infinite;
     }
     .quote-marquee-track {
       display: flex;
@@ -117,228 +148,290 @@
     .quote-marquee-wrap:hover .quote-marquee-track {
       animation-play-state: paused;
     }
+
+    /* Subtle text shadow for headings over scenic sky */
+    .lotr-text-shadow {
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85), 0 0 2px rgba(0, 0, 0, 0.7);
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-goldAccent/30 selection:text-ink relative overflow-x-hidden">
 
-  <!-- Full-Viewport Middle-earth Twilight Backdrop (Misty Mountains, Crescent Moon & The Shire / Bag End) -->
-  <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden" aria-hidden="true">
-    <!-- Starlit Twilight Sky Gradient -->
-    <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_#173025_0%,_#0E2018_54%,_#07100B_100%)]"></div>
+  <!-- Full-Viewport Painted Shire & Middle-earth Characters Backdrop -->
+  <div id="shire-bg-layer" class="shire-artwork-bg" aria-hidden="true">
+    <!-- Default Illustrated Shire & Fellowship/Hobbit Silhouette Artwork (shown unless custom image is set) -->
+    <svg id="default-shire-svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" class="w-full h-full block">
+      <defs>
+        <linearGradient id="shireSky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#1A3229" />
+          <stop offset="35%" stop-color="#355843" />
+          <stop offset="68%" stop-color="#C89B54" />
+          <stop offset="100%" stop-color="#F3C978" />
+        </linearGradient>
+        <radialGradient id="sunGlow" cx="58%" cy="56%" r="34%">
+          <stop offset="0%" stop-color="#FFF4C2" stop-opacity="0.95" />
+          <stop offset="45%" stop-color="#E6A94C" stop-opacity="0.45" />
+          <stop offset="100%" stop-color="#E6A94C" stop-opacity="0" />
+        </radialGradient>
+        <linearGradient id="hillFar" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#3B5B3E" />
+          <stop offset="100%" stop-color="#243D29" />
+        </linearGradient>
+        <linearGradient id="hillMid" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#486F3B" />
+          <stop offset="100%" stop-color="#223B22" />
+        </linearGradient>
+        <linearGradient id="hillNear" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#2C4C26" />
+          <stop offset="100%" stop-color="#112214" />
+        </linearGradient>
+      </defs>
 
-    <!-- Starlight & Golden Shire Lantern Mist -->
-    <div class="absolute top-12 right-[14%] w-44 h-44 rounded-full bg-amber-100/10 blur-2xl"></div>
-    <div class="absolute bottom-0 inset-x-0 h-64 bg-gradient-to-t from-amber-500/10 via-emerald-950/25 to-transparent"></div>
-
-    <!-- Middle-earth Landscape SVG: Misty Mountains, Party Tree & Bag End Hobbit-hole -->
-    <svg class="w-full h-full object-cover" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <!-- Stars of Varda -->
-      <circle cx="150" cy="105" r="1.5" fill="#FDE68A" class="star-twinkle" />
-      <circle cx="310" cy="68" r="1.2" fill="#FEF3C7" class="star-twinkle" style="animation-delay: 1.1s" />
-      <circle cx="480" cy="135" r="1.8" fill="#FDE68A" class="star-twinkle" style="animation-delay: 2.3s" />
-      <circle cx="710" cy="58" r="1.4" fill="#FFFBEB" class="star-twinkle" style="animation-delay: 0.7s" />
-      <circle cx="910" cy="115" r="1.6" fill="#FDE68A" class="star-twinkle" style="animation-delay: 1.8s" />
-      <circle cx="1090" cy="78" r="1.2" fill="#FEF3C7" class="star-twinkle" style="animation-delay: 2.9s" />
-      <circle cx="1320" cy="138" r="1.7" fill="#FDE68A" class="star-twinkle" style="animation-delay: 1.4s" />
-      <circle cx="220" cy="230" r="1.1" fill="#FEF3C7" opacity="0.5" />
-      <circle cx="560" cy="200" r="1.2" fill="#FDE68A" opacity="0.45" />
-      <circle cx="980" cy="220" r="1.1" fill="#FEF3C7" opacity="0.5" />
-
-      <!-- Crescent Moon Glow -->
-      <circle cx="1200" cy="135" r="34" fill="#FEF3C7" opacity="0.12" />
-      <path d="M1196 112 A 22 22 0 1 0 1218 148 A 17 17 0 1 1 1196 112 Z" fill="#FDE68A" opacity="0.72" />
+      <!-- Golden Sunset Sky -->
+      <rect width="1600" height="900" fill="url(#shireSky)" />
+      <rect width="1600" height="900" fill="url(#sunGlow)" />
 
       <!-- Distant Misty Mountains -->
-      <path d="M0 680 L 140 540 L 265 635 L 410 470 L 545 615 L 690 430 L 835 595 L 980 485 L 1135 620 L 1280 510 L 1440 650 L 1440 900 L 0 900 Z" fill="#0B1813" />
-      <!-- Snow-dusted Mountain Ridges -->
-      <path d="M410 470 L 385 510 L 405 505 L 418 518 L 435 505 Z" fill="#D1FAE5" opacity="0.14" />
-      <path d="M690 430 L 660 478 L 682 470 L 698 485 L 720 472 Z" fill="#D1FAE5" opacity="0.16" />
-      <path d="M980 485 L 955 525 L 975 518 L 990 530 L 1008 518 Z" fill="#D1FAE5" opacity="0.13" />
+      <path d="M0,520 L140,420 L250,475 L390,375 L520,460 L660,395 L790,480 L940,410 L1100,490 L1270,385 L1430,465 L1600,390 L1600,620 L0,620 Z" fill="#294238" opacity="0.55" />
 
-      <!-- Rolling Hills of The Shire -->
-      <path d="M0 735 Q 320 650 690 730 T 1440 705 L 1440 900 L 0 900 Z" fill="#09130F" />
-      <path d="M0 790 Q 460 725 920 795 T 1440 770 L 1440 900 L 0 900 Z" fill="#060D0A" />
+      <!-- Rolling Shire Hills -->
+      <path d="M0,560 Q320,470 680,545 T1360,515 Q1490,500 1600,535 L1600,900 L0,900 Z" fill="url(#hillFar)" />
+      <path d="M0,620 Q280,515 620,610 T1280,565 Q1460,540 1600,590 L1600,900 L0,900 Z" fill="url(#hillMid)" />
 
-      <!-- Bag End Hobbit-Hole Nestled in the Hill & Party Tree Silhouette -->
-      <g fill="#050A08">
-        <!-- Hobbiton Hill Mound -->
-        <path d="M440 830 Q 670 675 910 830 Z" />
-        <!-- Chimney & Gentle Smoke Wisp -->
-        <rect x="735" y="705" width="14" height="28" rx="2" />
-        <path d="M742 700 Q 735 685 745 672 Q 754 660 746 646" stroke="#D1FAE5" stroke-opacity="0.16" stroke-width="2.5" stroke-linecap="round" fill="none" />
-        <!-- Party Tree Silhouette on the Left -->
-        <rect x="332" y="675" width="12" height="75" />
-        <circle cx="338" cy="655" r="42" />
-        <circle cx="308" cy="672" r="28" />
-        <circle cx="368" cy="672" r="28" />
-        <!-- Stone Garden Fence -->
-        <path d="M490 795 Q 675 765 860 795" stroke="#162921" stroke-width="4" fill="none" />
+      <!-- Winding Brandywine / Water Stream -->
+      <path d="M840,565 Q780,615 835,665 T760,775 L845,775 Q905,695 860,645 T875,565 Z" fill="#D9B777" opacity="0.55" />
+
+      <!-- Bag End Hobbit Hole (Left Hillside) -->
+      <g transform="translate(150, 535)">
+        <!-- Chimney & Smoke -->
+        <rect x="135" y="-22" width="16" height="32" rx="2" fill="#6E4730" />
+        <path d="M143,-26 Q155,-48 142,-70 Q130,-92 146,-115" stroke="#F5EEDB" stroke-width="5" stroke-linecap="round" fill="none" opacity="0.35" />
+        <!-- Round Green Door -->
+        <circle cx="95" cy="48" r="32" fill="#2A6F37" stroke="#E7C882" stroke-width="4" />
+        <circle cx="95" cy="48" r="2.8" fill="#F7D070" />
+        <!-- Round Glowing Windows -->
+        <circle cx="42" cy="46" r="13" fill="#F7D070" stroke="#5A3921" stroke-width="3" />
+        <circle cx="148" cy="46" r="13" fill="#F7D070" stroke="#5A3921" stroke-width="3" />
+        <!-- Stone Garden Wall -->
+        <path d="M-20,82 Q95,72 215,86" stroke="#7A7668" stroke-width="9" stroke-linecap="round" fill="none" />
       </g>
 
-      <!-- Warm Glowing Round Hobbit Windows & Round Green Front Door -->
-      <g class="shire-window">
-        <!-- Round Bag End Front Door -->
-        <circle cx="675" cy="768" r="21" fill="#1E462F" stroke="#F7D070" stroke-opacity="0.55" stroke-width="2" />
-        <circle cx="675" cy="768" r="2.5" fill="#FBBF24" />
-        <!-- Round Glowing Parlor Windows -->
-        <circle cx="615" cy="770" r="11" fill="#FBBF24" />
-        <line x1="615" y1="759" x2="615" y2="781" stroke="#050A08" stroke-width="1.8" />
-        <line x1="604" y1="770" x2="626" y2="770" stroke="#050A08" stroke-width="1.8" />
+      <!-- The Party Tree (Right Hillside) -->
+      <g transform="translate(1235, 430)">
+        <path d="M45,145 L53,75 L35,45 M53,85 L78,52 M50,95 L22,68" stroke="#2D2318" stroke-width="11" stroke-linecap="round" fill="none" />
+        <ellipse cx="52" cy="48" rx="88" ry="48" fill="#2C4E24" />
+        <ellipse cx="22" cy="56" rx="54" ry="34" fill="#375F2B" />
+        <ellipse cx="86" cy="54" rx="58" ry="36" fill="#23411D" />
+      </g>
 
-        <circle cx="735" cy="770" r="11" fill="#FBBF24" />
-        <line x1="735" y1="759" x2="735" y2="781" stroke="#050A08" stroke-width="1.8" />
-        <line x1="724" y1="770" x2="746" y2="770" stroke="#050A08" stroke-width="1.8" />
+      <!-- Foreground Meadow & Stone Bridge -->
+      <path d="M0,710 Q450,655 920,715 T1600,685 L1600,900 L0,900 Z" fill="url(#hillNear)" />
+      <path d="M1260,745 Q1380,705 1510,755 L1510,795 Q1380,745 1260,795 Z" fill="#5D5B52" />
 
-        <circle cx="565" cy="776" r="8" fill="#F59E0B" opacity="0.88" />
-        <circle cx="785" cy="776" r="8" fill="#F59E0B" opacity="0.88" />
+      <!-- Silhouettes of Gandalf, Bilbo, Frodo, Sam, Merry, Pippin, Thorin, Aragorn, Legolas & Gimli along the Shire Lane -->
+      <g fill="#121E15" opacity="0.92">
+        <!-- Gandalf with Pointed Hat & Staff -->
+        <g transform="translate(495, 650)">
+          <polygon points="22,0 8,34 36,34" />
+          <ellipse cx="22" cy="34" rx="22" ry="5" />
+          <path d="M10,36 L34,36 L42,126 L4,126 Z" />
+          <line x1="46" y1="24" x2="48" y2="126" stroke="#121E15" stroke-width="4" stroke-linecap="round" />
+          <circle cx="46" cy="21" r="4" fill="#F7D070" />
+        </g>
+        <!-- Frodo & Sam -->
+        <g transform="translate(565, 695)">
+          <circle cx="14" cy="12" r="8" />
+          <path d="M4,22 L24,22 L27,78 L3,78 Z" />
+          <circle cx="44" cy="14" r="8" />
+          <path d="M34,24 L54,24 L57,78 L33,78 Z" />
+        </g>
+        <!-- Bilbo with Walking Stick -->
+        <g transform="translate(675, 698)">
+          <circle cx="16" cy="12" r="8" />
+          <path d="M6,22 L26,22 L28,76 L5,76 Z" />
+          <line x1="0" y1="36" x2="0" y2="76" stroke="#121E15" stroke-width="3" />
+        </g>
+        <!-- Thorin & Gimli -->
+        <g transform="translate(730, 682)">
+          <circle cx="16" cy="12" r="8" />
+          <path d="M4,22 L28,22 L31,90 L2,90 Z" />
+          <circle cx="52" cy="24" r="8" />
+          <path d="M38,34 L66,34 L69,90 L36,90 Z" />
+        </g>
+        <!-- Aragorn, Legolas & Gimli / Rangers -->
+        <g transform="translate(830, 645)">
+          <!-- Aragorn -->
+          <circle cx="16" cy="12" r="8" />
+          <path d="M4,22 L28,22 L32,118 L2,118 Z" />
+          <!-- Legolas with Bow -->
+          <circle cx="58" cy="12" r="8" />
+          <path d="M46,22 L70,22 L73,118 L44,118 Z" />
+          <path d="M72,18 Q92,55 72,92" stroke="#121E15" stroke-width="3" fill="none" />
+        </g>
+        <!-- Merry & Pippin near the Stone Bridge -->
+        <g transform="translate(1155, 698)">
+          <circle cx="14" cy="12" r="7.5" />
+          <path d="M5,21 L23,21 L25,74 L4,74 Z" />
+          <circle cx="46" cy="13" r="7.5" />
+          <path d="M37,22 L55,22 L57,74 L36,74 Z" />
+        </g>
       </g>
     </svg>
   </div>
+  <div class="shire-artwork-scrim" aria-hidden="true"></div>
 
-  <!-- Top Editorial Header (High-Contrast Deep Forest Green with Pure White & Gold Text) -->
-  <header class="border-b border-borderWarm bg-[#0E2116]/95 backdrop-blur-md sticky top-0 z-30 shadow-xl">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-      <div>
-        <h1 class="font-display-serif text-2xl sm:text-3xl font-bold tracking-wide text-white text-shadow-dark">
+  <!-- Top Editorial Header (Translucent Deep Forest Green with Pure White & Gold Text) -->
+  <header class="relative z-10 border-b border-borderWarm/70 bg-forest/55 backdrop-blur-sm shadow-xl">
+    <div class="max-w-6xl mx-auto px-4 sm:px-8 py-5 sm:py-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+      <div class="flex items-center gap-3.5">
+        <!-- Tolkien / One Ring & Leaf Emblem -->
+        <div class="w-11 h-11 rounded-full bg-forestMid/55 border-2 border-goldAccent flex items-center justify-center shadow-inner shrink-0">
+          <svg class="w-6 h-6 text-goldAccent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="12" cy="12" r="8" />
+            <path d="M8.5 14.5C9.5 11.5 12 9.5 15.5 9.5C15.5 13 13.5 15.5 10.5 16.5" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+        <h1 class="font-display text-2xl sm:text-3xl font-bold tracking-wide text-white lotr-text-shadow">
           The Woodruff Library
         </h1>
       </div>
 
-      <!-- Main View Switcher (Reading Shelf vs. Journal Entries) -->
-      <nav class="flex items-center gap-1.5 bg-[#153121] p-1 rounded-xl border border-borderWarm self-start sm:self-auto">
-        <button id="tab-list" onclick="switchMainView('list')"
-          class="px-3.5 py-1.5 rounded-lg text-sm font-semibold transition bg-parchment text-ink shadow-sm cursor-pointer">
-          Reading Shelf
+      <!-- Navigation Switcher -->
+      <nav class="flex items-center gap-2 bg-forestMid/45 p-1.5 rounded-xl border border-borderWarm/70 self-start md:self-auto">
+        <button id="nav-list-btn" onclick="switchView('list')" class="px-4 py-2 rounded-lg text-sm font-semibold transition cursor-pointer bg-goldAccent text-ink shadow-sm" style="text-shadow: none;">
+          Reading List
         </button>
-        <button id="tab-blog" onclick="switchMainView('blog')"
-          class="px-3.5 py-1.5 rounded-lg text-sm font-semibold transition text-white hover:text-goldAccent flex items-center gap-1.5 cursor-pointer">
+        <button id="nav-blog-btn" onclick="switchView('blog')" class="px-4 py-2 rounded-lg text-sm font-semibold transition cursor-pointer text-white hover:text-goldAccent flex items-center gap-2">
           <span>Journal Entries</span>
-          <span id="notes-badge" class="text-xs bg-goldAccent text-ink px-1.5 py-0.5 rounded-full font-bold">0</span>
+          <span id="journal-count-badge" class="text-xs px-2 py-0.5 rounded-full bg-forest/60 border border-borderWarm/60 text-goldAccent font-bold">0</span>
         </button>
       </nav>
     </div>
   </header>
 
   <!-- Main Content Container -->
-  <main class="relative z-10 flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+  <main class="relative z-10 flex-1 max-w-6xl w-full mx-auto px-4 sm:px-8 py-7 sm:py-9">
 
-    <!-- ==================== VIEW 1: READING SHELF ==================== -->
-    <div id="view-list" class="space-y-6">
-
-      <!-- Top Banner: Completed Books Favorite Quotes Feed & Yearly Progress Card -->
-      <section class="bg-parchment border border-borderWarm rounded-2xl p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 sm:gap-6 shadow-xl text-ink">
-        <!-- Scrolling Feed of Favorite Quotes from Completed Books -->
-        <div class="flex-1 min-w-0 overflow-hidden">
-          <div class="flex items-center justify-between mb-2">
-            <span class="font-display-serif text-[11px] uppercase tracking-[0.14em] font-bold text-terracotta flex items-center gap-1.5">
-              <span class="w-2 h-2 rounded-full bg-terracotta inline-block"></span>
-              <span>Favorite Quotes &bull; Completed Books</span>
+    <!-- ==================== VIEW 1: READING LIST ==================== -->
+    <div id="view-list">
+      <!-- Top Summary Row: Scrolling Favorite Quotes Ticker + Yearly Completion Counter -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 mb-7 items-stretch">
+        <!-- Scrolling Favorite Quotes from Completed Books -->
+        <div class="lg:col-span-2 bg-forest/40 backdrop-blur-sm border border-borderWarm/80 rounded-2xl p-4 sm:p-5 shadow-xl flex flex-col justify-between overflow-hidden">
+          <div class="flex items-center justify-between gap-2 mb-2.5">
+            <span class="text-xs font-display uppercase tracking-widest text-white font-bold flex items-center gap-2">
+              <svg class="w-4 h-4 text-goldAccent shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M9.983 3v7.391c0 5.704-3.731 9.57-8.983 10.609l-.995-2.151c2.432-.917 3.995-3.638 3.995-5.849h-4v-10h9.983zm14.017 0v7.391c0 5.704-3.748 9.571-9 10.609l-.996-2.151c2.433-.917 3.996-3.638 3.996-5.849h-3.983v-10h9.983z"/>
+              </svg>
+              Favorite Quotes · Completed Books
             </span>
-            <span id="quotes-feed-count" class="text-xs font-semibold text-ink"></span>
+            <span id="quotes-feed-count" class="text-xs text-white/90 font-medium">0 quotes saved</span>
           </div>
-
-          <div id="quotes-feed-container" class="relative overflow-hidden rounded-xl bg-ivoryField border border-borderWarm py-3 px-4 min-h-[76px] flex items-center shadow-inner">
-            <!-- Populated dynamically via JS -->
+          <div id="quotes-ticker-container" class="flex-1 flex items-center min-h-[3.25rem]">
+            <!-- Populated dynamically by renderQuotesTicker() -->
           </div>
         </div>
 
-        <!-- Yearly Reading Progress Card -->
-        <div class="bg-ivoryField border border-borderWarm rounded-xl p-4 md:w-[260px] shrink-0 shadow-xs text-ink">
-          <div class="flex items-center justify-between mb-1.5 gap-2">
-            <div class="flex items-center gap-1.5">
-              <span class="text-xs font-bold uppercase tracking-wider text-ink">Completed in</span>
-              <select id="progress-year-select" onchange="updateStats()"
-                aria-label="Select year for books completed"
-                class="text-xs font-bold text-white bg-forest border border-borderWarm rounded-md px-2 py-0.5 focus:outline-none focus:border-goldAccent cursor-pointer">
-              </select>
+        <!-- Yearly Books Completed Card -->
+        <div class="bg-forest/40 backdrop-blur-sm border border-borderWarm/80 rounded-2xl p-5 shadow-xl flex flex-col justify-between">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <label for="progress-year-select" class="text-xs font-display uppercase tracking-wider text-white font-bold">
+              Books Completed
+            </label>
+            <select id="progress-year-select" onchange="handleYearChange(this.value)"
+                    class="bg-forestMid/50 text-white border border-borderWarm rounded-lg px-2.5 py-1 text-xs font-semibold focus:outline-none focus:border-goldAccent cursor-pointer">
+            </select>
+          </div>
+          <div class="flex items-baseline justify-between my-1">
+            <div>
+              <span id="yearly-read-count" class="font-display text-3xl sm:text-4xl font-bold text-white lotr-text-shadow">0</span>
+              <span id="yearly-read-label" class="text-sm text-white/95 ml-1.5 font-medium">books in 2026</span>
             </div>
-            <span id="progress-year-count" class="font-display-serif text-lg font-bold text-forest">0 books</span>
+            <span id="overall-progress-label" class="text-xs font-semibold text-white bg-forestMid/50 px-2.5 py-1 rounded-full border border-borderWarm/60">
+              0 / 41 total
+            </span>
           </div>
-          <div class="w-full h-2.5 bg-paper rounded-full overflow-hidden border border-borderWarm/50">
-            <div id="progress-bar" class="h-full bg-gradient-to-r from-terracotta via-amber-600 to-forest rounded-full transition-all duration-500" style="width: 0%"></div>
-          </div>
-          <div class="flex items-center justify-between mt-2 text-xs font-medium text-ink">
-            <span id="progress-overall">0 / 41 total</span>
-            <button onclick="openAddBookModal()" class="text-terracotta hover:underline font-bold cursor-pointer">+ Add Book</button>
+          <div class="w-full h-2.5 bg-forestMid/50 rounded-full overflow-hidden border border-borderWarm/50 mt-2">
+            <div id="progress-bar-fill" class="h-full bg-goldAccent rounded-full transition-all duration-500" style="width: 0%"></div>
           </div>
         </div>
-      </section>
+      </div>
 
-      <!-- Filters & Search Toolbar -->
-      <section class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <!-- Status Filter Pills -->
-        <div class="flex flex-wrap items-center gap-1.5">
-          <button onclick="setFilter('all')" data-filter="all"
-            class="filter-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-[#0E2116] text-white border border-goldAccent transition shadow-sm cursor-pointer">
-            All Books
+      <!-- Filter & Search Controls -->
+      <div class="bg-forest/40 backdrop-blur-sm border border-borderWarm/80 rounded-2xl p-4 mb-6 shadow-xl flex flex-col md:flex-row gap-3.5 items-stretch md:items-center justify-between">
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="setFilter('all')" data-filter="all" class="filter-tab px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer bg-goldAccent text-ink" style="text-shadow: none;">
+            All Books (<span id="count-all">41</span>)
           </button>
-          <button onclick="setFilter('unread')" data-filter="unread"
-            class="filter-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-parchment border border-borderWarm text-ink hover:bg-ivoryField transition cursor-pointer">
-            To Read
+          <button onclick="setFilter('unread')" data-filter="unread" class="filter-tab px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer bg-forestMid/45 text-white hover:border-goldAccent border border-borderWarm/60">
+            To Read (<span id="count-unread">41</span>)
           </button>
-          <button onclick="setFilter('read')" data-filter="read"
-            class="filter-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-parchment border border-borderWarm text-ink hover:bg-ivoryField transition cursor-pointer">
-            Finished
+          <button onclick="setFilter('read')" data-filter="read" class="filter-tab px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer bg-forestMid/45 text-white hover:border-goldAccent border border-borderWarm/60">
+            Completed (<span id="count-read">0</span>)
           </button>
-          <button onclick="setFilter('noted')" data-filter="noted"
-            class="filter-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-parchment border border-borderWarm text-ink hover:bg-ivoryField transition cursor-pointer">
-            With Notes
+          <button onclick="setFilter('noted')" data-filter="noted" class="filter-tab px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer bg-forestMid/45 text-white hover:border-goldAccent border border-borderWarm/60">
+            With Notes (<span id="count-noted">0</span>)
           </button>
         </div>
 
-        <!-- Search & Series Dropdown -->
-        <div class="flex items-center gap-2">
-          <select id="series-filter" onchange="renderBooks()"
-            class="bg-parchment border border-borderWarm rounded-lg px-3 py-1.5 text-xs sm:text-sm font-medium text-ink focus:outline-none focus:border-goldAccent cursor-pointer">
-            <option value="all">All Series &amp; Authors</option>
-            <option value="Narnia">Chronicles of Narnia (7)</option>
-            <option value="Middle-earth">Middle-earth / Tolkien (6)</option>
-            <option value="Merlin's Isle">Merlin's Isle — Malcolm Guite (4)</option>
-            <option value="C.S. Lewis">C.S. Lewis (Non-Fiction)</option>
-            <option value="Russian Classics">Russian Literature</option>
-            <option value="Devotional & Theology">Devotional &amp; Theology</option>
-            <option value="Classic Literature">Classic Literature &amp; Philosophy</option>
-          </select>
-
-          <div class="relative flex-1 sm:w-48">
-            <input id="search-input" type="text" oninput="renderBooks()" placeholder="Search title or author..."
-              class="w-full bg-parchment border border-borderWarm rounded-lg pl-8 pr-3 py-1.5 text-xs sm:text-sm text-ink placeholder:text-muted focus:outline-none focus:border-goldAccent" />
-            <svg class="w-3.5 h-3.5 text-ink absolute left-2.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/>
-            </svg>
-          </div>
+        <div class="relative w-full md:w-72">
+          <input type="text" id="search-input" oninput="renderBookList()" placeholder="Search title, author, or series..."
+                 class="w-full bg-forestMid/40 focus:bg-forestMid/65 text-white placeholder-white/75 border border-borderWarm rounded-xl pl-9 pr-3.5 py-2 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-goldAccent transition" />
+          <svg class="w-4 h-4 text-white/85 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35" stroke-linecap="round"/>
+          </svg>
         </div>
-      </section>
+      </div>
 
-      <!-- Books Checklist Container -->
-      <section id="books-container" class="space-y-2.5">
-        <!-- Populated dynamically via JS -->
-      </section>
+      <!-- Book List Container -->
+      <div id="book-list-container" class="space-y-3">
+        <!-- Rendered dynamically -->
+      </div>
 
-      <!-- Footer Export / Utility Strip (High-Contrast Solid Forest Panel with Pure White & Gold Text) -->
-      <footer class="mt-8 bg-[#0E2116]/95 border border-borderWarm rounded-2xl px-5 py-4 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-white shadow-lg">
-        <p class="text-[#FDF8EE] font-medium">Your reading progress and journal notes are saved automatically in this browser.</p>
-        <div class="flex items-center gap-3 shrink-0">
-          <button onclick="exportMarkdown()" class="px-3.5 py-2 rounded-lg bg-parchment border border-borderWarm hover:bg-ivoryField text-ink font-semibold transition cursor-pointer">
+      <!-- Footer Export / Utility Strip -->
+      <footer class="mt-8 bg-forest/40 backdrop-blur-sm border border-borderWarm/80 rounded-2xl px-5 py-4 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-white shadow-xl">
+        <p class="text-white font-medium">Your reading progress and journal notes are saved automatically in this browser.</p>
+        <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+          <input type="file" id="custom-bg-input" accept="image/*" class="hidden" onchange="handleCustomBgUpload(event)" />
+          <button type="button" onclick="document.getElementById('custom-bg-input').click()" class="px-3.5 py-2 rounded-lg bg-forestMid/45 border border-borderWarm hover:border-goldAccent text-white font-semibold transition cursor-pointer">
+            Set Background Image
+          </button>
+          <button id="reset-bg-btn" type="button" onclick="resetCustomBg()" class="hidden px-3 py-2 rounded-lg bg-forestMid/45 border border-borderWarm/70 hover:border-goldAccent text-white font-semibold transition cursor-pointer">
+            Reset Shire Art
+          </button>
+          <button onclick="exportMarkdown()" class="px-3.5 py-2 rounded-lg bg-forestMid/45 border border-borderWarm hover:border-goldAccent text-white font-semibold transition cursor-pointer">
             Export Journal (.md)
           </button>
-          <button onclick="openAddBookModal()" class="px-3.5 py-2 rounded-lg bg-forest text-white border border-goldAccent hover:bg-forest/80 font-semibold transition cursor-pointer">
+          <button onclick="openAddBookModal()" class="px-3.5 py-2 rounded-lg bg-goldAccent text-ink border border-goldAccent hover:brightness-105 font-bold transition cursor-pointer" style="text-shadow: none;">
             + Add New Book
           </button>
         </div>
       </footer>
     </div>
 
-    <!-- ==================== VIEW 2: JOURNAL / BLOG FEED ==================== -->
-    <div id="view-blog" class="hidden space-y-6">
-      <div class="bg-[#0E2116]/95 border border-borderWarm rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-end justify-between gap-3 shadow-xl text-white">
+    <!-- ==================== VIEW 2: INDIVIDUAL BOOK REFLECTION PAGE ==================== -->
+    <div id="view-reflection" class="hidden">
+      <button onclick="switchView('list')" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-forest/45 backdrop-blur-sm border border-borderWarm text-white hover:text-goldAccent text-sm font-semibold mb-5 shadow-lg transition cursor-pointer">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path d="M19 12H5M12 19l-7-7 7-7" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Back to Reading List
+      </button>
+
+      <article id="reflection-article" class="bg-forest/45 backdrop-blur-sm border border-borderWarm rounded-2xl p-6 sm:p-9 shadow-2xl text-white">
+        <!-- Populated dynamically when opening a book's reflection page -->
+      </article>
+    </div>
+
+    <!-- ==================== VIEW 3: ALL JOURNAL ENTRIES BLOG FEED ==================== -->
+    <div id="view-blog" class="hidden">
+      <div class="bg-forest/45 backdrop-blur-sm border border-borderWarm rounded-2xl p-6 mb-6 shadow-xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <span class="font-display-serif text-xs uppercase tracking-widest text-goldAccent font-bold">Commonplace Entries</span>
-          <h2 class="font-display-serif text-2xl sm:text-3xl font-bold text-white mt-1 text-shadow-dark">Reading Reflections &amp; Notes</h2>
-          <p class="text-sm text-[#FDF8EE] mt-1">All the book essays, quotes, and thoughts you have recorded so far.</p>
+          <h2 class="font-display text-2xl font-bold text-white lotr-text-shadow">Commonplace Journal Entries</h2>
+          <p class="text-sm text-white/95 mt-1">All of your saved book reflections, favorite quotes, and reading notes in one place.</p>
         </div>
-        <button onclick="switchMainView('list')" class="text-sm font-semibold text-goldAccent hover:underline self-start sm:self-auto cursor-pointer">
-          &larr; Back to Reading Shelf
+        <button onclick="exportMarkdown()" class="px-4 py-2 rounded-xl bg-goldAccent text-ink font-bold text-sm hover:brightness-105 transition cursor-pointer self-start sm:self-auto" style="text-shadow: none;">
+          Export All (.md)
         </button>
       </div>
 
@@ -347,253 +440,882 @@
       </div>
     </div>
 
-    <!-- ==================== VIEW 3: SINGLE BOOK REFLECTION PAGE / NOTE EDITOR ==================== -->
-    <div id="view-article" class="hidden">
-      <div class="mb-5 flex items-center justify-between bg-[#0E2116]/92 border border-borderWarm rounded-xl px-4 py-2.5 shadow-md">
-        <button onclick="closeBookPage()" class="inline-flex items-center gap-1.5 text-sm font-semibold text-white hover:text-goldAccent transition cursor-pointer">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
-          </svg>
-          <span>Back to Reading Shelf</span>
-        </button>
-        <span id="save-indicator" class="text-xs text-goldAccent font-bold opacity-0 transition-opacity">Saved to journal</span>
-      </div>
-
-      <!-- High-Contrast Deep Forest Green Panel with Pure White Text & Matching Ivory Parchment Form Fields -->
-      <article class="bg-[#0E2116]/95 border border-borderWarm rounded-2xl p-6 sm:p-10 shadow-2xl text-white">
-        <!-- Article Header with Cover & ThriftBooks Link -->
-        <div class="flex flex-col sm:flex-row gap-6 sm:gap-8 pb-8 border-b border-borderWarm/60">
-          <a id="article-thrift-cover" href="#" target="_blank" rel="noopener noreferrer" title="Find this book on ThriftBooks"
-            class="shrink-0 self-start group relative">
-            <div id="article-cover-box" class="w-32 sm:w-36 aspect-[2/3] rounded-lg overflow-hidden book-cover-wrap bg-paper border border-borderWarm"></div>
-            <span class="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-goldAccent group-hover:underline">
-              <span>ThriftBooks</span>
-              <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
-              </svg>
-            </span>
-          </a>
-
-          <div class="flex-1 flex flex-col justify-between">
-            <div>
-              <div id="article-series-badge" class="font-display-serif text-xs uppercase tracking-wider font-bold text-goldAccent mb-1"></div>
-              <h1 id="article-title" class="font-display-serif text-2xl sm:text-3xl font-bold text-white leading-tight text-shadow-dark"></h1>
-              <p id="article-author" class="font-editorial italic text-xl text-[#FDF8EE] mt-1"></p>
-            </div>
-
-            <!-- Reading Status, Date Finished & Rating Controls -->
-            <div class="mt-6 pt-5 border-t border-borderWarm/40 flex flex-wrap items-center gap-4">
-              <label class="inline-flex items-center gap-2.5 cursor-pointer select-none bg-[#163322] px-3.5 py-2 rounded-lg border border-borderWarm hover:border-goldAccent transition">
-                <input id="article-read-checkbox" type="checkbox" onchange="toggleArticleRead()"
-                  class="w-4 h-4 rounded accent-goldAccent cursor-pointer" />
-                <span class="text-sm font-semibold text-white">Finished Reading</span>
-              </label>
-
-              <div class="flex items-center gap-2">
-                <label for="article-date" class="text-xs font-bold uppercase tracking-wider text-white">Date Finished:</label>
-                <input id="article-date" type="date" onchange="saveArticleFields()"
-                  class="reflection-field px-3 py-1.5 text-sm font-medium" />
-              </div>
-
-              <!-- Star Rating -->
-              <div class="flex items-center gap-1.5 bg-[#163322] px-3 py-1.5 rounded-lg border border-borderWarm">
-                <span class="text-xs font-bold uppercase tracking-wider text-white mr-1">Rating:</span>
-                <div id="article-stars" class="flex items-center gap-1">
-                  <!-- Stars injected by JS -->
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Blog Writing Area (Unified Ivory Parchment Fields & Pure White Labels) -->
-        <div class="mt-8 space-y-6">
-          <div>
-            <label for="article-headline" class="block font-display-serif text-xs uppercase tracking-wider font-bold text-white mb-2">
-              Entry Headline
-            </label>
-            <input id="article-headline" type="text" oninput="saveArticleFields()"
-              placeholder="Give your reflection a title (e.g., 'On Joy, Longing, and the Shadowlands')..."
-              class="reflection-field w-full text-lg sm:text-xl font-semibold px-4 py-3.5" />
-          </div>
-
-          <div>
-            <label for="article-quote" class="block font-display-serif text-xs uppercase tracking-wider font-bold text-white mb-2">
-              Favorite Passage or Quote
-            </label>
-            <textarea id="article-quote" rows="2" oninput="saveArticleFields()"
-              placeholder="Transcribe a memorable line or passage from the book..."
-              class="reflection-field w-full italic text-base sm:text-lg px-4 py-3.5"></textarea>
-          </div>
-
-          <div>
-            <div class="flex items-center justify-between mb-2">
-              <label for="article-notes" class="block font-display-serif text-xs uppercase tracking-wider font-bold text-white">
-                Reflection &amp; Notes
-              </label>
-              <span id="word-count" class="text-xs font-semibold text-[#FDF8EE]">0 words</span>
-            </div>
-            <textarea id="article-notes" rows="11" oninput="saveArticleFields()"
-              placeholder="Write your thoughts, theological or literary takeaways, favorite characters, and how this book moved you..."
-              class="reflection-field w-full text-lg leading-relaxed px-5 py-4"></textarea>
-          </div>
-
-          <!-- Saved Entry Live Preview on Book Page in Pure White -->
-          <div id="article-saved-preview" class="hidden pt-6 border-t border-borderWarm/50 space-y-3 text-white">
-            <div class="font-display-serif text-xs uppercase tracking-wider font-bold text-goldAccent">
-              Saved Reflection Preview
-            </div>
-            <h2 id="preview-headline" class="font-display-serif text-xl font-bold text-white"></h2>
-            <blockquote id="preview-quote" class="pl-4 border-l-2 border-goldAccent font-editorial italic text-lg text-white"></blockquote>
-            <p id="preview-notes" class="font-editorial text-lg leading-relaxed text-white whitespace-pre-line"></p>
-          </div>
-
-          <div class="flex items-center justify-between pt-4 border-t border-borderWarm/40">
-            <a id="article-thrift-btn" href="#" target="_blank" rel="noopener noreferrer"
-              class="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-goldAccent hover:underline">
-              <span>View editions on ThriftBooks</span>
-              <span>&rarr;</span>
-            </a>
-            <button onclick="closeBookPage()"
-              class="px-5 py-2.5 rounded-xl bg-parchment text-ink border border-borderWarm text-sm font-bold hover:bg-ivoryField transition shadow-sm cursor-pointer">
-              Done &amp; Return to Shelf
-            </button>
-          </div>
-        </div>
-      </article>
-    </div>
-
   </main>
 
-  <!-- Add Book Modal -->
-  <div id="add-book-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-xs p-4">
-    <div class="bg-[#0E2116] border border-borderWarm rounded-2xl max-w-md w-full p-6 shadow-2xl text-white">
-      <div class="flex items-center justify-between pb-3 border-b border-borderWarm/60">
-        <h3 class="font-display-serif text-lg font-bold text-white">Add a Book to Your Shelf</h3>
-        <button onclick="closeAddBookModal()" class="text-white hover:text-goldAccent p-1 cursor-pointer">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
-          </svg>
-        </button>
+  <!-- Add New Book Modal -->
+  <div id="add-book-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/65 backdrop-blur-sm p-4">
+    <div class="bg-forest/75 backdrop-blur-md border-2 border-borderWarm rounded-2xl max-w-md w-full p-6 shadow-2xl text-white">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="font-display text-xl font-bold text-white">Add a Book to Your Shelf</h3>
+        <button onclick="closeAddBookModal()" class="text-ivoryField/80 hover:text-goldAccent text-xl font-bold px-2 cursor-pointer">&times;</button>
       </div>
-      <form onsubmit="handleAddBook(event)" class="mt-4 space-y-4">
+      <form onsubmit="addNewBook(event)" class="space-y-4">
         <div>
-          <label class="block text-xs font-bold uppercase tracking-wider text-white mb-1">Book Title *</label>
-          <input id="new-book-title" type="text" required placeholder="e.g., Orthodoxy"
-            class="reflection-field w-full px-3.5 py-2 text-base" />
+          <label class="block text-xs font-display uppercase tracking-wider text-goldAccent font-bold mb-1.5">Book Title *</label>
+          <input type="text" id="new-book-title" required placeholder="e.g., Orthodoxy" class="reflection-field" />
         </div>
         <div>
-          <label class="block text-xs font-bold uppercase tracking-wider text-white mb-1">Author *</label>
-          <input id="new-book-author" type="text" required placeholder="e.g., G.K. Chesterton"
-            class="reflection-field w-full px-3.5 py-2 text-base" />
+          <label class="block text-xs font-display uppercase tracking-wider text-goldAccent font-bold mb-1.5">Author *</label>
+          <input type="text" id="new-book-author" required placeholder="e.g., G.K. Chesterton" class="reflection-field" />
         </div>
-        <div class="grid grid-cols-2 gap-3">
-          <div>
-            <label class="block text-xs font-bold uppercase tracking-wider text-white mb-1">Category / Series</label>
-            <select id="new-book-category"
-              class="reflection-field w-full px-3 py-2 text-sm font-sans">
-              <option value="Classic Literature">Classic Literature</option>
-              <option value="Devotional & Theology">Devotional &amp; Theology</option>
-              <option value="C.S. Lewis">C.S. Lewis</option>
-              <option value="Middle-earth">Middle-earth</option>
-              <option value="Narnia">Chronicles of Narnia</option>
-              <option value="Merlin's Isle">Merlin's Isle</option>
-              <option value="Russian Classics">Russian Literature</option>
-            </select>
-          </div>
-          <div>
-            <label class="block text-xs font-bold uppercase tracking-wider text-white mb-1">ISBN (Optional)</label>
-            <input id="new-book-isbn" type="text" placeholder="For cover image"
-              class="reflection-field w-full px-3 py-2 text-sm font-sans" />
-          </div>
+        <div>
+          <label class="block text-xs font-display uppercase tracking-wider text-goldAccent font-bold mb-1.5">Series / Category (Optional)</label>
+          <input type="text" id="new-book-series" placeholder="e.g., Christian Apologetics" class="reflection-field" />
         </div>
-        <div class="pt-2 flex justify-end gap-2">
-          <button type="button" onclick="closeAddBookModal()"
-            class="px-4 py-2 rounded-xl border border-borderWarm bg-[#163322] text-sm font-semibold text-white hover:border-goldAccent cursor-pointer">
-            Cancel
-          </button>
-          <button type="submit"
-            class="px-4 py-2 rounded-xl bg-parchment text-ink border border-borderWarm text-sm font-bold hover:bg-ivoryField cursor-pointer">
-            Add to Shelf
-          </button>
+        <div class="flex justify-end gap-2.5 pt-2">
+          <button type="button" onclick="closeAddBookModal()" class="px-4 py-2 rounded-lg bg-forestMid/55 border border-borderWarm text-white text-sm font-semibold cursor-pointer">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-lg bg-goldAccent text-ink text-sm font-bold hover:brightness-105 cursor-pointer" style="text-shadow: none;">Add Book</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- Toast Notification -->
-  <div id="toast" class="fixed bottom-5 right-5 z-50 bg-[#0E2116] text-white border border-goldAccent px-4 py-2.5 rounded-xl text-sm font-medium shadow-2xl opacity-0 pointer-events-none transition-opacity duration-300"></div>
+  <!-- Non-blocking Toast Notification -->
+  <div id="toast-banner" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 bg-forest border-2 border-goldAccent text-white px-4 py-3 rounded-xl shadow-2xl text-sm font-semibold">
+    <span class="w-2.5 h-2.5 rounded-full bg-goldAccent"></span>
+    <span id="toast-message">Saved!</span>
+  </div>
 
   <script>
-    // Complete 41-Book Curated List with Expanded Series (Narnia, Hobbit/LOTR, Malcolm Guite's Merlin's Isle)
+    // =========================================================================
+    // 1. INITIAL BOOK CATALOG (41 Individual Titles, Series Expanded Line-by-Line)
+    // =========================================================================
     const INITIAL_BOOKS = [
-      { id: 'mere-christianity', title: 'Mere Christianity', author: 'C.S. Lewis', category: 'C.S. Lewis', isbn: '9780060652920', color: '#2B4C59' },
+      { id: 'mere-christianity', title: 'Mere Christianity', author: 'C.S. Lewis', series: 'Theology & Apologetics', isbn: '9780060652920', color: '#7C2D12' },
 
-      // The Chronicles of Narnia (All 7 Books Individually Listed)
-      { id: 'narnia-1', title: "The Magician's Nephew", author: 'C.S. Lewis', series: 'The Chronicles of Narnia #1', category: 'Narnia', isbn: '9780064471107', color: '#3B5E4B' },
-      { id: 'narnia-2', title: 'The Lion, the Witch and the Wardrobe', author: 'C.S. Lewis', series: 'The Chronicles of Narnia #2', category: 'Narnia', isbn: '9780064471046', color: '#7D352B' },
-      { id: 'narnia-3', title: 'The Horse and His Boy', author: 'C.S. Lewis', series: 'The Chronicles of Narnia #3', category: 'Narnia', isbn: '9780064471060', color: '#8A5A2B' },
-      { id: 'narnia-4', title: 'Prince Caspian', author: 'C.S. Lewis', series: 'The Chronicles of Narnia #4', category: 'Narnia', isbn: '9780064471053', color: '#2F486D' },
-      { id: 'narnia-5', title: 'The Voyage of the Dawn Treader', author: 'C.S. Lewis', series: 'The Chronicles of Narnia #5', category: 'Narnia', isbn: '9780064471077', color: '#275D63' },
-      { id: 'narnia-6', title: 'The Silver Chair', author: 'C.S. Lewis', series: 'The Chronicles of Narnia #6', category: 'Narnia', isbn: '9780064471091', color: '#4B5267' },
-      { id: 'narnia-7', title: 'The Last Battle', author: 'C.S. Lewis', series: 'The Chronicles of Narnia #7', category: 'Narnia', isbn: '9780064471084', color: '#5E3847' },
+      // The Chronicles of Narnia (Each Book on a Separate Line)
+      { id: 'narnia-1', title: "The Magician's Nephew", author: 'C.S. Lewis', series: 'The Chronicles of Narnia · Book 1', isbn: '9780064471107', color: '#1E3A8A' },
+      { id: 'narnia-2', title: 'The Lion, the Witch and the Wardrobe', author: 'C.S. Lewis', series: 'The Chronicles of Narnia · Book 2', isbn: '9780064471046', color: '#991B1B' },
+      { id: 'narnia-3', title: 'The Horse and His Boy', author: 'C.S. Lewis', series: 'The Chronicles of Narnia · Book 3', isbn: '9780064471060', color: '#92400E' },
+      { id: 'narnia-4', title: 'Prince Caspian', author: 'C.S. Lewis', series: 'The Chronicles of Narnia · Book 4', isbn: '9780064471053', color: '#115E59' },
+      { id: 'narnia-5', title: 'The Voyage of the Dawn Treader', author: 'C.S. Lewis', series: 'The Chronicles of Narnia · Book 5', isbn: '9780064471077', color: '#1D4ED8' },
+      { id: 'narnia-6', title: 'The Silver Chair', author: 'C.S. Lewis', series: 'The Chronicles of Narnia · Book 6', isbn: '9780064471091', color: '#374151' },
+      { id: 'narnia-7', title: 'The Last Battle', author: 'C.S. Lewis', series: 'The Chronicles of Narnia · Book 7', isbn: '9780064471084', color: '#581C87' },
 
-      { id: 'true-vine', title: 'The True Vine', author: 'Andrew Murray', category: 'Devotional & Theology', isbn: '9780883684160', color: '#395738' },
+      { id: 'true-vine', title: 'The True Vine', author: 'Andrew Murray', series: 'Devotional Classic', isbn: '9780802487667', color: '#14532D' },
 
-      // The Hobbit & The Lord of the Rings (4 Separate Volumes)
-      { id: 'hobbit', title: 'The Hobbit', author: 'J.R.R. Tolkien', series: 'Middle-earth · Prelude', category: 'Middle-earth', isbn: '9780547928227', color: '#2E593F' },
-      { id: 'lotr-1', title: 'The Fellowship of the Ring', author: 'J.R.R. Tolkien', series: 'The Lord of the Rings #1', category: 'Middle-earth', isbn: '9780547928210', color: '#6E352C' },
-      { id: 'lotr-2', title: 'The Two Towers', author: 'J.R.R. Tolkien', series: 'The Lord of the Rings #2', category: 'Middle-earth', isbn: '9780547928203', color: '#37465B' },
-      { id: 'lotr-3', title: 'The Return of the King', author: 'J.R.R. Tolkien', series: 'The Lord of the Rings #3', category: 'Middle-earth', isbn: '9780547928197', color: '#4A3B59' },
+      // The Hobbit & The Lord of the Rings (Each Book on a Separate Line)
+      { id: 'hobbit', title: 'The Hobbit', author: 'J.R.R. Tolkien', series: 'Middle-earth · Prelude', isbn: '9780547928227', color: '#166534' },
+      { id: 'lotr-1', title: 'The Fellowship of the Ring', author: 'J.R.R. Tolkien', series: 'The Lord of the Rings · Part I', isbn: '9780547928210', color: '#7F1D1D' },
+      { id: 'lotr-2', title: 'The Two Towers', author: 'J.R.R. Tolkien', series: 'The Lord of the Rings · Part II', isbn: '9780547928203', color: '#1E293B' },
+      { id: 'lotr-3', title: 'The Return of the King', author: 'J.R.R. Tolkien', series: 'The Lord of the Rings · Part III', isbn: '9780547928197', color: '#854D0E' },
 
-      { id: 'treasury-of-prayer', title: 'A Treasury of Prayer', author: 'Leonard Ravenhill / E.M. Bounds', category: 'Devotional & Theology', isbn: '9780871235572', color: '#6B4C35' },
+      { id: 'treasury-of-prayer', title: 'A Treasury of Prayer', author: 'E.M. Bounds', series: 'Devotional & Prayer', isbn: '9780871235770', color: '#3F2E56' },
 
-      // Malcolm Guite's Merlin's Isle: An Arthuriad Series
-      { id: 'merlins-isle-1', title: 'Galahad and the Grail', author: 'Malcolm Guite', series: "Merlin's Isle: An Arthuriad #1", category: "Merlin's Isle", isbn: '9781951872700', color: '#2C493E' },
-      { id: 'merlins-isle-2', title: 'The Coming of Arthur', author: 'Malcolm Guite', series: "Merlin's Isle: An Arthuriad #2", category: "Merlin's Isle", isbn: '9781951872724', color: '#6E3B2E' },
-      { id: 'merlins-isle-3', title: 'Days of the Round Table', author: 'Malcolm Guite', series: "Merlin's Isle: An Arthuriad #3", category: "Merlin's Isle", isbn: '', color: '#374B66' },
-      { id: 'merlins-isle-4', title: 'The Passing of Arthur', author: 'Malcolm Guite', series: "Merlin's Isle: An Arthuriad #4", category: "Merlin's Isle", isbn: '', color: '#4A3C52' },
+      // Malcolm Guite - Merlin's Isle: An Arthuriad (Each Book on a Separate Line)
+      { id: 'merlins-isle-1', title: 'Galahad and the Grail', author: 'Malcolm Guite', series: "Merlin's Isle: An Arthuriad · Book 1", isbn: '9781786224521', color: '#1E3A5F' },
+      { id: 'merlins-isle-2', title: 'The Coming of Arthur', author: 'Malcolm Guite', series: "Merlin's Isle: An Arthuriad · Book 2", isbn: '9781786225269', color: '#7C2D12' },
+      { id: 'merlins-isle-3', title: 'Days of the Round Table', author: 'Malcolm Guite', series: "Merlin's Isle: An Arthuriad · Book 3", isbn: '9781786225757', color: '#14532D' },
+      { id: 'merlins-isle-4', title: 'The Passing of Arthur', author: 'Malcolm Guite', series: "Merlin's Isle: An Arthuriad · Book 4", isbn: '9781786226181', color: '#4C1D95' },
 
-      { id: 'holiness', title: 'Holiness', author: 'J.C. Ryle', category: 'Devotional & Theology', isbn: '9781848714854', color: '#34495E' },
-      { id: 'east-of-eden', title: 'East of Eden', author: 'John Steinbeck', category: 'Classic Literature', isbn: '9780140186390', color: '#4F6348' },
-      { id: 'screwtape-letters', title: 'The Screwtape Letters', author: 'C.S. Lewis', category: 'C.S. Lewis', isbn: '9780060652937', color: '#7A3028' },
-      { id: 'great-divorce', title: 'The Great Divorce', author: 'C.S. Lewis', category: 'C.S. Lewis', isbn: '9780060652951', color: '#435369' },
-      { id: 'pilgrims-progress', title: "The Pilgrim's Progress", author: 'John Bunyan', category: 'Devotional & Theology', isbn: '9780140439014', color: '#5D4834' },
-      { id: 'divine-comedy', title: 'The Divine Comedy', author: 'Dante Alighieri', category: 'Classic Literature', isbn: '9780142437223', color: '#732C2C' },
-      { id: 'les-miserables', title: 'Les Misérables', author: 'Victor Hugo', category: 'Classic Literature', isbn: '9780451419439', color: '#2B3A55' },
-      { id: 'man-who-was-thursday', title: 'The Man Who Was Thursday', author: 'G.K. Chesterton', category: 'Classic Literature', isbn: '9780486251219', color: '#5A3E4C' },
-      { id: 'sense-and-sensibility', title: 'Sense and Sensibility', author: 'Jane Austen', category: 'Classic Literature', isbn: '9780141439662', color: '#4D6658' },
-      { id: 'crime-and-punishment', title: 'Crime and Punishment', author: 'Fyodor Dostoevsky', category: 'Russian Classics', isbn: '9780143058144', color: '#4B2E2B' },
-      { id: 'brothers-karamazov', title: 'The Brothers Karamazov', author: 'Fyodor Dostoevsky', category: 'Russian Classics', isbn: '9780374528379', color: '#3A322D' },
-      { id: 'anna-karenina', title: 'Anna Karenina', author: 'Leo Tolstoy', category: 'Russian Classics', isbn: '9780143035008', color: '#69343A' },
-      { id: 'tolstoy-confessions', title: 'A Confession', author: 'Leo Tolstoy', category: 'Russian Classics', isbn: '9780140444735', color: '#49545C' },
-      { id: 'war-and-peace', title: 'War and Peace', author: 'Leo Tolstoy', category: 'Russian Classics', isbn: '9781400079988', color: '#2F4654' },
-      { id: 'morning-and-evening', title: 'Morning and Evening', author: 'Charles Spurgeon', category: 'Devotional & Theology', isbn: '9781565630758', color: '#5C4632' },
-      { id: 'duties-of-parents', title: 'The Duties of Parents', author: 'J.C. Ryle', category: 'Devotional & Theology', isbn: '9781848715806', color: '#3E574D' },
-      { id: 'silmarillion', title: 'The Silmarillion', author: 'J.R.R. Tolkien', series: 'Middle-earth · First Age', category: 'Middle-earth', isbn: '9780618391110', color: '#253C54' },
-      { id: 'tom-bombadil', title: 'The Adventures of Tom Bombadil', author: 'J.R.R. Tolkien', series: 'Middle-earth · Poetry', category: 'Middle-earth', isbn: '9780007557271', color: '#48633B' },
-      { id: 'augustine-confessions', title: 'Confessions', author: 'Saint Augustine', category: 'Devotional & Theology', isbn: '9780199537822', color: '#593A2B' },
-      { id: 'against-the-machine', title: 'Against the Machine', author: 'Paul Kingsnorth', category: 'Classic Literature', isbn: '9781802062441', color: '#2F3D36' },
-      { id: 'lily-of-the-field', title: 'The Lily of the Field and the Bird of the Air', author: 'Søren Kierkegaard', category: 'Devotional & Theology', isbn: '9780691170336', color: '#4B6352' },
-      { id: 'princess-and-the-goblin', title: 'The Princess and the Goblin', author: 'George MacDonald', category: 'Classic Literature', isbn: '9780141332482', color: '#453B61' },
-      { id: 'the-giver', title: 'The Giver', author: 'Lois Lowry', category: 'Classic Literature', isbn: '9780544336261', color: '#3D525C' }
+      { id: 'holiness', title: 'Holiness', author: 'J.C. Ryle', series: 'Christian Classic', isbn: '9780851513768', color: '#312E81' },
+      { id: 'east-of-eden', title: 'East of Eden', author: 'John Steinbeck', series: 'American Literature', isbn: '9780140186390', color: '#9A3412' },
+      { id: 'screwtape-letters', title: 'The Screwtape Letters', author: 'C.S. Lewis', series: 'Christian Satire', isbn: '9780060652937', color: '#881337' },
+      { id: 'great-divorce', title: 'The Great Divorce', author: 'C.S. Lewis', series: 'Allegorical Fantasy', isbn: '9780060652951', color: '#1E40AF' },
+      { id: 'pilgrims-progress', title: "The Pilgrim's Progress", author: 'John Bunyan', series: 'Christian Allegory', isbn: '9780141439716', color: '#713F12' },
+      { id: 'divine-comedy', title: 'The Divine Comedy', author: 'Dante Alighieri', series: 'Epic Poetry', isbn: '9780142437223', color: '#7F1D1D' },
+      { id: 'les-miserables', title: 'Les Misérables', author: 'Victor Hugo', series: 'French Literature', isbn: '9780451419439', color: '#1E3A8A' },
+      { id: 'man-who-was-thursday', title: 'The Man Who Was Thursday', author: 'G.K. Chesterton', series: 'Metaphysical Thriller', isbn: '9780140183887', color: '#3730A3' },
+      { id: 'sense-and-sensibility', title: 'Sense and Sensibility', author: 'Jane Austen', series: 'English Literature', isbn: '9780141439662', color: '#065F46' },
+      { id: 'crime-and-punishment', title: 'Crime and Punishment', author: 'Fyodor Dostoevsky', series: 'Russian Literature', isbn: '9780140449136', color: '#1F2937' },
+      { id: 'brothers-karamazov', title: 'The Brothers Karamazov', author: 'Fyodor Dostoevsky', series: 'Russian Literature', isbn: '9780374528379', color: '#451A03' },
+      { id: 'anna-karenina', title: 'Anna Karenina', author: 'Leo Tolstoy', series: 'Russian Literature', isbn: '9780143035008', color: '#831843' },
+      { id: 'tolstoy-confessions', title: 'A Confession', author: 'Leo Tolstoy', series: 'Spiritual Memoir', isbn: '9780140444735', color: '#3F3F46' },
+      { id: 'war-and-peace', title: 'War and Peace', author: 'Leo Tolstoy', series: 'Russian Literature', isbn: '9781400079988', color: '#78350F' },
+      { id: 'morning-and-evening', title: 'Morning and Evening', author: 'Charles H. Spurgeon', series: 'Daily Devotional', isbn: '9781433531842', color: '#14532D' },
+      { id: 'duties-of-parents', title: 'The Duties of Parents', author: 'J.C. Ryle', series: 'Christian Living', isbn: '9781848715806', color: '#1E3A5F' },
+      { id: 'silmarillion', title: 'The Silmarillion', author: 'J.R.R. Tolkien', series: 'Middle-earth · Mythopoeia', isbn: '9780544338012', color: '#0F172A' },
+      { id: 'tom-bombadil', title: 'The Adventures of Tom Bombadil', author: 'J.R.R. Tolkien', series: 'Middle-earth · Verse', isbn: '9780007557271', color: '#15803D' },
+      { id: 'augustine-confessions', title: 'Confessions', author: 'Saint Augustine', series: 'Patristic Classic', isbn: '9780199537822', color: '#5B21B6' },
+      { id: 'against-the-machine', title: 'Against the Machine', author: 'Paul Kingsnorth', series: 'Cultural Critique', isbn: '9780593714645', color: '#292524' },
+      { id: 'lily-of-the-field', title: 'The Lily of the Field and the Bird of the Air', author: 'Søren Kierkegaard', series: 'Philosophy & Devotion', isbn: '9780691170695', color: '#365314' },
+      { id: 'princess-and-the-goblin', title: 'The Princess and the Goblin', author: 'George MacDonald', series: 'Mythopoeic Fantasy', isbn: '9780141332482', color: '#6D28D9' },
+      { id: 'the-giver', title: 'The Giver', author: 'Lois Lowry', series: 'Dystopian Fiction', isbn: '9780544336261', color: '#0369A1' }
     ];
 
+    // =========================================================================
+    // 2. STATE & STORAGE MANAGEMENT
+    // =========================================================================
     const STORAGE_KEY = 'commonplace_library_v1';
+    const CUSTOM_BG_KEY = 'woodruff_custom_shire_bg';
+    const CURRENT_YEAR = String(new Date().getFullYear());
+
     let state = {
       books: [],
       userData: {},
       filter: 'all',
+      selectedYear: CURRENT_YEAR,
       activeBookId: null
     };
 
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          books: state.books,
+          userData: state.userData
+        }));
+      } catch (e) {
+        console.warn('Could not persist state to localStorage:', e);
+      }
+    }
+
+    // =========================================================================
+    // 3. SHIRE BACKGROUND UPLOAD & RESTORE HANDLERS (Attached globally)
+    // =========================================================================
+    function applySavedCustomBg() {
+      const savedBg = localStorage.getItem(CUSTOM_BG_KEY);
+      const bgLayer = document.getElementById('shire-bg-layer');
+      const defaultSvg = document.getElementById('default-shire-svg');
+      const resetBtn = document.getElementById('reset-bg-btn');
+
+      if (!bgLayer) return;
+
+      if (savedBg) {
+        bgLayer.style.backgroundImage = `url('${savedBg}')`;
+        if (defaultSvg) defaultSvg.style.display = 'none';
+        if (resetBtn) resetBtn.classList.remove('hidden');
+      } else {
+        // Also check if user placed shire-bg.jpg alongside index.html on GitHub Pages
+        const testImg = new Image();
+        testImg.onload = function () {
+          bgLayer.style.backgroundImage = "url('shire-bg.jpg')";
+          if (defaultSvg) defaultSvg.style.display = 'none';
+        };
+        testImg.onerror = function () {
+          bgLayer.style.backgroundImage = 'none';
+          if (defaultSvg) defaultSvg.style.display = 'block';
+        };
+        testImg.src = 'shire-bg.jpg';
+        if (resetBtn) resetBtn.classList.add('hidden');
+      }
+    }
+
+    function handleCustomBgUpload(event) {
+      const file = event && event.target && event.target.files ? event.target.files[0] : null;
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        try {
+          localStorage.setItem(CUSTOM_BG_KEY, e.target.result);
+          applySavedCustomBg();
+          showToast('Shire background image updated!');
+        } catch (err) {
+          showToast('Image is too large for browser storage. Try a compressed JPG.');
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function resetCustomBg() {
+      localStorage.removeItem(CUSTOM_BG_KEY);
+      const input = document.getElementById('custom-bg-input');
+      if (input) input.value = '';
+      applySavedCustomBg();
+      showToast('Restored default Shire artwork.');
+    }
+
+    // Explicitly expose handlers on window so inline HTML attributes always resolve
+    window.applySavedCustomBg = applySavedCustomBg;
+    window.handleCustomBgUpload = handleCustomBgUpload;
+    window.resetCustomBg = resetCustomBg;
+
+    // =========================================================================
+    // 4. HELPERS (Escaping, ThriftBooks URL, Cover Rendering, Toast)
+    // =========================================================================
+    function escapeHTML(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function getThriftBooksUrl(book) {
+      const query = `${book.title} ${book.author}`.trim();
+      return `https://www.thriftbooks.com/browse/?b.search=${encodeURIComponent(query)}`;
+    }
+
+    function getCoverHTML(book, size = 'sm') {
+      const bg = book.color || '#163322';
+      const titleSize = size === 'lg' ? 'text-xs' : 'text-[9px]';
+      const coverUrl = book.isbn
+        ? `https://covers.openlibrary.org/b/isbn/${encodeURIComponent(book.isbn)}-M.jpg?default=false`
+        : '';
+
+      const fallbackSpine = `
+        <div class="w-full h-full flex flex-col justify-between p-1.5 text-center select-none border-l-4 border-black/30"
+             style="background: linear-gradient(135deg, ${bg} 0%, #0E2116 100%);">
+          <div class="w-full h-0.5 bg-goldAccent/60 rounded"></div>
+          <span class="font-serif font-bold text-ivoryField leading-tight line-clamp-3 ${titleSize}">${escapeHTML(book.title)}</span>
+          <div class="w-full h-0.5 bg-goldAccent/60 rounded"></div>
+        </div>
+      `;
+
+      if (!coverUrl) return fallbackSpine;
+
+      return `
+        <div class="relative w-full h-full bg-forestMid">
+          ${fallbackSpine}
+          <img src="${coverUrl}"
+               alt="${escapeHTML(book.title)} cover"
+               loading="lazy"
+               onload="if(this.naturalWidth <= 1){ this.style.display='none'; }"
+               onerror="this.style.display='none';"
+               class="absolute inset-0 w-full h-full object-cover" />
+        </div>
+      `;
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const banner = document.getElementById('toast-banner');
+      const label = document.getElementById('toast-message');
+      if (!banner || !label) return;
+      label.textContent = msg;
+      banner.classList.remove('hidden');
+      banner.classList.add('flex');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        banner.classList.add('hidden');
+        banner.classList.remove('flex');
+      }, 3000);
+    }
+
+    // =========================================================================
+    // 5. PROGRESS, YEARLY COUNTS & FAVORITE QUOTES TICKER
+    // =========================================================================
+    function getYearFromEntry(entry) {
+      if (!entry || !entry.read) return null;
+      if (entry.dateFinished && /^\d{4}/.test(entry.dateFinished)) {
+        return entry.dateFinished.slice(0, 4);
+      }
+      return CURRENT_YEAR;
+    }
+
+    function updateProgressAndYearControls() {
+      const totalBooks = state.books.length;
+      let totalRead = 0;
+      let notedCount = 0;
+      const yearSet = new Set([CURRENT_YEAR]);
+
+      state.books.forEach(book => {
+        const entry = state.userData[book.id] || {};
+        if (entry.read) {
+          totalRead++;
+          const yr = getYearFromEntry(entry);
+          if (yr) yearSet.add(yr);
+        }
+        if ((entry.notes && entry.notes.trim()) || (entry.quote && entry.quote.trim()) || (entry.headline && entry.headline.trim())) {
+          notedCount++;
+        }
+      });
+
+      const years = Array.from(yearSet).sort((a, b) => Number(b) - Number(a));
+      if (!years.includes(state.selectedYear)) {
+        state.selectedYear = years[0] || CURRENT_YEAR;
+      }
+
+      const yearSelect = document.getElementById('progress-year-select');
+      if (yearSelect) {
+        yearSelect.innerHTML = years
+          .map(y => `<option value="${y}" ${y === state.selectedYear ? 'selected' : ''}>${y}</option>`)
+          .join('');
+      }
+
+      let yearlyRead = 0;
+      state.books.forEach(book => {
+        const entry = state.userData[book.id] || {};
+        if (entry.read && getYearFromEntry(entry) === state.selectedYear) {
+          yearlyRead++;
+        }
+      });
+
+      const yearlyCountEl = document.getElementById('yearly-read-count');
+      const yearlyLabelEl = document.getElementById('yearly-read-label');
+      const overallLabelEl = document.getElementById('overall-progress-label');
+      const barFillEl = document.getElementById('progress-bar-fill');
+
+      if (yearlyCountEl) yearlyCountEl.textContent = yearlyRead;
+      if (yearlyLabelEl) yearlyLabelEl.textContent = `${yearlyRead === 1 ? 'book' : 'books'} in ${state.selectedYear}`;
+      if (overallLabelEl) overallLabelEl.textContent = `${totalRead} / ${totalBooks} total`;
+      if (barFillEl) {
+        const pct = totalBooks > 0 ? Math.round((totalRead / totalBooks) * 100) : 0;
+        barFillEl.style.width = `${pct}%`;
+      }
+
+      const countAll = document.getElementById('count-all');
+      const countUnread = document.getElementById('count-unread');
+      const countRead = document.getElementById('count-read');
+      const countNoted = document.getElementById('count-noted');
+      const journalBadge = document.getElementById('journal-count-badge');
+
+      if (countAll) countAll.textContent = totalBooks;
+      if (countUnread) countUnread.textContent = totalBooks - totalRead;
+      if (countRead) countRead.textContent = totalRead;
+      if (countNoted) countNoted.textContent = notedCount;
+      if (journalBadge) journalBadge.textContent = notedCount;
+    }
+
+    function handleYearChange(year) {
+      state.selectedYear = year;
+      updateProgressAndYearControls();
+    }
+
+    function renderQuotesTicker() {
+      const container = document.getElementById('quotes-ticker-container');
+      const countEl = document.getElementById('quotes-feed-count');
+      if (!container) return;
+
+      const completedQuotes = [];
+      state.books.forEach(book => {
+        const entry = state.userData[book.id];
+        if (entry && entry.read && entry.quote && entry.quote.trim().length > 0) {
+          completedQuotes.push({
+            bookId: book.id,
+            title: book.title,
+            author: book.author,
+            quote: entry.quote.trim()
+          });
+        }
+      });
+
+      if (countEl) {
+        countEl.textContent = `${completedQuotes.length} ${completedQuotes.length === 1 ? 'quote' : 'quotes'} saved`;
+      }
+
+      if (completedQuotes.length === 0) {
+        container.innerHTML = `
+          <p class="font-serif italic text-white/90 text-base">
+            Check off a book you've finished and save a favorite passage in its notes to see your quotes scroll here.
+          </p>
+        `;
+        return;
+      }
+
+      const makeQuotePill = (item) => `
+        <button type="button"
+                onclick="openReflection('${item.bookId}')"
+                title="Open journal notes for ${escapeHTML(item.title)}"
+                class="inline-flex items-center gap-3 px-4 py-2 mr-4 rounded-xl bg-forestMid/45 border border-borderWarm/70 hover:border-goldAccent text-left transition cursor-pointer shrink-0 max-w-xl">
+          <span class="font-serif italic text-white text-base leading-snug line-clamp-2">“${escapeHTML(item.quote)}”</span>
+          <span class="text-xs font-display uppercase tracking-wider text-white font-semibold shrink-0">— ${escapeHTML(item.title)}</span>
+        </button>
+      `;
+
+      if (completedQuotes.length === 1) {
+        container.innerHTML = `<div class="w-full overflow-x-auto">${makeQuotePill(completedQuotes[0])}</div>`;
+        return;
+      }
+
+      const singlePassHTML = completedQuotes.map(makeQuotePill).join('');
+      container.innerHTML = `
+        <div class="quote-marquee-wrap w-full overflow-hidden">
+          <div class="quote-marquee-track">
+            ${singlePassHTML}
+            ${singlePassHTML}
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 6. READING LIST VIEW & ACTIONS
+    // =========================================================================
+    function setFilter(filterName) {
+      state.filter = filterName;
+      document.querySelectorAll('.filter-tab').forEach(btn => {
+        const isActive = btn.getAttribute('data-filter') === filterName;
+        if (isActive) {
+          btn.className = 'filter-tab px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer bg-goldAccent text-ink';
+          btn.style.textShadow = 'none';
+        } else {
+          btn.className = 'filter-tab px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer bg-forestMid/45 text-white hover:border-goldAccent border border-borderWarm/60';
+          btn.style.textShadow = '';
+        }
+      });
+      renderBookList();
+    }
+
+    function toggleRead(bookId) {
+      const current = state.userData[bookId] || {};
+      const nextRead = !current.read;
+      const today = new Date().toISOString().split('T')[0];
+
+      state.userData[bookId] = {
+        ...current,
+        read: nextRead,
+        dateFinished: nextRead ? (current.dateFinished || today) : current.dateFinished
+      };
+      if (nextRead && state.userData[bookId].dateFinished) {
+        state.selectedYear = state.userData[bookId].dateFinished.slice(0, 4);
+      }
+      saveState();
+      updateProgressAndYearControls();
+      renderQuotesTicker();
+      renderBookList();
+
+      const book = state.books.find(b => b.id === bookId);
+      if (book) {
+        showToast(nextRead ? `Marked "${book.title}" as completed!` : `Marked "${book.title}" as unread.`);
+      }
+    }
+
+    function renderBookList() {
+      const container = document.getElementById('book-list-container');
+      const searchInput = document.getElementById('search-input');
+      if (!container) return;
+
+      const query = searchInput ? searchInput.value.trim().toLowerCase() : '';
+
+      const filtered = state.books.filter(book => {
+        const entry = state.userData[book.id] || {};
+        const isRead = Boolean(entry.read);
+        const hasNotes = Boolean((entry.notes && entry.notes.trim()) || (entry.quote && entry.quote.trim()) || (entry.headline && entry.headline.trim()));
+
+        if (state.filter === 'read' && !isRead) return false;
+        if (state.filter === 'unread' && isRead) return false;
+        if (state.filter === 'noted' && !hasNotes) return false;
+
+        if (query) {
+          const hay = `${book.title} ${book.author} ${book.series || ''}`.toLowerCase();
+          if (!hay.includes(query)) return false;
+        }
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="bg-forest/40 backdrop-blur-sm border border-borderWarm rounded-2xl p-8 text-center text-white shadow-xl">
+            <p class="font-display text-lg font-bold text-white">No matching volumes found</p>
+            <p class="text-sm text-white/90 mt-1">Try clearing your search or switching filter tabs.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filtered.map(book => {
+        const entry = state.userData[book.id] || {};
+        const isRead = Boolean(entry.read);
+        const hasNotes = Boolean((entry.notes && entry.notes.trim()) || (entry.quote && entry.quote.trim()) || (entry.headline && entry.headline.trim()));
+        const thriftUrl = getThriftBooksUrl(book);
+
+        return `
+          <div class="bg-forest/35 hover:bg-forest/52 backdrop-blur-sm transition border ${isRead ? 'border-goldAccent' : 'border-borderWarm/80'} rounded-2xl px-4 py-3.5 shadow-lg flex items-center justify-between gap-3 sm:gap-4">
+            <div class="flex items-center gap-3.5 sm:gap-4 min-w-0 flex-1">
+              <!-- Read Checkbox -->
+              <input type="checkbox"
+                     class="library-checkbox"
+                     ${isRead ? 'checked' : ''}
+                     aria-label="Mark ${escapeHTML(book.title)} as read"
+                     onchange="toggleRead('${book.id}')" />
+
+              <!-- Clickable Book Cover -> Links directly to ThriftBooks -->
+              <a href="${thriftUrl}" target="_blank" rel="noopener noreferrer"
+                 onclick="event.stopPropagation(); window.open(this.href, '_blank', 'noopener'); return false;"
+                 title="Find '${escapeHTML(book.title)}' on ThriftBooks"
+                 style="position: relative; z-index: 5;"
+                 class="w-11 h-16 sm:w-12 sm:h-[72px] rounded-md overflow-hidden shrink-0 book-cover-wrap block cursor-pointer">
+                ${getCoverHTML(book, 'sm')}
+              </a>
+
+              <!-- Title, Author & Series -->
+              <div class="min-w-0 flex-1">
+                <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                  <button type="button" onclick="openReflection('${book.id}')"
+                          class="text-left font-serif text-lg sm:text-xl font-bold leading-snug text-white hover:text-goldAccent transition cursor-pointer lotr-text-shadow">
+                    ${escapeHTML(book.title)}
+                  </button>
+                  ${isRead ? `<span class="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-forestMid/50 text-white border border-goldAccent/80">Read${entry.dateFinished ? ' · ' + escapeHTML(entry.dateFinished) : ''}</span>` : ''}
+                  ${hasNotes ? `<span class="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-forestMid/50 text-white border border-white/50">Notes Saved</span>` : ''}
+                </div>
+                <p class="text-xs sm:text-sm text-white/95 font-medium mt-0.5">
+                  ${escapeHTML(book.author)}
+                  ${book.series ? `<span class="text-white/85"> · ${escapeHTML(book.series)}</span>` : ''}
+                </p>
+              </div>
+            </div>
+
+            <!-- Right Actions: ThriftBooks Link & Blog Note Page Button -->
+            <div class="flex items-center gap-2 shrink-0">
+              <a href="${thriftUrl}" target="_blank" rel="noopener noreferrer"
+                 onclick="event.stopPropagation(); window.open(this.href, '_blank', 'noopener'); return false;"
+                 title="Search on ThriftBooks"
+                 class="hidden sm:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold text-white/95 hover:text-goldAccent hover:bg-forestMid/50 transition">
+                <span>ThriftBooks</span>
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </a>
+
+              <button type="button" onclick="openReflection('${book.id}')"
+                      class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer ${hasNotes ? 'bg-forest/55 text-white border border-goldAccent' : 'bg-forestMid/45 text-white hover:bg-forest/65 border border-borderWarm/70'}">
+                ${hasNotes ? 'Read / Edit Notes' : 'Write Notes'}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 7. INDIVIDUAL BOOK BLOG / REFLECTION PAGE (White Text & Matching Fields)
+    // =========================================================================
+    function switchView(viewName) {
+      const listEl = document.getElementById('view-list');
+      const reflEl = document.getElementById('view-reflection');
+      const blogEl = document.getElementById('view-blog');
+      const listBtn = document.getElementById('nav-list-btn');
+      const blogBtn = document.getElementById('nav-blog-btn');
+
+      listEl.classList.add('hidden');
+      reflEl.classList.add('hidden');
+      blogEl.classList.add('hidden');
+
+      if (viewName === 'list') {
+        listEl.classList.remove('hidden');
+        listBtn.className = 'px-4 py-2 rounded-lg text-sm font-semibold transition cursor-pointer bg-goldAccent text-ink shadow-sm';
+        listBtn.style.textShadow = 'none';
+        blogBtn.className = 'px-4 py-2 rounded-lg text-sm font-semibold transition cursor-pointer text-white hover:text-goldAccent flex items-center gap-2';
+        blogBtn.style.textShadow = '';
+        renderBookList();
+      } else if (viewName === 'reflection') {
+        reflEl.classList.remove('hidden');
+        listBtn.className = 'px-4 py-2 rounded-lg text-sm font-semibold transition cursor-pointer text-white hover:text-goldAccent';
+        listBtn.style.textShadow = '';
+        blogBtn.className = 'px-4 py-2 rounded-lg text-sm font-semibold transition cursor-pointer text-white hover:text-goldAccent flex items-center gap-2';
+        blogBtn.style.textShadow = '';
+      } else if (viewName === 'blog') {
+        blogEl.classList.remove('hidden');
+        blogBtn.className = 'px-4 py-2 rounded-lg text-sm font-semibold transition cursor-pointer bg-goldAccent text-ink shadow-sm flex items-center gap-2';
+        blogBtn.style.textShadow = 'none';
+        listBtn.className = 'px-4 py-2 rounded-lg text-sm font-semibold transition cursor-pointer text-white hover:text-goldAccent';
+        listBtn.style.textShadow = '';
+        renderBlogFeed();
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openReflection(bookId) {
+      const book = state.books.find(b => b.id === bookId);
+      if (!book) return;
+      state.activeBookId = bookId;
+
+      const entry = state.userData[bookId] || {};
+      const thriftUrl = getThriftBooksUrl(book);
+      const rating = Number(entry.rating) || 0;
+      const article = document.getElementById('reflection-article');
+
+      article.innerHTML = `
+        <div class="flex flex-col sm:flex-row items-start gap-6 pb-6 border-b border-borderWarm/60">
+          <a href="${thriftUrl}" target="_blank" rel="noopener noreferrer"
+             onclick="event.stopPropagation(); window.open(this.href, '_blank', 'noopener'); return false;"
+             title="Find '${escapeHTML(book.title)}' on ThriftBooks"
+             class="w-24 h-36 sm:w-28 sm:h-40 rounded-lg overflow-hidden shrink-0 book-cover-wrap block">
+            ${getCoverHTML(book, 'lg')}
+          </a>
+
+          <div class="flex-1 min-w-0">
+            ${book.series ? `<span class="inline-block text-xs font-display uppercase tracking-widest text-goldAccent font-bold mb-1">${escapeHTML(book.series)}</span>` : ''}
+            <h2 class="font-display text-2xl sm:text-4xl font-bold text-white leading-tight">${escapeHTML(book.title)}</h2>
+            <p class="font-serif text-xl text-white/90 mt-1">by ${escapeHTML(book.author)}</p>
+
+            <div class="flex flex-wrap items-center gap-3 mt-4">
+              <label class="inline-flex items-center gap-2.5 bg-forestMid/45 px-3.5 py-2 rounded-xl border border-borderWarm cursor-pointer">
+                <input type="checkbox" id="refl-read-checkbox" class="library-checkbox" ${entry.read ? 'checked' : ''} />
+                <span class="text-sm font-semibold text-white">Completed Reading</span>
+              </label>
+
+              <a href="${thriftUrl}" target="_blank" rel="noopener noreferrer"
+                 onclick="event.stopPropagation(); window.open(this.href, '_blank', 'noopener'); return false;"
+                 class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-forestMid/45 border border-borderWarm hover:border-goldAccent text-goldAccent text-sm font-semibold transition">
+                <span>View on ThriftBooks</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <form onsubmit="saveReflection(event)" class="mt-6 space-y-5 text-white">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="md:col-span-2">
+              <label for="refl-headline" class="block text-xs font-display uppercase tracking-wider text-white font-bold mb-1.5">
+                Entry Headline
+              </label>
+              <input type="text" id="refl-headline"
+                     value="${escapeHTML(entry.headline || '')}"
+                     placeholder="A short title for your thoughts on this book..."
+                     class="reflection-field" />
+            </div>
+
+            <div>
+              <label for="refl-date" class="block text-xs font-display uppercase tracking-wider text-white font-bold mb-1.5">
+                Date Finished
+              </label>
+              <input type="date" id="refl-date"
+                     value="${escapeHTML(entry.dateFinished || '')}"
+                     class="reflection-field" />
+            </div>
+          </div>
+
+          <div>
+            <span class="block text-xs font-display uppercase tracking-wider text-white font-bold mb-1.5">Rating</span>
+            <div class="flex items-center gap-1.5" id="refl-stars">
+              ${[1, 2, 3, 4, 5].map(star => `
+                <button type="button" onclick="setReflectionRating(${star})" data-star="${star}"
+                        class="text-2xl leading-none px-1 py-0.5 rounded transition cursor-pointer ${star <= rating ? 'text-goldAccent' : 'text-white/35 hover:text-goldAccent/80'}">
+                  ★
+                </button>
+              `).join('')}
+              <input type="hidden" id="refl-rating" value="${rating}" />
+            </div>
+          </div>
+
+          <div>
+            <label for="refl-quote" class="block text-xs font-display uppercase tracking-wider text-white font-bold mb-1.5">
+              Favorite Passage or Quote
+            </label>
+            <textarea id="refl-quote" rows="3"
+                      placeholder="Copy a memorable line or passage (appears in your top quotes banner once completed)..."
+                      class="reflection-field">${escapeHTML(entry.quote || '')}</textarea>
+          </div>
+
+          <div>
+            <label for="refl-notes" class="block text-xs font-display uppercase tracking-wider text-white font-bold mb-1.5">
+              Reflection & Notes
+            </label>
+            <textarea id="refl-notes" rows="7"
+                      placeholder="Write your reflections, key takeaways, themes, and personal notes..."
+                      class="reflection-field">${escapeHTML(entry.notes || '')}</textarea>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-borderWarm/50">
+            <span class="text-xs text-white/90">
+              ${entry.updatedAt ? `Last saved: ${escapeHTML(entry.updatedAt)}` : 'Not saved yet'}
+            </span>
+            <div class="flex items-center gap-3">
+              <button type="button" onclick="switchView('list')" class="px-4 py-2.5 rounded-xl bg-forestMid/45 border border-borderWarm text-white text-sm font-semibold hover:border-goldAccent transition cursor-pointer">
+                Cancel
+              </button>
+              <button type="submit" class="px-6 py-2.5 rounded-xl bg-goldAccent text-ink text-sm font-bold hover:brightness-105 shadow-lg transition cursor-pointer" style="text-shadow: none;">
+                Save Journal Entry
+              </button>
+            </div>
+          </div>
+        </form>
+      `;
+
+      switchView('reflection');
+    }
+
+    function setReflectionRating(starValue) {
+      const ratingInput = document.getElementById('refl-rating');
+      if (ratingInput) ratingInput.value = starValue;
+      document.querySelectorAll('#refl-stars button').forEach(btn => {
+        const s = Number(btn.getAttribute('data-star'));
+        btn.className = `text-2xl leading-none px-1 py-0.5 rounded transition cursor-pointer ${s <= starValue ? 'text-goldAccent' : 'text-white/35 hover:text-goldAccent/80'}`;
+      });
+    }
+
+    function saveReflection(event) {
+      event.preventDefault();
+      const bookId = state.activeBookId;
+      if (!bookId) return;
+
+      const isRead = document.getElementById('refl-read-checkbox').checked;
+      const headline = document.getElementById('refl-headline').value.trim();
+      const dateInput = document.getElementById('refl-date').value;
+      const rating = Number(document.getElementById('refl-rating').value) || 0;
+      const quote = document.getElementById('refl-quote').value.trim();
+      const notes = document.getElementById('refl-notes').value.trim();
+
+      const today = new Date().toISOString().split('T')[0];
+      const finalDate = isRead ? (dateInput || today) : dateInput;
+
+      state.userData[bookId] = {
+        read: isRead,
+        headline,
+        dateFinished: finalDate,
+        rating,
+        quote,
+        notes,
+        updatedAt: new Date().toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' })
+      };
+
+      if (isRead && finalDate) {
+        state.selectedYear = finalDate.slice(0, 4);
+      }
+
+      saveState();
+      updateProgressAndYearControls();
+      renderQuotesTicker();
+      showToast('Journal entry saved!');
+      openReflection(bookId);
+    }
+
+    // =========================================================================
+    // 8. ALL JOURNAL ENTRIES BLOG FEED
+    // =========================================================================
+    function renderBlogFeed() {
+      const container = document.getElementById('blog-feed-container');
+      if (!container) return;
+
+      const entries = state.books
+        .map(book => ({ book, entry: state.userData[book.id] || {} }))
+        .filter(({ entry }) => (entry.notes && entry.notes.trim()) || (entry.quote && entry.quote.trim()) || (entry.headline && entry.headline.trim()));
+
+      if (entries.length === 0) {
+        container.innerHTML = `
+          <div class="bg-forest/45 backdrop-blur-sm border border-borderWarm rounded-2xl p-10 text-center text-white shadow-xl">
+            <h3 class="font-display text-xl font-bold text-white">Your Commonplace Journal is Ready</h3>
+            <p class="font-serif text-lg text-white/95 max-w-md mx-auto mt-2">
+              Click “Write Notes” next to any book on your reading list to record your reflections and favorite quotes.
+            </p>
+            <button onclick="switchView('list')" class="mt-5 px-5 py-2.5 rounded-xl bg-goldAccent text-ink font-bold text-sm hover:brightness-105 cursor-pointer" style="text-shadow: none;">
+              Go to Reading List
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = entries.map(({ book, entry }) => {
+        const thriftUrl = getThriftBooksUrl(book);
+        const stars = entry.rating ? '★'.repeat(entry.rating) + '☆'.repeat(5 - entry.rating) : '';
+
+        return `
+          <article class="bg-forest/45 backdrop-blur-sm border border-borderWarm rounded-2xl p-6 sm:p-8 shadow-xl text-white">
+            <div class="flex flex-col sm:flex-row items-start justify-between gap-4 pb-4 border-b border-borderWarm/50">
+              <div class="flex items-start gap-4">
+                <a href="${thriftUrl}" target="_blank" rel="noopener noreferrer"
+                   onclick="event.stopPropagation(); window.open(this.href, '_blank', 'noopener'); return false;"
+                   class="w-14 h-20 rounded-md overflow-hidden shrink-0 book-cover-wrap block">
+                  ${getCoverHTML(book, 'sm')}
+                </a>
+                <div>
+                  <div class="flex flex-wrap items-center gap-2 text-xs font-display uppercase tracking-wider text-white/95 font-bold">
+                    <span>${escapeHTML(book.title)} · ${escapeHTML(book.author)}</span>
+                    ${entry.dateFinished ? `<span>• Finished ${escapeHTML(entry.dateFinished)}</span>` : ''}
+                  </div>
+                  <h3 class="font-display text-xl sm:text-2xl font-bold text-white mt-1 lotr-text-shadow">
+                    ${escapeHTML(entry.headline || `Reflections on ${book.title}`)}
+                  </h3>
+                  ${stars ? `<div class="text-goldAccent text-sm mt-1">${stars}</div>` : ''}
+                </div>
+              </div>
+
+              <button onclick="openReflection('${book.id}')" class="px-3.5 py-1.5 rounded-lg bg-forestMid/45 border border-borderWarm hover:border-goldAccent text-white text-xs font-semibold transition cursor-pointer shrink-0">
+                Edit Entry
+              </button>
+            </div>
+
+            ${entry.quote ? `
+              <blockquote class="my-4 pl-4 border-l-4 border-goldAccent font-serif italic text-lg sm:text-xl text-white">
+                “${escapeHTML(entry.quote)}”
+              </blockquote>
+            ` : ''}
+
+            ${entry.notes ? `
+              <div class="font-serif text-lg text-white leading-relaxed whitespace-pre-line mt-3">
+                ${escapeHTML(entry.notes)}
+              </div>
+            ` : ''}
+          </article>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 9. ADD NEW BOOK MODAL & MARKDOWN EXPORT
+    // =========================================================================
+    function openAddBookModal() {
+      const modal = document.getElementById('add-book-modal');
+      if (modal) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+    }
+
+    function closeAddBookModal() {
+      const modal = document.getElementById('add-book-modal');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
+    function addNewBook(event) {
+      event.preventDefault();
+      const titleInput = document.getElementById('new-book-title');
+      const authorInput = document.getElementById('new-book-author');
+      const seriesInput = document.getElementById('new-book-series');
+
+      const title = titleInput.value.trim();
+      const author = authorInput.value.trim();
+      const series = seriesInput.value.trim();
+      if (!title || !author) return;
+
+      const newBook = {
+        id: 'custom-' + Date.now(),
+        title,
+        author,
+        series,
+        isbn: '',
+        color: '#163322'
+      };
+
+      state.books.push(newBook);
+      saveState();
+      updateProgressAndYearControls();
+      renderBookList();
+
+      titleInput.value = '';
+      authorInput.value = '';
+      seriesInput.value = '';
+      closeAddBookModal();
+      showToast(`Added "${title}" to The Woodruff Library!`);
+    }
+
+    function exportMarkdown() {
+      const lines = ['# The Woodruff Library — Reading Log & Journal', ''];
+      state.books.forEach(book => {
+        const entry = state.userData[book.id] || {};
+        const check = entry.read ? 'x' : ' ';
+        lines.push(`- [${check}] **${book.title}** — ${book.author}${book.series ? ` _(${book.series})_` : ''}`);
+        if (entry.dateFinished) lines.push(`  - **Finished:** ${entry.dateFinished}`);
+        if (entry.rating) lines.push(`  - **Rating:** ${'★'.repeat(entry.rating)}`);
+        if (entry.headline) lines.push(`  - **Headline:** ${entry.headline}`);
+        if (entry.quote) lines.push(`  - **Quote:** "${entry.quote}"`);
+        if (entry.notes) lines.push(`  - **Notes:** ${entry.notes.replace(/\n/g, ' ')}`);
+      });
+
+      const blob = new Blob([lines.join('\n')], { type: 'text/markdown;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'woodruff-library-journal.md';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Exported woodruff-library-journal.md!');
+    }
+
+    // =========================================================================
+    // 10. INITIALIZATION
+    // =========================================================================
     function init() {
+      applySavedCustomBg();
+
       const saved = localStorage.getItem(STORAGE_KEY);
       if (saved) {
         try {
           const parsed = JSON.parse(saved);
-          state.books = parsed.books && parsed.books.length ? parsed.books : INITIAL_BOOKS;
-          state.userData = parsed.userData || {};
+          state.books = Array.isArray(parsed.books) && parsed.books.length > 0 ? parsed.books : [...INITIAL_BOOKS];
+          state.userData = parsed.userData && typeof parsed.userData === 'object' ? parsed.userData : {};
         } catch (e) {
           state.books = [...INITIAL_BOOKS];
           state.userData = {};
@@ -602,640 +1324,17 @@
         state.books = [...INITIAL_BOOKS];
         state.userData = {};
       }
-      renderBooks();
-      updateStats();
+
+      updateProgressAndYearControls();
+      renderQuotesTicker();
+      renderBookList();
     }
 
-    function persist() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify({
-        books: state.books,
-        userData: state.userData
-      }));
-      updateStats();
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', init);
+    } else {
+      init();
     }
-
-    // Build direct ThriftBooks search URL for any book
-    function getThriftBooksUrl(book) {
-      const cleanTitle = book.title.replace(/^Merlin's Isle:\s*/i, '');
-      const query = encodeURIComponent(`${cleanTitle} ${book.author}`);
-      return `https://www.thriftbooks.com/browse/?b.search=${query}`;
-    }
-
-    // Generate Book Cover HTML (Open Library Cover + Bespoke Clothbound Fallback)
-    function getCoverHTML(book, size = 'sm') {
-      const bg = book.color || '#2E4A3E';
-      const titleClass = size === 'lg' ? 'text-xs leading-tight px-2.5' : 'text-[8px] leading-[1.15] px-1';
-      const authorClass = size === 'lg' ? 'text-[10px] mt-1.5 opacity-90' : 'hidden';
-
-      const fallbackCover = `
-        <div class="w-full h-full flex flex-col items-center justify-center text-center text-white select-none relative p-1"
-             style="background: linear-gradient(145deg, ${bg} 0%, #121814 100%);">
-          <div class="absolute inset-1 border border-white/30 rounded-[3px] pointer-events-none"></div>
-          <span class="font-editorial font-semibold ${titleClass} line-clamp-4 drop-shadow-xs">${escapeHTML(book.title)}</span>
-          <span class="font-sans ${authorClass} truncate max-w-full">${escapeHTML(book.author)}</span>
-        </div>
-      `;
-
-      if (!book.isbn) {
-        return fallbackCover;
-      }
-
-      const imgSize = size === 'lg' ? 'L' : 'M';
-      const coverUrl = `https://covers.openlibrary.org/b/isbn/${book.isbn}-${imgSize}.jpg?default=false`;
-
-      return `
-        <div class="w-full h-full relative" style="background-color: ${bg};">
-          ${fallbackCover}
-          <img src="${coverUrl}" alt="${escapeHTML(book.title)} cover"
-               loading="lazy"
-               onload="if(this.naturalWidth < 15) this.style.display='none';"
-               onerror="this.style.display='none';"
-               class="absolute inset-0 w-full h-full object-cover" />
-        </div>
-      `;
-    }
-
-    // Update Progress Stats, Yearly Count & Badges
-    function updateStats() {
-      const total = state.books.length;
-      let overallCompleted = 0;
-      let notesCount = 0;
-
-      const defaultYear = '2026';
-      const yearSet = new Set([defaultYear]);
-
-      state.books.forEach(b => {
-        const d = state.userData[b.id];
-        if (d && d.read) {
-          overallCompleted++;
-          const yr = d.date && d.date.length >= 4 ? d.date.slice(0, 4) : defaultYear;
-          yearSet.add(yr);
-        }
-        if (d && ((d.notes && d.notes.trim()) || (d.quote && d.quote.trim()) || (d.headline && d.headline.trim()))) {
-          notesCount++;
-        }
-      });
-
-      const yearSelect = document.getElementById('progress-year-select');
-      const previousSelected = yearSelect.value || defaultYear;
-      const sortedYears = Array.from(yearSet).sort((a, b) => Number(b) - Number(a));
-      yearSelect.innerHTML = sortedYears
-        .map(yr => `<option value="${yr}">${yr}</option>`)
-        .join('');
-      yearSelect.value = sortedYears.includes(previousSelected) ? previousSelected : defaultYear;
-
-      const selectedYear = yearSelect.value;
-      let yearCompleted = 0;
-      state.books.forEach(b => {
-        const d = state.userData[b.id];
-        if (d && d.read) {
-          const yr = d.date && d.date.length >= 4 ? d.date.slice(0, 4) : defaultYear;
-          if (yr === selectedYear) {
-            yearCompleted++;
-          }
-        }
-      });
-
-      const pct = total > 0 ? Math.round((yearCompleted / total) * 100) : 0;
-      document.getElementById('progress-year-count').textContent = `${yearCompleted} ${yearCompleted === 1 ? 'book' : 'books'}`;
-      document.getElementById('progress-overall').textContent = `${overallCompleted} / ${total} total`;
-      document.getElementById('progress-bar').style.width = `${pct}%`;
-      document.getElementById('notes-badge').textContent = notesCount;
-
-      renderQuotesFeed();
-    }
-
-    // Render Scrolling Feed of Favorite Quotes from Completed Books
-    function renderQuotesFeed() {
-      const container = document.getElementById('quotes-feed-container');
-      const countLabel = document.getElementById('quotes-feed-count');
-      if (!container) return;
-
-      const completedQuotes = state.books
-        .map(book => {
-          const d = state.userData[book.id] || {};
-          return {
-            book,
-            read: Boolean(d.read),
-            quote: (d.quote || '').trim()
-          };
-        })
-        .filter(item => item.read && item.quote.length > 0);
-
-      countLabel.textContent = completedQuotes.length > 0
-        ? `${completedQuotes.length} saved`
-        : '';
-
-      if (completedQuotes.length === 0) {
-        container.innerHTML = `
-          <p class="font-editorial italic text-sm sm:text-base text-ink/85">
-            Check off a book and add a favorite passage in its notes—your saved quotes will scroll here.
-          </p>
-        `;
-        return;
-      }
-
-      const buildItemHTML = (item) => `
-        <button type="button" onclick="openBookPage('${item.book.id}')"
-          class="text-left group inline-flex flex-col justify-center shrink-0 max-w-md sm:max-w-lg px-4 py-1 border-r border-borderWarm/80 last:border-r-0 hover:bg-parchment/70 rounded-lg transition cursor-pointer">
-          <p class="font-editorial italic text-sm sm:text-[15px] text-ink leading-snug line-clamp-2 group-hover:text-forest transition">
-            &ldquo;${escapeHTML(item.quote)}&rdquo;
-          </p>
-          <span class="text-[11px] text-muted mt-1 font-semibold">
-            — ${escapeHTML(item.book.title)}, <span class="italic">${escapeHTML(item.book.author)}</span>
-          </span>
-        </button>
-      `;
-
-      if (completedQuotes.length === 1) {
-        container.innerHTML = `
-          <div class="w-full">
-            ${buildItemHTML(completedQuotes[0])}
-          </div>
-        `;
-        return;
-      }
-
-      const itemsHTML = completedQuotes.map(buildItemHTML).join('');
-      const durationSec = Math.max(22, completedQuotes.length * 10);
-
-      container.innerHTML = `
-        <div class="quote-marquee-wrap w-full overflow-hidden">
-          <div class="quote-marquee-track items-center" style="animation-duration: ${durationSec}s;">
-            <div class="flex items-center">${itemsHTML}</div>
-            <div class="flex items-center" aria-hidden="true">${itemsHTML}</div>
-          </div>
-        </div>
-      `;
-    }
-
-    // Set Status Filter
-    function setFilter(filterName) {
-      state.filter = filterName;
-      document.querySelectorAll('.filter-btn').forEach(btn => {
-        if (btn.dataset.filter === filterName) {
-          btn.className = 'filter-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-[#0E2116] text-white border border-goldAccent transition shadow-sm cursor-pointer';
-        } else {
-          btn.className = 'filter-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-parchment border border-borderWarm text-ink hover:bg-ivoryField transition cursor-pointer';
-        }
-      });
-      renderBooks();
-    }
-
-    // Render Main Book Checklist
-    function renderBooks() {
-      const container = document.getElementById('books-container');
-      const searchQuery = document.getElementById('search-input').value.trim().toLowerCase();
-      const seriesFilter = document.getElementById('series-filter').value;
-
-      const filtered = state.books.filter(book => {
-        const d = state.userData[book.id] || {};
-        const isRead = Boolean(d.read);
-        const hasNotes = Boolean((d.notes && d.notes.trim()) || (d.quote && d.quote.trim()) || (d.headline && d.headline.trim()));
-
-        if (state.filter === 'read' && !isRead) return false;
-        if (state.filter === 'unread' && isRead) return false;
-        if (state.filter === 'noted' && !hasNotes) return false;
-
-        if (seriesFilter !== 'all' && book.category !== seriesFilter) return false;
-
-        if (searchQuery) {
-          const hay = `${book.title} ${book.author} ${book.series || ''}`.toLowerCase();
-          if (!hay.includes(searchQuery)) return false;
-        }
-        return true;
-      });
-
-      if (filtered.length === 0) {
-        container.innerHTML = `
-          <div class="bg-[#0E2116]/95 border border-borderWarm rounded-2xl p-10 text-center text-white shadow-lg">
-            <p class="font-display-serif text-lg font-bold text-white">No books match your current filter.</p>
-            <p class="text-sm text-[#FDF8EE] mt-1">Try clearing your search or switching filter tabs.</p>
-          </div>
-        `;
-        return;
-      }
-
-      container.innerHTML = filtered.map((book) => {
-        const d = state.userData[book.id] || {};
-        const isRead = Boolean(d.read);
-        const hasNotes = Boolean((d.notes && d.notes.trim()) || (d.quote && d.quote.trim()) || (d.headline && d.headline.trim()));
-        const thriftUrl = getThriftBooksUrl(book);
-        const snippet = d.headline || d.notes || '';
-
-        return `
-          <div class="group bg-parchment border ${isRead ? 'border-forest bg-[#E7EFE9]' : 'border-borderWarm'} hover:border-goldAccent rounded-xl p-3 sm:p-4 flex items-center gap-3.5 sm:gap-4 transition shadow-md text-ink">
-
-            <!-- Completion Checkbox -->
-            <button onclick="toggleRead('${book.id}')" aria-label="Mark ${escapeHTML(book.title)} as ${isRead ? 'unread' : 'finished'}"
-              class="w-6 h-6 rounded-lg border-2 flex items-center justify-center shrink-0 transition cursor-pointer ${
-                isRead
-                  ? 'bg-forest border-forest text-white'
-                  : 'border-muted hover:border-forest bg-ivoryField'
-              }">
-              ${isRead ? `
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
-                </svg>
-              ` : ''}
-            </button>
-
-            <!-- Clickable Book Cover -> Links directly to ThriftBooks -->
-            <a href="${thriftUrl}" target="_blank" rel="noopener noreferrer"
-               onclick="window.open(this.href, '_blank'); return false;"
-               title="Find '${escapeHTML(book.title)}' on ThriftBooks"
-               class="w-11 h-16 sm:w-12 sm:h-[72px] rounded-md overflow-hidden shrink-0 book-cover-wrap relative z-10 block cursor-pointer">
-              ${getCoverHTML(book, 'sm')}
-            </a>
-
-            <!-- Title, Author & Series Meta -->
-            <div class="flex-1 min-w-0">
-              ${book.series ? `<div class="font-display-serif text-[10px] font-bold uppercase tracking-wider text-terracotta truncate">${escapeHTML(book.series)}</div>` : ''}
-              <div class="flex flex-wrap items-baseline gap-x-2">
-                <button onclick="openBookPage('${book.id}')"
-                  class="text-left font-editorial text-xl sm:text-[22px] font-semibold leading-snug hover:text-terracotta transition cursor-pointer ${
-                    isRead ? 'line-through decoration-forest/60 text-ink/75' : 'text-ink'
-                  }">
-                  ${escapeHTML(book.title)}
-                </button>
-                <span class="text-xs sm:text-sm font-medium text-muted">by ${escapeHTML(book.author)}</span>
-              </div>
-
-              ${snippet ? `
-                <p onclick="openBookPage('${book.id}')" class="text-xs text-ink/85 mt-1 line-clamp-1 cursor-pointer hover:text-forest">
-                  <span class="text-forest font-bold">Note:</span> ${escapeHTML(snippet)}
-                </p>
-              ` : ''}
-            </div>
-
-            <!-- Right Actions: ThriftBooks Link & Blog Note Page Button -->
-            <div class="flex items-center gap-2 shrink-0">
-              <a href="${thriftUrl}" target="_blank" rel="noopener noreferrer"
-                 onclick="window.open(this.href, '_blank'); return false;"
-                 title="Search on ThriftBooks"
-                 class="hidden sm:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold text-ink/80 hover:text-terracotta hover:bg-terracottaLight/80 transition">
-                <span>ThriftBooks</span>
-                <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
-                </svg>
-              </a>
-
-              <button onclick="openBookPage('${book.id}')"
-                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer ${
-                  hasNotes
-                    ? 'bg-forest text-white border border-goldAccent hover:bg-forest/90'
-                    : 'bg-ivoryField text-ink border border-borderWarm hover:border-forest'
-                }">
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
-                </svg>
-                <span>${hasNotes ? 'View Notes' : 'Write Notes'}</span>
-              </button>
-            </div>
-
-          </div>
-        `;
-      }).join('');
-    }
-
-    // Toggle Read Status from Checklist
-    function toggleRead(bookId) {
-      const existing = state.userData[bookId] || {};
-      const nextRead = !existing.read;
-      state.userData[bookId] = {
-        ...existing,
-        read: nextRead,
-        date: nextRead && !existing.date ? new Date().toISOString().split('T')[0] : (existing.date || ''),
-        updatedAt: Date.now()
-      };
-      persist();
-      renderBooks();
-
-      const book = state.books.find(b => b.id === bookId);
-      if (nextRead && book) {
-        showToast(`Finished "${book.title}" — click Write Notes to record your thoughts.`);
-      }
-    }
-
-    // Open Single Book Reflection Page / Note Editor
-    function openBookPage(bookId) {
-      const book = state.books.find(b => b.id === bookId);
-      if (!book) return;
-
-      state.activeBookId = bookId;
-      const d = state.userData[bookId] || {};
-      const thriftUrl = getThriftBooksUrl(book);
-
-      document.getElementById('article-title').textContent = book.title;
-      document.getElementById('article-author').textContent = `by ${book.author}`;
-      document.getElementById('article-series-badge').textContent = book.series || book.category || '';
-      document.getElementById('article-cover-box').innerHTML = getCoverHTML(book, 'lg');
-
-      const coverLink = document.getElementById('article-thrift-cover');
-      coverLink.href = thriftUrl;
-      coverLink.onclick = function () { window.open(this.href, '_blank'); return false; };
-
-      const btnLink = document.getElementById('article-thrift-btn');
-      btnLink.href = thriftUrl;
-      btnLink.onclick = function () { window.open(this.href, '_blank'); return false; };
-
-      document.getElementById('article-read-checkbox').checked = Boolean(d.read);
-      document.getElementById('article-date').value = d.date || '';
-      document.getElementById('article-headline').value = d.headline || '';
-      document.getElementById('article-quote').value = d.quote || '';
-      document.getElementById('article-notes').value = d.notes || '';
-
-      renderStars(d.rating || 0);
-      updateWordCount();
-      updateArticleSavedPreview();
-
-      document.getElementById('view-list').classList.add('hidden');
-      document.getElementById('view-blog').classList.add('hidden');
-      document.getElementById('view-article').classList.remove('hidden');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function closeBookPage() {
-      state.activeBookId = null;
-      document.getElementById('view-article').classList.add('hidden');
-      switchMainView('list');
-    }
-
-    function toggleArticleRead() {
-      if (!state.activeBookId) return;
-      const isChecked = document.getElementById('article-read-checkbox').checked;
-      const dateInput = document.getElementById('article-date');
-      if (isChecked && !dateInput.value) {
-        dateInput.value = new Date().toISOString().split('T')[0];
-      }
-      saveArticleFields();
-    }
-
-    function setRating(stars) {
-      if (!state.activeBookId) return;
-      const existing = state.userData[state.activeBookId] || {};
-      const newRating = existing.rating === stars ? 0 : stars;
-      state.userData[state.activeBookId] = {
-        ...existing,
-        rating: newRating,
-        updatedAt: Date.now()
-      };
-      renderStars(newRating);
-      persist();
-      flashSaved();
-    }
-
-    function renderStars(rating) {
-      const container = document.getElementById('article-stars');
-      container.innerHTML = [1, 2, 3, 4, 5].map(num => `
-        <button type="button" onclick="setRating(${num})" aria-label="Rate ${num} stars"
-          class="text-base leading-none transition hover:scale-110 cursor-pointer ${num <= rating ? 'text-goldAccent' : 'text-white/40'}">
-          &#9733;
-        </button>
-      `).join('');
-    }
-
-    function saveArticleFields() {
-      if (!state.activeBookId) return;
-      const existing = state.userData[state.activeBookId] || {};
-      state.userData[state.activeBookId] = {
-        ...existing,
-        read: document.getElementById('article-read-checkbox').checked,
-        date: document.getElementById('article-date').value,
-        headline: document.getElementById('article-headline').value,
-        quote: document.getElementById('article-quote').value,
-        notes: document.getElementById('article-notes').value,
-        updatedAt: Date.now()
-      };
-      updateWordCount();
-      updateArticleSavedPreview();
-      persist();
-      flashSaved();
-    }
-
-    function updateArticleSavedPreview() {
-      const headline = document.getElementById('article-headline').value.trim();
-      const quote = document.getElementById('article-quote').value.trim();
-      const notes = document.getElementById('article-notes').value.trim();
-      const previewWrap = document.getElementById('article-saved-preview');
-
-      if (!headline && !quote && !notes) {
-        previewWrap.classList.add('hidden');
-        return;
-      }
-
-      previewWrap.classList.remove('hidden');
-      const hEl = document.getElementById('preview-headline');
-      const qEl = document.getElementById('preview-quote');
-      const nEl = document.getElementById('preview-notes');
-
-      hEl.textContent = headline;
-      hEl.style.display = headline ? 'block' : 'none';
-
-      qEl.textContent = quote ? `“${quote}”` : '';
-      qEl.style.display = quote ? 'block' : 'none';
-
-      nEl.textContent = notes;
-      nEl.style.display = notes ? 'block' : 'none';
-    }
-
-    function updateWordCount() {
-      const text = document.getElementById('article-notes').value.trim();
-      const words = text ? text.split(/\s+/).length : 0;
-      document.getElementById('word-count').textContent = `${words} ${words === 1 ? 'word' : 'words'}`;
-    }
-
-    let saveTimer = null;
-    function flashSaved() {
-      const el = document.getElementById('save-indicator');
-      el.classList.remove('opacity-0');
-      clearTimeout(saveTimer);
-      saveTimer = setTimeout(() => el.classList.add('opacity-0'), 1500);
-    }
-
-    // Switch between Reading Shelf & Blog Feed Views
-    function switchMainView(view) {
-      const tabList = document.getElementById('tab-list');
-      const tabBlog = document.getElementById('tab-blog');
-
-      document.getElementById('view-article').classList.add('hidden');
-
-      if (view === 'list') {
-        document.getElementById('view-list').classList.remove('hidden');
-        document.getElementById('view-blog').classList.add('hidden');
-        tabList.className = 'px-3.5 py-1.5 rounded-lg text-sm font-semibold transition bg-parchment text-ink shadow-sm cursor-pointer';
-        tabBlog.className = 'px-3.5 py-1.5 rounded-lg text-sm font-semibold transition text-white hover:text-goldAccent flex items-center gap-1.5 cursor-pointer';
-        renderBooks();
-      } else {
-        document.getElementById('view-list').classList.add('hidden');
-        document.getElementById('view-blog').classList.remove('hidden');
-        tabBlog.className = 'px-3.5 py-1.5 rounded-lg text-sm font-semibold transition bg-parchment text-ink shadow-sm flex items-center gap-1.5 cursor-pointer';
-        tabList.className = 'px-3.5 py-1.5 rounded-lg text-sm font-semibold transition text-white hover:text-goldAccent cursor-pointer';
-        renderBlogFeed();
-      }
-    }
-
-    // Render Blog Feed of All Books with Notes
-    function renderBlogFeed() {
-      const container = document.getElementById('blog-feed-container');
-      const entries = state.books
-        .map(book => ({ book, data: state.userData[book.id] || {} }))
-        .filter(({ data }) => (data.notes && data.notes.trim()) || (data.quote && data.quote.trim()) || (data.headline && data.headline.trim()))
-        .sort((a, b) => (b.data.updatedAt || 0) - (a.data.updatedAt || 0));
-
-      if (entries.length === 0) {
-        container.innerHTML = `
-          <div class="bg-[#0E2116]/95 border border-borderWarm rounded-2xl p-12 text-center shadow-xl text-white">
-            <h3 class="font-display-serif text-xl font-bold text-white">No journal entries yet</h3>
-            <p class="text-sm text-[#FDF8EE] max-w-md mx-auto mt-2">
-              Click <strong>Write Notes</strong> next to any book on your reading shelf to compose your first reflection page.
-            </p>
-            <button onclick="switchMainView('list')" class="mt-5 px-4 py-2 rounded-xl bg-parchment text-ink border border-borderWarm text-sm font-bold hover:bg-ivoryField cursor-pointer">
-              Go to Reading Shelf
-            </button>
-          </div>
-        `;
-        return;
-      }
-
-      container.innerHTML = entries.map(({ book, data }) => {
-        const thriftUrl = getThriftBooksUrl(book);
-        const formattedDate = data.date ? new Date(data.date + 'T12:00:00').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) : 'In Progress';
-        const stars = data.rating ? '&#9733;'.repeat(data.rating) : '';
-
-        return `
-          <article class="bg-[#0E2116]/95 border border-borderWarm rounded-2xl p-6 sm:p-8 shadow-xl flex flex-col sm:flex-row gap-6 text-white">
-            <a href="${thriftUrl}" target="_blank" rel="noopener noreferrer"
-               onclick="window.open(this.href, '_blank'); return false;"
-               class="w-24 sm:w-28 aspect-[2/3] rounded-lg overflow-hidden shrink-0 book-cover-wrap self-start relative z-10 block border border-borderWarm">
-              ${getCoverHTML(book, 'lg')}
-            </a>
-
-            <div class="flex-1 min-w-0">
-              <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-[#FDF8EE] mb-1.5">
-                <span class="font-display-serif uppercase tracking-wider font-bold text-goldAccent">${escapeHTML(book.title)} &bull; ${escapeHTML(book.author)}</span>
-                <span class="font-medium">${formattedDate} ${stars ? `<span class="text-goldAccent ml-1.5">${stars}</span>` : ''}</span>
-              </div>
-
-              <h3 onclick="openBookPage('${book.id}')" class="font-display-serif text-xl font-bold text-white hover:text-goldAccent cursor-pointer transition">
-                ${escapeHTML(data.headline || `Reflections on ${book.title}`)}
-              </h3>
-
-              ${data.quote ? `
-                <blockquote class="mt-3 pl-4 border-l-2 border-goldAccent font-editorial italic text-base sm:text-lg text-[#FDF8EE]">
-                  &ldquo;${escapeHTML(data.quote)}&rdquo;
-                </blockquote>
-              ` : ''}
-
-              ${data.notes ? `
-                <p class="mt-3 font-editorial text-lg text-white leading-relaxed whitespace-pre-line line-clamp-5">
-                  ${escapeHTML(data.notes)}
-                </p>
-              ` : ''}
-
-              <div class="mt-4 pt-3 border-t border-borderWarm/40 flex items-center gap-4 text-xs font-semibold">
-                <button onclick="openBookPage('${book.id}')" class="text-goldAccent hover:underline cursor-pointer">
-                  Edit Entry &rarr;
-                </button>
-                <a href="${thriftUrl}" target="_blank" rel="noopener noreferrer"
-                   onclick="window.open(this.href, '_blank'); return false;"
-                   class="text-white/90 hover:text-goldAccent">
-                  Find on ThriftBooks
-                </a>
-              </div>
-            </div>
-          </article>
-        `;
-      }).join('');
-    }
-
-    // Add Custom Book Modal Functions
-    function openAddBookModal() {
-      const modal = document.getElementById('add-book-modal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-      document.getElementById('new-book-title').focus();
-    }
-
-    function closeAddBookModal() {
-      const modal = document.getElementById('add-book-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    function handleAddBook(e) {
-      e.preventDefault();
-      const title = document.getElementById('new-book-title').value.trim();
-      const author = document.getElementById('new-book-author').value.trim();
-      const category = document.getElementById('new-book-category').value;
-      const isbn = document.getElementById('new-book-isbn').value.trim();
-
-      if (!title || !author) return;
-
-      const palette = ['#2E4A3E', '#7A3028', '#2F486D', '#5D4834', '#4A3B59'];
-      const color = palette[state.books.length % palette.length];
-
-      state.books.push({
-        id: 'custom-' + Date.now(),
-        title,
-        author,
-        category,
-        isbn,
-        color
-      });
-
-      document.getElementById('new-book-title').value = '';
-      document.getElementById('new-book-author').value = '';
-      document.getElementById('new-book-isbn').value = '';
-
-      closeAddBookModal();
-      persist();
-      renderBooks();
-      showToast(`Added "${title}" to your shelf.`);
-    }
-
-    // Export Journal as Clean Markdown File
-    function exportMarkdown() {
-      let md = `# The Woodruff Library — Reading Journal\n\n`;
-      state.books.forEach(book => {
-        const d = state.userData[book.id] || {};
-        const check = d.read ? 'x' : ' ';
-        md += `- [${check}] **${book.title}** by ${book.author}`;
-        if (d.date) md += ` *(Finished: ${d.date})*`;
-        md += `\n`;
-        if (d.headline) md += `  - **${d.headline}**\n`;
-        if (d.quote) md += `  - > "${d.quote}"\n`;
-        if (d.notes) md += `  - ${d.notes.replace(/\n/g, '\n    ')}\n`;
-      });
-
-      const blob = new Blob([md], { type: 'text/markdown;charset=utf-8;' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'woodruff-library-journal.md';
-      a.click();
-      URL.revokeObjectURL(url);
-      showToast('Exported your reading log & notes to Markdown.');
-    }
-
-    function showToast(msg) {
-      const toast = document.getElementById('toast');
-      toast.textContent = msg;
-      toast.classList.remove('opacity-0');
-      setTimeout(() => toast.classList.add('opacity-0'), 3200);
-    }
-
-    function escapeHTML(str) {
-      if (!str) return '';
-      return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#039;');
-    }
-
-    window.addEventListener('DOMContentLoaded', init);
   </script>
 </body>
 </html>
