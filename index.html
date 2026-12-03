@@ -610,7 +610,7 @@
           <label for="sync-key-input" class="block text-xs font-display uppercase tracking-wider text-goldAccent font-bold mb-1.5">
             Family Sync Key (Use the same key on all devices)
           </label>
-          <input type="text" id="sync-key-input" required placeholder="woodruff-family-library" class="reflection-field" />
+          <input type="text" id="sync-key-input" required placeholder="woodruff-library" class="reflection-field" />
         </div>
 
         <div id="standalone-config-section">
@@ -750,9 +750,9 @@
     let hasReceivedInitialSnapshot = false;
 
     function getSyncKey() {
-      const raw = localStorage.getItem(SYNC_KEY_STORAGE) || 'woodruff-family-library';
+      const raw = localStorage.getItem(SYNC_KEY_STORAGE) || 'woodruff-library';
       const cleaned = raw.trim().toLowerCase().replace(/[^a-z0-9-_]/g, '-').replace(/-+/g, '-');
-      return cleaned || 'woodruff-family-library';
+      return cleaned || 'woodruff-library';
     }
 
     function updateSyncStatusUI(status, detailText = '') {
