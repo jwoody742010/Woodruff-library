@@ -40,7 +40,7 @@
       font-family: 'Inter', system-ui, sans-serif;
       background-color: #0E2018;
       color: #FFFFFF;
-      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.72);
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.9), 0 0 2px rgba(0, 0, 0, 0.85);
     }
 
     /* Full-Viewport Shire & Middle-earth Backdrop */
@@ -63,9 +63,9 @@
       pointer-events: none;
       background: linear-gradient(
         180deg,
-        rgba(10, 24, 16, 0.22) 0%,
-        rgba(10, 24, 16, 0.12) 45%,
-        rgba(8, 18, 12, 0.28) 100%
+        rgba(10, 24, 16, 0.14) 0%,
+        rgba(10, 24, 16, 0.06) 45%,
+        rgba(8, 18, 12, 0.18) 100%
       );
     }
 
@@ -87,7 +87,7 @@
       height: 1.45rem;
       border: 2px solid #C5A059;
       border-radius: 0.4rem;
-      background-color: rgba(14, 33, 22, 0.35);
+      background-color: rgba(14, 33, 22, 0.18);
       cursor: pointer;
       display: inline-flex;
       align-items: center;
@@ -100,7 +100,7 @@
       box-shadow: 0 0 0 3px rgba(247, 208, 112, 0.28);
     }
     .library-checkbox:checked {
-      background-color: #163322;
+      background-color: rgba(22, 51, 34, 0.65);
       border-color: #F7D070;
       background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 16 16' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M3.5 8.5L6.5 11.5L12.5 4.5' stroke='%23FFFFFF' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
       background-size: 82% 82%;
@@ -108,15 +108,15 @@
       background-repeat: no-repeat;
     }
 
-    /* Matching Semi-Transparent Dark Glass Form Fields with White Text */
+    /* Ultra-Translucent Dark Glass Form Fields with Crisp White Text */
     .reflection-field {
       width: 100%;
-      background-color: rgba(14, 33, 22, 0.05);
-      backdrop-filter: blur(4px);
+      background-color: rgba(14, 33, 22, 0.18);
+      backdrop-filter: blur(2px);
       color: #FFFFFF;
-      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.75);
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.9);
       color-scheme: dark;
-      border: 1.5px solid #C5A059;
+      border: 1.5px solid rgba(197, 160, 89, 0.85);
       border-radius: 8px;
       padding: 0.65rem 0.9rem;
       font-family: 'Crimson Pro', Georgia, serif;
@@ -125,12 +125,12 @@
       transition: background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
     }
     .reflection-field::placeholder {
-      color: rgba(255, 255, 255, 0.75);
+      color: rgba(255, 255, 255, 0.82);
       font-style: italic;
     }
     .reflection-field:focus {
       outline: none;
-      background-color: rgba(14, 33, 22, 0.62);
+      background-color: rgba(14, 33, 22, 0.42);
       border-color: #F7D070;
       box-shadow: 0 0 0 3px rgba(247, 208, 112, 0.35);
     }
@@ -149,9 +149,9 @@
       animation-play-state: paused;
     }
 
-    /* Subtle text shadow for headings over scenic sky */
+    /* Crisp text shadow for headings over scenic sky */
     .lotr-text-shadow {
-      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85), 0 0 2px rgba(0, 0, 0, 0.7);
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95), 0 0 3px rgba(0, 0, 0, 0.85);
     }
   </style>
 </head>
@@ -280,30 +280,142 @@
   </div>
   <div class="shire-artwork-scrim" aria-hidden="true"></div>
 
-  <!-- Top Editorial Header (Translucent Deep Forest Green with Pure White & Gold Text) -->
-  <header class="relative z-10 border-b border-borderWarm/70 bg-forest/55 backdrop-blur-sm shadow-xl">
-    <div class="max-w-6xl mx-auto px-4 sm:px-8 py-5 sm:py-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-      <div class="flex items-center gap-3.5">
-        <!-- Tolkien / One Ring & Leaf Emblem -->
-        <div class="w-11 h-11 rounded-full bg-forestMid/55 border-2 border-goldAccent flex items-center justify-center shadow-inner shrink-0">
-          <svg class="w-6 h-6 text-goldAccent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-            <circle cx="12" cy="12" r="8" />
-            <path d="M8.5 14.5C9.5 11.5 12 9.5 15.5 9.5C15.5 13 13.5 15.5 10.5 16.5" stroke-linecap="round" stroke-linejoin="round" />
+  <!-- Top Editorial Header (Ultra-Translucent Forest Glass with Pure White & Gold Text) -->
+  <header class="relative z-10 border-b border-borderWarm/60 bg-forest/25 backdrop-blur-[2px] shadow-xl">
+    <div class="max-w-6xl mx-auto px-4 sm:px-8 py-4 sm:py-5 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+      <div class="flex items-center gap-4">
+        <!-- Circular Woodruff Family Library Ex-Libris Seal (Themed in Shire Forest Green, Antique Gold & Ivory) -->
+        <button type="button"
+                onclick="openSealModal()"
+                title="View The Woodruff Family Library Seal"
+                class="w-16 h-16 sm:w-20 sm:h-20 rounded-full shrink-0 shadow-lg hover:scale-105 transition-transform duration-200 cursor-pointer focus:outline-none focus:ring-2 focus:ring-goldAccent">
+          <svg viewBox="0 0 240 240" class="w-full h-full block rounded-full" role="img" aria-label="Library of the Woodruff Family Seal">
+            <defs>
+              <radialGradient id="woodruffSealBg" cx="50%" cy="45%" r="55%">
+                <stop offset="0%" stop-color="#1E422D" />
+                <stop offset="70%" stop-color="#12291C" />
+                <stop offset="100%" stop-color="#0A1910" />
+              </radialGradient>
+              <path id="woodruffTopArc" d="M 38,120 A 82,82 0 1,1 202,120" fill="none" />
+              <path id="woodruffBottomArc" d="M 25,120 A 95,95 0 0,0 215,120" fill="none" />
+            </defs>
+
+            <!-- Outer Circular Seal & Double Antique Gold Border -->
+            <circle cx="120" cy="120" r="116" fill="url(#woodruffSealBg)" stroke="#F7D070" stroke-width="3.5" />
+            <circle cx="120" cy="120" r="109" fill="none" stroke="#C5A059" stroke-width="1" stroke-opacity="0.7" />
+
+            <!-- Curved Top & Bottom Seal Typography -->
+            <text fill="#F7D070" font-family="'Cinzel', Georgia, serif" font-size="16.5" font-weight="700" letter-spacing="4.2">
+              <textPath href="#woodruffTopArc" startOffset="50%" text-anchor="middle">LIBRARY OF</textPath>
+            </text>
+            <text fill="#F7D070" font-family="'Cinzel', Georgia, serif" font-size="14" font-weight="700" letter-spacing="2.1">
+              <textPath href="#woodruffBottomArc" startOffset="50%" text-anchor="middle">THE WOODRUFF FAMILY</textPath>
+            </text>
+
+            <!-- Four 4-Point Sparkle Stars -->
+            <g fill="#F7D070">
+              <polygon points="44,69 46.2,74.8 52,77 46.2,79.2 44,85 41.8,79.2 36,77 41.8,74.8" />
+              <polygon points="196,69 198.2,74.8 204,77 198.2,79.2 196,85 193.8,79.2 188,77 193.8,74.8" />
+              <polygon points="34,126 36,131 41,133 36,135 34,140 32,135 27,133 32,131" />
+              <polygon points="206,126 208,131 213,133 208,135 206,140 204,135 199,133 204,131" />
+            </g>
+
+            <!-- Center Woodruff Family Portrait Line Art (Ivory White & Antique Gold Accents) -->
+            <g stroke="#FDF8EE" stroke-linecap="round" stroke-linejoin="round" fill="#12291C">
+              <!-- DAD (Left-Center, Plaid Shirt) -->
+              <g stroke-width="2">
+                <!-- Torso / Plaid Shirt -->
+                <path d="M 88,83 Q 103,79 118,83 L 120,132 L 87,132 Z" />
+                <!-- Plaid Lines -->
+                <path d="M 95,82 L 95,132 M 103,81 L 103,132 M 111,82 L 111,132" stroke="#C5A059" stroke-width="1.1" />
+                <path d="M 88,94 L 118,94 M 88,106 L 119,106 M 87,118 L 119,118" stroke="#C5A059" stroke-width="1.1" />
+                <!-- Collar -->
+                <path d="M 97,81 L 103,89 L 109,81" fill="none" />
+                <!-- Legs & Boots -->
+                <path d="M 89,132 L 90,175 L 101,175 L 103,144 L 105,175 L 116,175 L 117,132 Z" />
+                <path d="M 86,175 L 101,175 L 101,181 L 84,181 Q 84,176 86,175 Z" fill="#FDF8EE" />
+                <path d="M 105,175 L 120,175 Q 122,176 122,181 L 105,181 Z" fill="#FDF8EE" />
+                <!-- Head & Smile -->
+                <ellipse cx="103" cy="68" rx="9.2" ry="10.8" />
+                <path d="M 95,64 Q 103,58 111,64" fill="none" stroke-width="1.4" />
+                <circle cx="99.8" cy="67" r="1" fill="#FDF8EE" stroke="none" />
+                <circle cx="106.2" cy="67" r="1" fill="#FDF8EE" stroke="none" />
+                <path d="M 99.5,72 Q 103,75 106.5,72" fill="none" stroke-width="1.5" />
+              </g>
+
+              <!-- MOM (Right-Center, Quarter-Zip Pullover & Wavy Hair) -->
+              <g stroke-width="2">
+                <!-- Hair Back -->
+                <path d="M 118,77 Q 116,90 120,97 L 138,97 Q 142,90 140,77 Q 138,67 129,67 Q 120,67 118,77 Z" />
+                <!-- Pullover Top -->
+                <path d="M 117,91 Q 129,88 141,91 L 143,133 L 116,133 Z" />
+                <!-- Quarter-Zip & Chest Patch -->
+                <path d="M 129,90 L 129,105" stroke="#F7D070" stroke-width="1.6" />
+                <rect x="132" y="98" width="5.5" height="3.2" rx="0.8" stroke="#F7D070" stroke-width="1.2" fill="none" />
+                <!-- Pants & Boots -->
+                <path d="M 118,133 L 120,175 L 128,175 L 129,146 L 131,175 L 139,175 L 141,133 Z" />
+                <path d="M 116,175 L 128,175 L 128,181 L 114,181 Q 114,176 116,175 Z" fill="#FDF8EE" />
+                <path d="M 131,175 L 143,175 Q 145,176 145,181 L 131,181 Z" fill="#FDF8EE" />
+                <!-- Head & Smile -->
+                <ellipse cx="129" cy="79" rx="8.4" ry="9.6" />
+                <path d="M 121,76 Q 129,70 137,76" fill="none" stroke-width="1.5" />
+                <circle cx="126" cy="78.5" r="0.95" fill="#FDF8EE" stroke="none" />
+                <circle cx="132" cy="78.5" r="0.95" fill="#FDF8EE" stroke="none" />
+                <path d="M 125.8,83 Q 129,85.8 132.2,83" fill="none" stroke-width="1.4" />
+              </g>
+
+              <!-- LITTLE GIRL (Far Left, Holding Dad's Hand) -->
+              <g stroke-width="1.9">
+                <!-- Sweater & Holding Arm -->
+                <path d="M 71,117 Q 80,114 89,117 L 91,147 L 70,147 Z" />
+                <path d="M 87,123 L 94,132" fill="none" />
+                <!-- Leggings & Shoes -->
+                <path d="M 72,147 L 73,175 L 79,175 L 80,156 L 81,175 L 87,175 L 88,147 Z" />
+                <path d="M 70,175 L 79,175 L 79,180 L 68,180 Z" fill="#FDF8EE" />
+                <path d="M 81,175 L 90,175 L 90,180 L 81,180 Z" fill="#FDF8EE" />
+                <!-- Head & Hair -->
+                <path d="M 72,107 Q 71,114 74,117 M 88,107 Q 89,114 86,117" fill="none" />
+                <circle cx="80" cy="107" r="7.6" />
+                <path d="M 73,104 Q 80,99 87,104" fill="none" stroke-width="1.5" />
+                <circle cx="77.5" cy="106.5" r="0.9" fill="#FDF8EE" stroke="none" />
+                <circle cx="82.5" cy="106.5" r="0.9" fill="#FDF8EE" stroke="none" />
+                <path d="M 77.5,110.5 Q 80,112.8 82.5,110.5" fill="none" stroke-width="1.3" />
+              </g>
+
+              <!-- LITTLE BOY (Far Right, Striped Pullover, Holding Mom's Hand) -->
+              <g stroke-width="1.9">
+                <!-- Pullover & Chest Stripe -->
+                <path d="M 143,115 Q 153,112 163,115 L 164,147 L 142,147 Z" />
+                <path d="M 143,127 L 163,127 M 143,133 L 163,133" stroke="#F7D070" stroke-width="1.5" />
+                <path d="M 144,122 L 139,132" fill="none" />
+                <!-- Pants & Shoes -->
+                <path d="M 144,147 L 145,175 L 151,175 L 153,156 L 155,175 L 161,175 L 162,147 Z" />
+                <path d="M 142,175 L 151,175 L 151,180 L 140,180 Z" fill="#FDF8EE" />
+                <path d="M 155,175 L 164,175 L 166,180 L 155,180 Z" fill="#FDF8EE" />
+                <!-- Head & Short Hair -->
+                <circle cx="153" cy="104" r="7.8" />
+                <path d="M 145.5,101 Q 153,94 160.5,101" fill="none" stroke-width="2.1" />
+                <circle cx="150.5" cy="103.5" r="0.9" fill="#FDF8EE" stroke="none" />
+                <circle cx="155.5" cy="103.5" r="0.9" fill="#FDF8EE" stroke="none" />
+                <path d="M 150.5,107.5 Q 153,109.8 155.5,107.5" fill="none" stroke-width="1.3" />
+              </g>
+            </g>
           </svg>
-        </div>
+        </button>
+
         <h1 class="font-display text-2xl sm:text-3xl font-bold tracking-wide text-white lotr-text-shadow">
           The Woodruff Library
         </h1>
       </div>
 
       <!-- Navigation Switcher -->
-      <nav class="flex items-center gap-2 bg-forestMid/45 p-1.5 rounded-xl border border-borderWarm/70 self-start md:self-auto">
+      <nav class="flex items-center gap-2 bg-forestMid/20 p-1.5 rounded-xl border border-borderWarm/60 self-start md:self-auto">
         <button id="nav-list-btn" onclick="switchView('list')" class="px-4 py-2 rounded-lg text-sm font-semibold transition cursor-pointer bg-goldAccent text-ink shadow-sm" style="text-shadow: none;">
           Reading List
         </button>
         <button id="nav-blog-btn" onclick="switchView('blog')" class="px-4 py-2 rounded-lg text-sm font-semibold transition cursor-pointer text-white hover:text-goldAccent flex items-center gap-2">
           <span>Journal Entries</span>
-          <span id="journal-count-badge" class="text-xs px-2 py-0.5 rounded-full bg-forest/60 border border-borderWarm/60 text-goldAccent font-bold">0</span>
+          <span id="journal-count-badge" class="text-xs px-2 py-0.5 rounded-full bg-forest/25 border border-borderWarm/60 text-goldAccent font-bold">0</span>
         </button>
       </nav>
     </div>
@@ -317,7 +429,7 @@
       <!-- Top Summary Row: Scrolling Favorite Quotes Ticker + Yearly Completion Counter -->
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 mb-7 items-stretch">
         <!-- Scrolling Favorite Quotes from Completed Books -->
-        <div class="lg:col-span-2 bg-forest/40 backdrop-blur-sm border border-borderWarm/80 rounded-2xl p-4 sm:p-5 shadow-xl flex flex-col justify-between overflow-hidden">
+        <div class="lg:col-span-2 bg-forest/18 backdrop-blur-[2px] border border-borderWarm/70 rounded-2xl p-4 sm:p-5 shadow-xl flex flex-col justify-between overflow-hidden">
           <div class="flex items-center justify-between gap-2 mb-2.5">
             <span class="text-xs font-display uppercase tracking-widest text-white font-bold flex items-center gap-2">
               <svg class="w-4 h-4 text-goldAccent shrink-0" fill="currentColor" viewBox="0 0 24 24">
@@ -325,7 +437,7 @@
               </svg>
               Favorite Quotes · Completed Books
             </span>
-            <span id="quotes-feed-count" class="text-xs text-white/90 font-medium">0 quotes saved</span>
+            <span id="quotes-feed-count" class="text-xs text-white/95 font-medium">0 quotes saved</span>
           </div>
           <div id="quotes-ticker-container" class="flex-1 flex items-center min-h-[3.25rem]">
             <!-- Populated dynamically by renderQuotesTicker() -->
@@ -333,13 +445,13 @@
         </div>
 
         <!-- Yearly Books Completed Card -->
-        <div class="bg-forest/40 backdrop-blur-sm border border-borderWarm/80 rounded-2xl p-5 shadow-xl flex flex-col justify-between">
+        <div class="bg-forest/18 backdrop-blur-[2px] border border-borderWarm/70 rounded-2xl p-5 shadow-xl flex flex-col justify-between">
           <div class="flex items-center justify-between gap-2 mb-2">
             <label for="progress-year-select" class="text-xs font-display uppercase tracking-wider text-white font-bold">
               Books Completed
             </label>
             <select id="progress-year-select" onchange="handleYearChange(this.value)"
-                    class="bg-forestMid/50 text-white border border-borderWarm rounded-lg px-2.5 py-1 text-xs font-semibold focus:outline-none focus:border-goldAccent cursor-pointer">
+                    class="bg-forestMid/25 text-white border border-borderWarm/80 rounded-lg px-2.5 py-1 text-xs font-semibold focus:outline-none focus:border-goldAccent cursor-pointer">
             </select>
           </div>
           <div class="flex items-baseline justify-between my-1">
@@ -347,37 +459,37 @@
               <span id="yearly-read-count" class="font-display text-3xl sm:text-4xl font-bold text-white lotr-text-shadow">0</span>
               <span id="yearly-read-label" class="text-sm text-white/95 ml-1.5 font-medium">books in 2026</span>
             </div>
-            <span id="overall-progress-label" class="text-xs font-semibold text-white bg-forestMid/50 px-2.5 py-1 rounded-full border border-borderWarm/60">
+            <span id="overall-progress-label" class="text-xs font-semibold text-white bg-forestMid/25 px-2.5 py-1 rounded-full border border-borderWarm/60">
               0 / 41 total
             </span>
           </div>
-          <div class="w-full h-2.5 bg-forestMid/50 rounded-full overflow-hidden border border-borderWarm/50 mt-2">
+          <div class="w-full h-2.5 bg-forestMid/25 rounded-full overflow-hidden border border-borderWarm/50 mt-2">
             <div id="progress-bar-fill" class="h-full bg-goldAccent rounded-full transition-all duration-500" style="width: 0%"></div>
           </div>
         </div>
       </div>
 
       <!-- Filter & Search Controls -->
-      <div class="bg-forest/40 backdrop-blur-sm border border-borderWarm/80 rounded-2xl p-4 mb-6 shadow-xl flex flex-col md:flex-row gap-3.5 items-stretch md:items-center justify-between">
+      <div class="bg-forest/18 backdrop-blur-[2px] border border-borderWarm/70 rounded-2xl p-4 mb-6 shadow-xl flex flex-col md:flex-row gap-3.5 items-stretch md:items-center justify-between">
         <div class="flex flex-wrap items-center gap-2">
           <button onclick="setFilter('all')" data-filter="all" class="filter-tab px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer bg-goldAccent text-ink" style="text-shadow: none;">
             All Books (<span id="count-all">41</span>)
           </button>
-          <button onclick="setFilter('unread')" data-filter="unread" class="filter-tab px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer bg-forestMid/45 text-white hover:border-goldAccent border border-borderWarm/60">
+          <button onclick="setFilter('unread')" data-filter="unread" class="filter-tab px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer bg-forestMid/20 text-white hover:border-goldAccent border border-borderWarm/60">
             To Read (<span id="count-unread">41</span>)
           </button>
-          <button onclick="setFilter('read')" data-filter="read" class="filter-tab px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer bg-forestMid/45 text-white hover:border-goldAccent border border-borderWarm/60">
+          <button onclick="setFilter('read')" data-filter="read" class="filter-tab px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer bg-forestMid/20 text-white hover:border-goldAccent border border-borderWarm/60">
             Completed (<span id="count-read">0</span>)
           </button>
-          <button onclick="setFilter('noted')" data-filter="noted" class="filter-tab px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer bg-forestMid/45 text-white hover:border-goldAccent border border-borderWarm/60">
+          <button onclick="setFilter('noted')" data-filter="noted" class="filter-tab px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer bg-forestMid/20 text-white hover:border-goldAccent border border-borderWarm/60">
             With Notes (<span id="count-noted">0</span>)
           </button>
         </div>
 
         <div class="relative w-full md:w-72">
           <input type="text" id="search-input" oninput="renderBookList()" placeholder="Search title, author, or series..."
-                 class="w-full bg-forestMid/40 focus:bg-forestMid/65 text-white placeholder-white/75 border border-borderWarm rounded-xl pl-9 pr-3.5 py-2 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-goldAccent transition" />
-          <svg class="w-4 h-4 text-white/85 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                 class="w-full bg-forestMid/20 focus:bg-forestMid/40 text-white placeholder-white/80 border border-borderWarm/80 rounded-xl pl-9 pr-3.5 py-2 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-goldAccent transition" />
+          <svg class="w-4 h-4 text-white/90 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35" stroke-linecap="round"/>
           </svg>
         </div>
@@ -389,17 +501,17 @@
       </div>
 
       <!-- Footer Export / Utility Strip -->
-      <footer class="mt-8 bg-forest/40 backdrop-blur-sm border border-borderWarm/80 rounded-2xl px-5 py-4 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-white shadow-xl">
+      <footer class="mt-8 bg-forest/18 backdrop-blur-[2px] border border-borderWarm/70 rounded-2xl px-5 py-4 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-white shadow-xl">
         <p class="text-white font-medium">Your reading progress and journal notes are saved automatically in this browser.</p>
         <div class="flex flex-wrap items-center gap-2.5 shrink-0">
           <input type="file" id="custom-bg-input" accept="image/*" class="hidden" onchange="handleCustomBgUpload(event)" />
-          <button type="button" onclick="document.getElementById('custom-bg-input').click()" class="px-3.5 py-2 rounded-lg bg-forestMid/45 border border-borderWarm hover:border-goldAccent text-white font-semibold transition cursor-pointer">
+          <button type="button" onclick="document.getElementById('custom-bg-input').click()" class="px-3.5 py-2 rounded-lg bg-forestMid/20 border border-borderWarm/80 hover:border-goldAccent text-white font-semibold transition cursor-pointer">
             Set Background Image
           </button>
-          <button id="reset-bg-btn" type="button" onclick="resetCustomBg()" class="hidden px-3 py-2 rounded-lg bg-forestMid/45 border border-borderWarm/70 hover:border-goldAccent text-white font-semibold transition cursor-pointer">
+          <button id="reset-bg-btn" type="button" onclick="resetCustomBg()" class="hidden px-3 py-2 rounded-lg bg-forestMid/20 border border-borderWarm/70 hover:border-goldAccent text-white font-semibold transition cursor-pointer">
             Reset Shire Art
           </button>
-          <button onclick="exportMarkdown()" class="px-3.5 py-2 rounded-lg bg-forestMid/45 border border-borderWarm hover:border-goldAccent text-white font-semibold transition cursor-pointer">
+          <button onclick="exportMarkdown()" class="px-3.5 py-2 rounded-lg bg-forestMid/20 border border-borderWarm/80 hover:border-goldAccent text-white font-semibold transition cursor-pointer">
             Export Journal (.md)
           </button>
           <button onclick="openAddBookModal()" class="px-3.5 py-2 rounded-lg bg-goldAccent text-ink border border-goldAccent hover:brightness-105 font-bold transition cursor-pointer" style="text-shadow: none;">
@@ -411,21 +523,21 @@
 
     <!-- ==================== VIEW 2: INDIVIDUAL BOOK REFLECTION PAGE ==================== -->
     <div id="view-reflection" class="hidden">
-      <button onclick="switchView('list')" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-forest/45 backdrop-blur-sm border border-borderWarm text-white hover:text-goldAccent text-sm font-semibold mb-5 shadow-lg transition cursor-pointer">
+      <button onclick="switchView('list')" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-forest/20 backdrop-blur-[2px] border border-borderWarm/80 text-white hover:text-goldAccent text-sm font-semibold mb-5 shadow-lg transition cursor-pointer">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
           <path d="M19 12H5M12 19l-7-7 7-7" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
         Back to Reading List
       </button>
 
-      <article id="reflection-article" class="bg-forest/45 backdrop-blur-sm border border-borderWarm rounded-2xl p-6 sm:p-9 shadow-2xl text-white">
+      <article id="reflection-article" class="bg-forest/20 backdrop-blur-[2px] border border-borderWarm/80 rounded-2xl p-6 sm:p-9 shadow-2xl text-white">
         <!-- Populated dynamically when opening a book's reflection page -->
       </article>
     </div>
 
     <!-- ==================== VIEW 3: ALL JOURNAL ENTRIES BLOG FEED ==================== -->
     <div id="view-blog" class="hidden">
-      <div class="bg-forest/45 backdrop-blur-sm border border-borderWarm rounded-2xl p-6 mb-6 shadow-xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div class="bg-forest/20 backdrop-blur-[2px] border border-borderWarm/80 rounded-2xl p-6 mb-6 shadow-xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h2 class="font-display text-2xl font-bold text-white lotr-text-shadow">Commonplace Journal Entries</h2>
           <p class="text-sm text-white/95 mt-1">All of your saved book reflections, favorite quotes, and reading notes in one place.</p>
@@ -443,8 +555,8 @@
   </main>
 
   <!-- Add New Book Modal -->
-  <div id="add-book-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/65 backdrop-blur-sm p-4">
-    <div class="bg-forest/75 backdrop-blur-md border-2 border-borderWarm rounded-2xl max-w-md w-full p-6 shadow-2xl text-white">
+  <div id="add-book-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/55 backdrop-blur-sm p-4">
+    <div class="bg-forest/65 backdrop-blur-md border-2 border-borderWarm rounded-2xl max-w-md w-full p-6 shadow-2xl text-white">
       <div class="flex items-center justify-between mb-4">
         <h3 class="font-display text-xl font-bold text-white">Add a Book to Your Shelf</h3>
         <button onclick="closeAddBookModal()" class="text-ivoryField/80 hover:text-goldAccent text-xl font-bold px-2 cursor-pointer">&times;</button>
@@ -463,10 +575,19 @@
           <input type="text" id="new-book-series" placeholder="e.g., Christian Apologetics" class="reflection-field" />
         </div>
         <div class="flex justify-end gap-2.5 pt-2">
-          <button type="button" onclick="closeAddBookModal()" class="px-4 py-2 rounded-lg bg-forestMid/55 border border-borderWarm text-white text-sm font-semibold cursor-pointer">Cancel</button>
+          <button type="button" onclick="closeAddBookModal()" class="px-4 py-2 rounded-lg bg-forestMid/35 border border-borderWarm text-white text-sm font-semibold cursor-pointer">Cancel</button>
           <button type="submit" class="px-5 py-2 rounded-lg bg-goldAccent text-ink text-sm font-bold hover:brightness-105 cursor-pointer" style="text-shadow: none;">Add Book</button>
         </div>
       </form>
+    </div>
+  </div>
+
+  <!-- Woodruff Family Seal Close-Up Modal -->
+  <div id="seal-preview-modal" onclick="if(event.target === this) closeSealModal()" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4">
+    <div class="bg-forest/85 backdrop-blur-md border-2 border-goldAccent rounded-3xl max-w-sm w-full p-6 shadow-2xl text-center text-white relative">
+      <button type="button" onclick="closeSealModal()" aria-label="Close seal preview" class="absolute top-3.5 right-4 text-white/80 hover:text-goldAccent text-2xl font-bold leading-none cursor-pointer">&times;</button>
+      <div id="seal-modal-svg-slot" class="w-60 h-60 mx-auto my-2 rounded-full shadow-2xl"></div>
+      <p class="font-display text-sm uppercase tracking-widest text-goldAccent font-bold mt-3">Ex Libris · The Woodruff Family</p>
     </div>
   </div>
 
@@ -798,7 +919,7 @@
         <button type="button"
                 onclick="openReflection('${item.bookId}')"
                 title="Open journal notes for ${escapeHTML(item.title)}"
-                class="inline-flex items-center gap-3 px-4 py-2 mr-4 rounded-xl bg-forestMid/45 border border-borderWarm/70 hover:border-goldAccent text-left transition cursor-pointer shrink-0 max-w-xl">
+                class="inline-flex items-center gap-3 px-4 py-2 mr-4 rounded-xl bg-forestMid/20 border border-borderWarm/70 hover:border-goldAccent text-left transition cursor-pointer shrink-0 max-w-xl">
           <span class="font-serif italic text-white text-base leading-snug line-clamp-2">“${escapeHTML(item.quote)}”</span>
           <span class="text-xs font-display uppercase tracking-wider text-white font-semibold shrink-0">— ${escapeHTML(item.title)}</span>
         </button>
@@ -831,7 +952,7 @@
           btn.className = 'filter-tab px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer bg-goldAccent text-ink';
           btn.style.textShadow = 'none';
         } else {
-          btn.className = 'filter-tab px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer bg-forestMid/45 text-white hover:border-goldAccent border border-borderWarm/60';
+          btn.className = 'filter-tab px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer bg-forestMid/20 text-white hover:border-goldAccent border border-borderWarm/60';
           btn.style.textShadow = '';
         }
       });
@@ -887,9 +1008,9 @@
 
       if (filtered.length === 0) {
         container.innerHTML = `
-          <div class="bg-forest/40 backdrop-blur-sm border border-borderWarm rounded-2xl p-8 text-center text-white shadow-xl">
+          <div class="bg-forest/18 backdrop-blur-[2px] border border-borderWarm/70 rounded-2xl p-8 text-center text-white shadow-xl">
             <p class="font-display text-lg font-bold text-white">No matching volumes found</p>
-            <p class="text-sm text-white/90 mt-1">Try clearing your search or switching filter tabs.</p>
+            <p class="text-sm text-white/95 mt-1">Try clearing your search or switching filter tabs.</p>
           </div>
         `;
         return;
@@ -902,7 +1023,7 @@
         const thriftUrl = getThriftBooksUrl(book);
 
         return `
-          <div class="bg-forest/35 hover:bg-forest/52 backdrop-blur-sm transition border ${isRead ? 'border-goldAccent' : 'border-borderWarm/80'} rounded-2xl px-4 py-3.5 shadow-lg flex items-center justify-between gap-3 sm:gap-4">
+          <div class="bg-forest/16 hover:bg-forest/30 backdrop-blur-[2px] transition border ${isRead ? 'border-goldAccent' : 'border-borderWarm/70'} rounded-2xl px-4 py-3.5 shadow-lg flex items-center justify-between gap-3 sm:gap-4">
             <div class="flex items-center gap-3.5 sm:gap-4 min-w-0 flex-1">
               <!-- Read Checkbox -->
               <input type="checkbox"
@@ -927,12 +1048,12 @@
                           class="text-left font-serif text-lg sm:text-xl font-bold leading-snug text-white hover:text-goldAccent transition cursor-pointer lotr-text-shadow">
                     ${escapeHTML(book.title)}
                   </button>
-                  ${isRead ? `<span class="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-forestMid/50 text-white border border-goldAccent/80">Read${entry.dateFinished ? ' · ' + escapeHTML(entry.dateFinished) : ''}</span>` : ''}
-                  ${hasNotes ? `<span class="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-forestMid/50 text-white border border-white/50">Notes Saved</span>` : ''}
+                  ${isRead ? `<span class="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-forestMid/25 text-white border border-goldAccent/85">Read${entry.dateFinished ? ' · ' + escapeHTML(entry.dateFinished) : ''}</span>` : ''}
+                  ${hasNotes ? `<span class="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-forestMid/25 text-white border border-white/60">Notes Saved</span>` : ''}
                 </div>
                 <p class="text-xs sm:text-sm text-white/95 font-medium mt-0.5">
                   ${escapeHTML(book.author)}
-                  ${book.series ? `<span class="text-white/85"> · ${escapeHTML(book.series)}</span>` : ''}
+                  ${book.series ? `<span class="text-white/90"> · ${escapeHTML(book.series)}</span>` : ''}
                 </p>
               </div>
             </div>
@@ -942,7 +1063,7 @@
               <a href="${thriftUrl}" target="_blank" rel="noopener noreferrer"
                  onclick="event.stopPropagation(); window.open(this.href, '_blank', 'noopener'); return false;"
                  title="Search on ThriftBooks"
-                 class="hidden sm:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold text-white/95 hover:text-goldAccent hover:bg-forestMid/50 transition">
+                 class="hidden sm:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold text-white hover:text-goldAccent hover:bg-forestMid/30 transition">
                 <span>ThriftBooks</span>
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                   <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3" stroke-linecap="round" stroke-linejoin="round"/>
@@ -950,7 +1071,7 @@
               </a>
 
               <button type="button" onclick="openReflection('${book.id}')"
-                      class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer ${hasNotes ? 'bg-forest/55 text-white border border-goldAccent' : 'bg-forestMid/45 text-white hover:bg-forest/65 border border-borderWarm/70'}">
+                      class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer ${hasNotes ? 'bg-forest/30 text-white border border-goldAccent' : 'bg-forestMid/20 text-white hover:bg-forest/40 border border-borderWarm/70'}">
                 ${hasNotes ? 'Read / Edit Notes' : 'Write Notes'}
               </button>
             </div>
@@ -1022,14 +1143,14 @@
             <p class="font-serif text-xl text-white/90 mt-1">by ${escapeHTML(book.author)}</p>
 
             <div class="flex flex-wrap items-center gap-3 mt-4">
-              <label class="inline-flex items-center gap-2.5 bg-forestMid/45 px-3.5 py-2 rounded-xl border border-borderWarm cursor-pointer">
+              <label class="inline-flex items-center gap-2.5 bg-forestMid/20 px-3.5 py-2 rounded-xl border border-borderWarm/80 cursor-pointer">
                 <input type="checkbox" id="refl-read-checkbox" class="library-checkbox" ${entry.read ? 'checked' : ''} />
                 <span class="text-sm font-semibold text-white">Completed Reading</span>
               </label>
 
               <a href="${thriftUrl}" target="_blank" rel="noopener noreferrer"
                  onclick="event.stopPropagation(); window.open(this.href, '_blank', 'noopener'); return false;"
-                 class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-forestMid/45 border border-borderWarm hover:border-goldAccent text-goldAccent text-sm font-semibold transition">
+                 class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-forestMid/20 border border-borderWarm/80 hover:border-goldAccent text-goldAccent text-sm font-semibold transition">
                 <span>View on ThriftBooks</span>
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                   <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3" stroke-linecap="round" stroke-linejoin="round"/>
@@ -1093,11 +1214,11 @@
           </div>
 
           <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-borderWarm/50">
-            <span class="text-xs text-white/90">
+            <span class="text-xs text-white/95">
               ${entry.updatedAt ? `Last saved: ${escapeHTML(entry.updatedAt)}` : 'Not saved yet'}
             </span>
             <div class="flex items-center gap-3">
-              <button type="button" onclick="switchView('list')" class="px-4 py-2.5 rounded-xl bg-forestMid/45 border border-borderWarm text-white text-sm font-semibold hover:border-goldAccent transition cursor-pointer">
+              <button type="button" onclick="switchView('list')" class="px-4 py-2.5 rounded-xl bg-forestMid/20 border border-borderWarm/80 text-white text-sm font-semibold hover:border-goldAccent transition cursor-pointer">
                 Cancel
               </button>
               <button type="submit" class="px-6 py-2.5 rounded-xl bg-goldAccent text-ink text-sm font-bold hover:brightness-105 shadow-lg transition cursor-pointer" style="text-shadow: none;">
@@ -1169,7 +1290,7 @@
 
       if (entries.length === 0) {
         container.innerHTML = `
-          <div class="bg-forest/45 backdrop-blur-sm border border-borderWarm rounded-2xl p-10 text-center text-white shadow-xl">
+          <div class="bg-forest/20 backdrop-blur-[2px] border border-borderWarm/80 rounded-2xl p-10 text-center text-white shadow-xl">
             <h3 class="font-display text-xl font-bold text-white">Your Commonplace Journal is Ready</h3>
             <p class="font-serif text-lg text-white/95 max-w-md mx-auto mt-2">
               Click “Write Notes” next to any book on your reading list to record your reflections and favorite quotes.
@@ -1187,7 +1308,7 @@
         const stars = entry.rating ? '★'.repeat(entry.rating) + '☆'.repeat(5 - entry.rating) : '';
 
         return `
-          <article class="bg-forest/45 backdrop-blur-sm border border-borderWarm rounded-2xl p-6 sm:p-8 shadow-xl text-white">
+          <article class="bg-forest/20 backdrop-blur-[2px] border border-borderWarm/80 rounded-2xl p-6 sm:p-8 shadow-xl text-white">
             <div class="flex flex-col sm:flex-row items-start justify-between gap-4 pb-4 border-b border-borderWarm/50">
               <div class="flex items-start gap-4">
                 <a href="${thriftUrl}" target="_blank" rel="noopener noreferrer"
@@ -1207,7 +1328,7 @@
                 </div>
               </div>
 
-              <button onclick="openReflection('${book.id}')" class="px-3.5 py-1.5 rounded-lg bg-forestMid/45 border border-borderWarm hover:border-goldAccent text-white text-xs font-semibold transition cursor-pointer shrink-0">
+              <button onclick="openReflection('${book.id}')" class="px-3.5 py-1.5 rounded-lg bg-forestMid/20 border border-borderWarm/80 hover:border-goldAccent text-white text-xs font-semibold transition cursor-pointer shrink-0">
                 Edit Entry
               </button>
             </div>
@@ -1241,6 +1362,25 @@
 
     function closeAddBookModal() {
       const modal = document.getElementById('add-book-modal');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
+    function openSealModal() {
+      const modal = document.getElementById('seal-preview-modal');
+      const slot = document.getElementById('seal-modal-svg-slot');
+      const headerSvg = document.querySelector('header svg[aria-label="Library of the Woodruff Family Seal"]');
+      if (modal && slot && headerSvg) {
+        slot.innerHTML = headerSvg.outerHTML;
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+    }
+
+    function closeSealModal() {
+      const modal = document.getElementById('seal-preview-modal');
       if (modal) {
         modal.classList.add('hidden');
         modal.classList.remove('flex');
