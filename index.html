@@ -158,9 +158,14 @@
 <body class="min-h-screen flex flex-col antialiased selection:bg-goldAccent/30 selection:text-ink relative overflow-x-hidden">
 
   <!-- Full-Viewport Painted Shire & Middle-earth Characters Backdrop -->
-  <div id="shire-bg-layer" class="shire-artwork-bg" aria-hidden="true">
-    <!-- Default Illustrated Shire & Fellowship/Hobbit Silhouette Artwork (shown unless custom image is set) -->
-    <svg id="default-shire-svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" class="w-full h-full block">
+  <div id="shire-bg-layer" class="shire-artwork-bg" style="background-image: url('Gemini_Generated_Image_42zrez42zrez42zr.jpg');" aria-hidden="true">
+    <!-- Hidden probe to verify whether the local image file is present; reveals fallback SVG only if missing -->
+    <img src="Gemini_Generated_Image_42zrez42zrez42zr.jpg"
+         alt=""
+         class="hidden"
+         onerror="document.getElementById('default-shire-svg').style.display='block';" />
+    <!-- Fallback Illustrated Shire Artwork (shown only if Gemini_Generated_Image_42zrez42zrez42zr.jpg is not alongside index.html) -->
+    <svg id="default-shire-svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" class="w-full h-full hidden">
       <defs>
         <linearGradient id="shireSky" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stop-color="#1A3229" />
@@ -324,18 +329,13 @@
             <g stroke="#FDF8EE" stroke-linecap="round" stroke-linejoin="round" fill="#12291C">
               <!-- DAD (Left-Center, Plaid Shirt) -->
               <g stroke-width="2">
-                <!-- Torso / Plaid Shirt -->
                 <path d="M 88,83 Q 103,79 118,83 L 120,132 L 87,132 Z" />
-                <!-- Plaid Lines -->
                 <path d="M 95,82 L 95,132 M 103,81 L 103,132 M 111,82 L 111,132" stroke="#C5A059" stroke-width="1.1" />
                 <path d="M 88,94 L 118,94 M 88,106 L 119,106 M 87,118 L 119,118" stroke="#C5A059" stroke-width="1.1" />
-                <!-- Collar -->
                 <path d="M 97,81 L 103,89 L 109,81" fill="none" />
-                <!-- Legs & Boots -->
                 <path d="M 89,132 L 90,175 L 101,175 L 103,144 L 105,175 L 116,175 L 117,132 Z" />
                 <path d="M 86,175 L 101,175 L 101,181 L 84,181 Q 84,176 86,175 Z" fill="#FDF8EE" />
                 <path d="M 105,175 L 120,175 Q 122,176 122,181 L 105,181 Z" fill="#FDF8EE" />
-                <!-- Head & Smile -->
                 <ellipse cx="103" cy="68" rx="9.2" ry="10.8" />
                 <path d="M 95,64 Q 103,58 111,64" fill="none" stroke-width="1.4" />
                 <circle cx="99.8" cy="67" r="1" fill="#FDF8EE" stroke="none" />
@@ -345,18 +345,13 @@
 
               <!-- MOM (Right-Center, Quarter-Zip Pullover & Wavy Hair) -->
               <g stroke-width="2">
-                <!-- Hair Back -->
                 <path d="M 118,77 Q 116,90 120,97 L 138,97 Q 142,90 140,77 Q 138,67 129,67 Q 120,67 118,77 Z" />
-                <!-- Pullover Top -->
                 <path d="M 117,91 Q 129,88 141,91 L 143,133 L 116,133 Z" />
-                <!-- Quarter-Zip & Chest Patch -->
                 <path d="M 129,90 L 129,105" stroke="#F7D070" stroke-width="1.6" />
                 <rect x="132" y="98" width="5.5" height="3.2" rx="0.8" stroke="#F7D070" stroke-width="1.2" fill="none" />
-                <!-- Pants & Boots -->
                 <path d="M 118,133 L 120,175 L 128,175 L 129,146 L 131,175 L 139,175 L 141,133 Z" />
                 <path d="M 116,175 L 128,175 L 128,181 L 114,181 Q 114,176 116,175 Z" fill="#FDF8EE" />
                 <path d="M 131,175 L 143,175 Q 145,176 145,181 L 131,181 Z" fill="#FDF8EE" />
-                <!-- Head & Smile -->
                 <ellipse cx="129" cy="79" rx="8.4" ry="9.6" />
                 <path d="M 121,76 Q 129,70 137,76" fill="none" stroke-width="1.5" />
                 <circle cx="126" cy="78.5" r="0.95" fill="#FDF8EE" stroke="none" />
@@ -366,14 +361,11 @@
 
               <!-- LITTLE GIRL (Far Left, Holding Dad's Hand) -->
               <g stroke-width="1.9">
-                <!-- Sweater & Holding Arm -->
                 <path d="M 71,117 Q 80,114 89,117 L 91,147 L 70,147 Z" />
                 <path d="M 87,123 L 94,132" fill="none" />
-                <!-- Leggings & Shoes -->
                 <path d="M 72,147 L 73,175 L 79,175 L 80,156 L 81,175 L 87,175 L 88,147 Z" />
                 <path d="M 70,175 L 79,175 L 79,180 L 68,180 Z" fill="#FDF8EE" />
                 <path d="M 81,175 L 90,175 L 90,180 L 81,180 Z" fill="#FDF8EE" />
-                <!-- Head & Hair -->
                 <path d="M 72,107 Q 71,114 74,117 M 88,107 Q 89,114 86,117" fill="none" />
                 <circle cx="80" cy="107" r="7.6" />
                 <path d="M 73,104 Q 80,99 87,104" fill="none" stroke-width="1.5" />
@@ -384,21 +376,29 @@
 
               <!-- LITTLE BOY (Far Right, Striped Pullover, Holding Mom's Hand) -->
               <g stroke-width="1.9">
-                <!-- Pullover & Chest Stripe -->
                 <path d="M 143,115 Q 153,112 163,115 L 164,147 L 142,147 Z" />
                 <path d="M 143,127 L 163,127 M 143,133 L 163,133" stroke="#F7D070" stroke-width="1.5" />
                 <path d="M 144,122 L 139,132" fill="none" />
-                <!-- Pants & Shoes -->
                 <path d="M 144,147 L 145,175 L 151,175 L 153,156 L 155,175 L 161,175 L 162,147 Z" />
                 <path d="M 142,175 L 151,175 L 151,180 L 140,180 Z" fill="#FDF8EE" />
                 <path d="M 155,175 L 164,175 L 166,180 L 155,180 Z" fill="#FDF8EE" />
-                <!-- Head & Short Hair -->
                 <circle cx="153" cy="104" r="7.8" />
                 <path d="M 145.5,101 Q 153,94 160.5,101" fill="none" stroke-width="2.1" />
                 <circle cx="150.5" cy="103.5" r="0.9" fill="#FDF8EE" stroke="none" />
                 <circle cx="155.5" cy="103.5" r="0.9" fill="#FDF8EE" stroke="none" />
                 <path d="M 150.5,107.5 Q 153,109.8 155.5,107.5" fill="none" stroke-width="1.3" />
               </g>
+            </g>
+          </svg>
+        </button>
+
+        <div>
+          <h1 class="font-display text-2xl sm:text-3xl md:text-4xl font-bold tracking-wide text-white lotr-text-shadow">
+            The Woodruff Library
+          </h1>
+        </div>
+      </div>
+
       <!-- Navigation Switcher & Cloud Sync Status -->
       <div class="flex flex-wrap items-center gap-2.5 self-start md:self-auto">
         <button id="cloud-sync-badge" type="button" onclick="openCloudSyncModal()"
@@ -470,28 +470,62 @@
       </div>
 
       <!-- Filter & Search Controls -->
-      <div class="bg-forest/18 backdrop-blur-[2px] border border-borderWarm/70 rounded-2xl p-4 mb-6 shadow-xl flex flex-col md:flex-row gap-3.5 items-stretch md:items-center justify-between">
-        <div class="flex flex-wrap items-center gap-2">
-          <button onclick="setFilter('all')" data-filter="all" class="filter-tab px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer bg-goldAccent text-ink" style="text-shadow: none;">
-            All Books (<span id="count-all">41</span>)
-          </button>
-          <button onclick="setFilter('unread')" data-filter="unread" class="filter-tab px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer bg-forestMid/20 text-white hover:border-goldAccent border border-borderWarm/60">
-            To Read (<span id="count-unread">41</span>)
-          </button>
-          <button onclick="setFilter('read')" data-filter="read" class="filter-tab px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer bg-forestMid/20 text-white hover:border-goldAccent border border-borderWarm/60">
-            Completed (<span id="count-read">0</span>)
-          </button>
-          <button onclick="setFilter('noted')" data-filter="noted" class="filter-tab px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer bg-forestMid/20 text-white hover:border-goldAccent border border-borderWarm/60">
-            With Notes (<span id="count-noted">0</span>)
-          </button>
+      <div class="bg-forest/18 backdrop-blur-[2px] border border-borderWarm/70 rounded-2xl p-4 mb-6 shadow-xl space-y-3.5">
+        <div class="flex flex-col md:flex-row gap-3.5 items-stretch md:items-center justify-between">
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="setFilter('all')" data-filter="all" class="filter-tab px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer bg-goldAccent text-ink" style="text-shadow: none;">
+              All Books (<span id="count-all">41</span>)
+            </button>
+            <button onclick="setFilter('unread')" data-filter="unread" class="filter-tab px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer bg-forestMid/20 text-white hover:border-goldAccent border border-borderWarm/60">
+              To Read (<span id="count-unread">41</span>)
+            </button>
+            <button onclick="setFilter('read')" data-filter="read" class="filter-tab px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer bg-forestMid/20 text-white hover:border-goldAccent border border-borderWarm/60">
+              Completed (<span id="count-read">0</span>)
+            </button>
+            <button onclick="setFilter('noted')" data-filter="noted" class="filter-tab px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer bg-forestMid/20 text-white hover:border-goldAccent border border-borderWarm/60">
+              With Notes (<span id="count-noted">0</span>)
+            </button>
+          </div>
+
+          <div class="relative w-full md:w-72">
+            <input type="text" id="search-input" oninput="renderBookList()" placeholder="Search title, author, or series..."
+                   class="w-full bg-forestMid/20 focus:bg-forestMid/40 text-white placeholder-white/80 border border-borderWarm/80 rounded-xl pl-9 pr-3.5 py-2 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-goldAccent transition" />
+            <svg class="w-4 h-4 text-white/90 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35" stroke-linecap="round"/>
+            </svg>
+          </div>
         </div>
 
-        <div class="relative w-full md:w-72">
-          <input type="text" id="search-input" oninput="renderBookList()" placeholder="Search title, author, or series..."
-                 class="w-full bg-forestMid/20 focus:bg-forestMid/40 text-white placeholder-white/80 border border-borderWarm/80 rounded-xl pl-9 pr-3.5 py-2 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-goldAccent transition" />
-          <svg class="w-4 h-4 text-white/90 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35" stroke-linecap="round"/>
-          </svg>
+        <!-- Author & Star Rating Filters -->
+        <div class="flex flex-wrap items-center gap-2.5 pt-3 border-t border-borderWarm/40">
+          <span class="text-xs font-display uppercase tracking-wider text-goldAccent font-bold mr-1">Filter By:</span>
+
+          <div class="flex items-center gap-1.5">
+            <label for="author-filter-select" class="sr-only">Filter by Author</label>
+            <select id="author-filter-select" onchange="setAuthorFilter(this.value)"
+                    class="bg-forestMid/30 hover:bg-forestMid/45 text-white border border-borderWarm/80 rounded-xl px-3 py-1.5 text-xs sm:text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-goldAccent cursor-pointer transition">
+              <option value="all" class="bg-forest text-white">All Authors</option>
+            </select>
+          </div>
+
+          <div class="flex items-center gap-1.5">
+            <label for="rating-filter-select" class="sr-only">Filter by Star Rating</label>
+            <select id="rating-filter-select" onchange="setRatingFilter(this.value)"
+                    class="bg-forestMid/30 hover:bg-forestMid/45 text-white border border-borderWarm/80 rounded-xl px-3 py-1.5 text-xs sm:text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-goldAccent cursor-pointer transition">
+              <option value="all" class="bg-forest text-white">All Star Ratings</option>
+              <option value="5" class="bg-forest text-white">★★★★★ (5 Stars)</option>
+              <option value="4" class="bg-forest text-white">★★★★☆ (4 Stars)</option>
+              <option value="3" class="bg-forest text-white">★★★☆☆ (3 Stars)</option>
+              <option value="2" class="bg-forest text-white">★★☆☆☆ (2 Stars)</option>
+              <option value="1" class="bg-forest text-white">★☆☆☆☆ (1 Star)</option>
+              <option value="unrated" class="bg-forest text-white">Unrated</option>
+            </select>
+          </div>
+
+          <button id="clear-filters-btn" type="button" onclick="resetAllFilters()"
+                  class="hidden px-3 py-1.5 rounded-xl bg-forestMid/30 hover:bg-forestMid/50 border border-goldAccent/80 text-goldAccent text-xs font-semibold transition cursor-pointer">
+            Reset Filters
+          </button>
         </div>
       </div>
 
@@ -659,11 +693,11 @@
     // =========================================================================
     const GITHUB_FIREBASE_CONFIG = {
       apiKey: "AIzaSyBYhGU8-bWRgny2VSdk3MeLoAUNkcpEcMQ",
-  authDomain: "woodruff-library.firebaseapp.com",
-  projectId: "woodruff-library",
-  storageBucket: "woodruff-library.firebasestorage.app",
-  messagingSenderId: "270510676464",
-  appId: "1:270510676464:web:e1f0bad8e286824cc36535"
+      authDomain: "woodruff-library.firebaseapp.com",
+      projectId: "woodruff-library",
+      storageBucket: "woodruff-library.firebasestorage.app",
+      messagingSenderId: "270510676464",
+      appId: "1:270510676464:web:e1f0bad8e286824cc36535"
     };
 
     // =========================================================================
@@ -735,385 +769,270 @@
       books: [],
       userData: {},
       filter: 'all',
+      selectedAuthor: 'all',
+      selectedRating: 'all',
       selectedYear: CURRENT_YEAR,
       activeBookId: null,
       currentView: 'list'
     };
 
     // Cloud Sync Runtime State
-    let cloudDb = null;
-    let cloudUser = null;
-    let cloudDocRef = null;
-    let cloudUnsubscribe = null;
-    let cloudSaveTimer = null;
+    let db = null;
+    let auth = null;
+    let firestoreUnsubscribe = null;
     let isCloudConnected = false;
-    let hasReceivedInitialSnapshot = false;
+    let hasLoadedInitialCloudSnapshot = false;
+    let lastUpdatedTimestamp = 0;
 
     function getSyncKey() {
       const raw = localStorage.getItem(SYNC_KEY_STORAGE) || 'woodruff-library';
-      const cleaned = raw.trim().toLowerCase().replace(/[^a-z0-9-_]/g, '-').replace(/-+/g, '-');
+      const cleaned = raw.trim().toLowerCase().replace(/[^a-z0-9-_]/g, '-');
       return cleaned || 'woodruff-library';
     }
 
-    function updateSyncStatusUI(status, detailText = '') {
+    function getActiveFirebaseConfig() {
+      // 1. Check hardcoded GitHub Pages config in HTML first so your personal Firebase project is always used
+      if (GITHUB_FIREBASE_CONFIG && GITHUB_FIREBASE_CONFIG.apiKey && GITHUB_FIREBASE_CONFIG.projectId) {
+        return { config: GITHUB_FIREBASE_CONFIG, source: 'github' };
+      }
+
+      // 2. Check Gemini Canvas environment config
+      if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+        try {
+          const parsed = typeof __firebase_config === 'string' ? JSON.parse(__firebase_config) : __firebase_config;
+          if (parsed && parsed.apiKey && parsed.projectId) {
+            return { config: parsed, source: 'canvas' };
+          }
+        } catch (e) {
+          console.warn('Invalid environment firebase config:', e);
+        }
+      }
+
+      // 3. Check user-saved config in localStorage
+      const savedRaw = localStorage.getItem(CLOUD_CONFIG_KEY);
+      if (savedRaw) {
+        try {
+          const parsed = JSON.parse(savedRaw);
+          if (parsed && parsed.apiKey && parsed.projectId) {
+            return { config: parsed, source: 'local' };
+          }
+        } catch (e) {
+          console.warn('Invalid saved firebase config:', e);
+        }
+      }
+
+      return null;
+    }
+
+    function updateCloudSyncBadge(status, labelText) {
       const dot = document.getElementById('cloud-sync-dot');
       const label = document.getElementById('cloud-sync-label');
       const footerNote = document.getElementById('footer-sync-note');
-      const modalDesc = document.getElementById('cloud-modal-status-desc');
 
-      if (!dot || !label) return;
-
-      if (status === 'connected') {
-        isCloudConnected = true;
-        dot.className = 'w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]';
-        label.textContent = 'Cloud Synced';
-        if (footerNote) {
-          footerNote.textContent = `Cloud Sync active (${getSyncKey()}) — your notes stay backed up across devices even if you clear browser cache.`;
+      if (label) label.textContent = labelText;
+      if (dot) {
+        dot.classList.remove('bg-emerald-400', 'bg-goldAccent', 'bg-amber-400', 'animate-pulse');
+        if (status === 'synced') {
+          dot.classList.add('bg-emerald-400');
+        } else if (status === 'connecting') {
+          dot.classList.add('bg-goldAccent', 'animate-pulse');
+        } else {
+          dot.classList.add('bg-amber-400');
         }
-        if (modalDesc && detailText) modalDesc.textContent = detailText;
-      } else if (status === 'syncing') {
-        dot.className = 'w-2 h-2 rounded-full bg-goldAccent animate-ping';
-        label.textContent = 'Syncing...';
-      } else {
+      }
+
+      if (footerNote) {
+        if (status === 'synced') {
+          footerNote.textContent = `Cloud Synced (${getSyncKey()}) — automatically backed up across devices.`;
+        } else {
+          footerNote.textContent = 'Saved locally in this browser. Click Cloud Sync Settings to enable cross-device cloud backup.';
+        }
+      }
+    }
+
+    function getCloudDocRef() {
+      if (!db) return null;
+      const syncKey = getSyncKey();
+      if (typeof __app_id !== 'undefined' && __app_id) {
+        return doc(db, 'artifacts', String(__app_id), 'public', 'data', 'woodruff_libraries', syncKey);
+      }
+      return doc(db, 'woodruff_libraries', syncKey);
+    }
+
+    async function initCloudSync() {
+      const resolved = getActiveFirebaseConfig();
+      if (!resolved) {
         isCloudConnected = false;
-        dot.className = 'w-2 h-2 rounded-full bg-amber-400';
-        label.textContent = 'Local Only · Setup Sync';
-        if (footerNote) {
-          footerNote.textContent = 'Currently saving in this browser only. Click "Cloud Sync Settings" to sync across devices.';
-        }
+        updateCloudSyncBadge('local', 'Local Only');
+        return;
       }
-    }
 
-    function parseFirebaseConfigInput(rawInput) {
-      if (!rawInput) return null;
-      const trimmed = rawInput.trim();
-      if (!trimmed) return null;
+      updateCloudSyncBadge('connecting', 'Connecting Sync...');
+
       try {
-        const direct = JSON.parse(trimmed);
-        if (direct && direct.projectId) return direct;
-      } catch (e) {
-        // Fallback: extract object literal from pasted JS snippet (`const firebaseConfig = { ... };`)
-        const match = trimmed.match(/\{[\s\S]*\}/);
-        if (match) {
-          try {
-            const jsonReady = match[0]
-              .replace(/([{,]\s*)([a-zA-Z0-9_]+)\s*:/g, '$1"$2":')
-              .replace(/'/g, '"')
-              .replace(/,\s*}/g, '}');
-            const parsed = JSON.parse(jsonReady);
-            if (parsed && parsed.projectId) return parsed;
-          } catch (err) {
-            return null;
-          }
+        if (firestoreUnsubscribe) {
+          firestoreUnsubscribe();
+          firestoreUnsubscribe = null;
         }
+
+        const existingApps = getApps();
+        for (const app of existingApps) {
+          await deleteApp(app);
+        }
+
+        const app = initializeApp(resolved.config, 'woodruff-library-app');
+        auth = getAuth(app);
+        db = getFirestore(app);
+
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token && resolved.source === 'canvas') {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(auth);
+        }
+
+        const docRef = getCloudDocRef();
+        if (!docRef) return;
+
+        firestoreUnsubscribe = onSnapshot(docRef, (snapshot) => {
+          isCloudConnected = true;
+          updateCloudSyncBadge('synced', 'Cloud Synced');
+
+          if (snapshot.exists()) {
+            const remote = snapshot.data();
+            const remoteUpdated = Number(remote.updatedAt) || 0;
+
+            if (!hasLoadedInitialCloudSnapshot || remoteUpdated > lastUpdatedTimestamp) {
+              hasLoadedInitialCloudSnapshot = true;
+              lastUpdatedTimestamp = remoteUpdated;
+
+              if (Array.isArray(remote.books) && remote.books.length > 0) {
+                const existingIds = new Set(remote.books.map(b => b.id));
+                const missingBuiltIns = INITIAL_BOOKS.filter(b => !existingIds.has(b.id));
+                state.books = [...remote.books, ...missingBuiltIns];
+              }
+              if (remote.userData && typeof remote.userData === 'object') {
+                state.userData = remote.userData;
+              }
+
+              saveLocalMirror();
+              refreshAllUI();
+            }
+          } else {
+            hasLoadedInitialCloudSnapshot = true;
+            pushToCloud();
+          }
+        }, (err) => {
+          console.error('Firestore snapshot error:', err);
+          isCloudConnected = false;
+          updateCloudSyncBadge('local', 'Sync Error (Local)');
+        });
+      } catch (err) {
+        console.error('Cloud sync initialization error:', err);
+        isCloudConnected = false;
+        updateCloudSyncBadge('local', 'Local Only');
       }
-      return null;
     }
 
-    function resolveActiveFirebaseConfig() {
-      // 1. Check built-in environment config first
-      if (typeof __firebase_config !== 'undefined' && __firebase_config) {
-        try {
-          const envCfg = typeof __firebase_config === 'string' ? JSON.parse(__firebase_config) : __firebase_config;
-          if (envCfg && envCfg.projectId) {
-            return { config: envCfg, source: 'environment' };
-          }
-        } catch (e) {
-          console.warn('Invalid __firebase_config:', e);
+    async function pushToCloud() {
+      if (!db || !auth || !auth.currentUser) return;
+      const docRef = getCloudDocRef();
+      if (!docRef) return;
+
+      try {
+        lastUpdatedTimestamp = Date.now();
+        await setDoc(docRef, {
+          books: state.books,
+          userData: state.userData,
+          updatedAt: lastUpdatedTimestamp
+        }, { merge: true });
+      } catch (err) {
+        console.error('Failed to push state to cloud:', err);
+      }
+    }
+
+    function loadLocalState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          const savedBooks = Array.isArray(parsed.books) ? parsed.books : [];
+          const existingIds = new Set(savedBooks.map(b => b.id));
+          const missingBuiltIns = INITIAL_BOOKS.filter(b => !existingIds.has(b.id));
+          state.books = savedBooks.length > 0 ? [...savedBooks, ...missingBuiltIns] : [...INITIAL_BOOKS];
+          state.userData = parsed.userData && typeof parsed.userData === 'object' ? parsed.userData : {};
+          lastUpdatedTimestamp = Number(parsed.updatedAt) || 0;
+        } else {
+          state.books = [...INITIAL_BOOKS];
+          state.userData = {};
         }
+      } catch (e) {
+        console.error('Error loading local state:', e);
+        state.books = [...INITIAL_BOOKS];
+        state.userData = {};
       }
-
-      // 2. Check user-saved config in browser storage
-      const savedRaw = localStorage.getItem(CLOUD_CONFIG_KEY);
-      if (savedRaw) {
-        const savedCfg = parseFirebaseConfigInput(savedRaw);
-        if (savedCfg && savedCfg.projectId) {
-          return { config: savedCfg, source: 'saved' };
-        }
-      }
-
-      // 3. Check inline GITHUB_FIREBASE_CONFIG constant
-      if (GITHUB_FIREBASE_CONFIG && GITHUB_FIREBASE_CONFIG.apiKey && GITHUB_FIREBASE_CONFIG.projectId) {
-        return { config: GITHUB_FIREBASE_CONFIG, source: 'inline' };
-      }
-
-      return null;
     }
 
     function saveLocalMirror() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify({
           books: state.books,
-          userData: state.userData
+          userData: state.userData,
+          updatedAt: lastUpdatedTimestamp
         }));
       } catch (e) {
-        console.warn('Could not persist local mirror:', e);
+        console.error('Error saving local mirror:', e);
       }
     }
 
-    function pushStateToCloud(immediate = false) {
-      if (!cloudDb || !cloudUser || !cloudDocRef) return;
-
-      const executeWrite = async () => {
-        try {
-          updateSyncStatusUI('syncing');
-          const customBooks = state.books.filter(b => b.id && b.id.startsWith('custom-'));
-          await setDoc(cloudDocRef, {
-            userData: state.userData,
-            customBooks: customBooks,
-            updatedAt: new Date().toISOString(),
-            updatedBy: cloudUser.uid
-          }, { merge: true });
-          updateSyncStatusUI('connected');
-        } catch (err) {
-          console.error('Firestore write failed:', err);
-          updateSyncStatusUI('offline');
-          showToast('Cloud sync failed — check connection or sync settings.');
-        }
-      };
-
-      clearTimeout(cloudSaveTimer);
-      if (immediate) {
-        executeWrite();
-      } else {
-        cloudSaveTimer = setTimeout(executeWrite, 450);
-      }
-    }
-
-    function saveState(immediateCloud = false) {
+    function saveState(syncRemote = false) {
+      lastUpdatedTimestamp = Date.now();
       saveLocalMirror();
-      pushStateToCloud(immediateCloud);
-    }
-
-    function mergeRemoteWithLocal(remoteData) {
-      const remoteUserData = (remoteData && typeof remoteData.userData === 'object') ? remoteData.userData : {};
-      const remoteCustomBooks = Array.isArray(remoteData && remoteData.customBooks) ? remoteData.customBooks : [];
-
-      // Merge books (keep all 41 initial books + any custom books from local or cloud)
-      const bookMap = new Map();
-      INITIAL_BOOKS.forEach(b => bookMap.set(b.id, b));
-      state.books.forEach(b => bookMap.set(b.id, b));
-      remoteCustomBooks.forEach(b => {
-        if (b && b.id) bookMap.set(b.id, b);
-      });
-      state.books = Array.from(bookMap.values());
-
-      // Merge per-book entries (prefer whichever entry has richer or more recent content)
-      const allIds = new Set([...Object.keys(state.userData), ...Object.keys(remoteUserData)]);
-      let localHadExtraData = false;
-
-      allIds.forEach(id => {
-        const localEntry = state.userData[id];
-        const remoteEntry = remoteUserData[id];
-
-        if (remoteEntry && !localEntry) {
-          state.userData[id] = { ...remoteEntry };
-        } else if (localEntry && !remoteEntry) {
-          localHadExtraData = true;
-        } else if (localEntry && remoteEntry) {
-          // If remote has notes/read state, adopt remote; if local has notes/read that remote lacks, preserve & push up
-          const localScore = (localEntry.read ? 2 : 0) + (localEntry.notes ? localEntry.notes.length : 0) + (localEntry.quote ? localEntry.quote.length : 0);
-          const remoteScore = (remoteEntry.read ? 2 : 0) + (remoteEntry.notes ? remoteEntry.notes.length : 0) + (remoteEntry.quote ? remoteEntry.quote.length : 0);
-          if (remoteScore >= localScore) {
-            state.userData[id] = { ...remoteEntry };
-          } else {
-            localHadExtraData = true;
-          }
-        }
-      });
-
-      saveLocalMirror();
-      refreshAllViews();
-
-      // If this was the first snapshot and local had existing progress not yet in Firestore, migrate it up
-      if (!hasReceivedInitialSnapshot && localHadExtraData) {
-        hasReceivedInitialSnapshot = true;
-        pushStateToCloud(true);
-      } else {
-        hasReceivedInitialSnapshot = true;
+      if (syncRemote) {
+        pushToCloud();
       }
-    }
-
-    async function initCloudSync() {
-      const resolved = resolveActiveFirebaseConfig();
-      const standaloneSection = document.getElementById('standalone-config-section');
-      const syncKeyInput = document.getElementById('sync-key-input');
-      const configTextarea = document.getElementById('firebase-config-textarea');
-
-      if (syncKeyInput) syncKeyInput.value = getSyncKey();
-      if (configTextarea) {
-        configTextarea.value = localStorage.getItem(CLOUD_CONFIG_KEY) || '';
-      }
-
-      if (!resolved) {
-        updateSyncStatusUI('offline');
-        return;
-      }
-
-      if (standaloneSection && resolved.source === 'environment') {
-        standaloneSection.classList.add('hidden');
-      }
-
-      try {
-        if (cloudUnsubscribe) {
-          cloudUnsubscribe();
-          cloudUnsubscribe = null;
-        }
-
-        // Re-use or re-initialize Firebase app cleanly
-        const existingApps = getApps();
-        for (const existing of existingApps) {
-          await deleteApp(existing);
-        }
-
-        const app = initializeApp(resolved.config);
-        const auth = getAuth(app);
-        cloudDb = getFirestore(app);
-
-        // RULE 3: Authenticate BEFORE any Firestore queries/listeners
-        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-          await signInWithCustomToken(auth, __initial_auth_token);
-        } else {
-          await signInAnonymously(auth);
-        }
-
-        cloudUser = auth.currentUser;
-        if (!cloudUser) {
-          updateSyncStatusUI('offline');
-          return;
-        }
-
-        const syncKey = getSyncKey();
-        if (resolved.source === 'environment') {
-          const appId = typeof __app_id !== 'undefined' ? __app_id : 'woodruff-library';
-          // RULE 1: Strict path structure for shared public data
-          cloudDocRef = doc(cloudDb, 'artifacts', appId, 'public', 'data', 'libraries', syncKey);
-        } else {
-          cloudDocRef = doc(cloudDb, 'woodruff_libraries', syncKey);
-        }
-
-        hasReceivedInitialSnapshot = false;
-        cloudUnsubscribe = onSnapshot(
-          cloudDocRef,
-          (snap) => {
-            updateSyncStatusUI(
-              'connected',
-              `Connected! All checkmarks, quotes, and notes are automatically synced under key "${syncKey}".`
-            );
-            if (snap.exists()) {
-              mergeRemoteWithLocal(snap.data());
-            } else {
-              hasReceivedInitialSnapshot = true;
-              pushStateToCloud(true);
-            }
-          },
-          (error) => {
-            console.error('Firestore snapshot error:', error);
-            updateSyncStatusUI('offline');
-          }
-        );
-      } catch (err) {
-        console.error('Firebase initialization failed:', err);
-        updateSyncStatusUI('offline');
-      }
-    }
-
-    function openCloudSyncModal() {
-      const modal = document.getElementById('cloud-sync-modal');
-      const syncKeyInput = document.getElementById('sync-key-input');
-      const configTextarea = document.getElementById('firebase-config-textarea');
-      if (syncKeyInput) syncKeyInput.value = getSyncKey();
-      if (configTextarea) configTextarea.value = localStorage.getItem(CLOUD_CONFIG_KEY) || '';
-      if (modal) {
-        modal.classList.remove('hidden');
-        modal.classList.add('flex');
-      }
-    }
-
-    function closeCloudSyncModal() {
-      const modal = document.getElementById('cloud-sync-modal');
-      if (modal) {
-        modal.classList.add('hidden');
-        modal.classList.remove('flex');
-      }
-    }
-
-    async function saveCloudSyncSettings(event) {
-      event.preventDefault();
-      const syncKeyInput = document.getElementById('sync-key-input');
-      const configTextarea = document.getElementById('firebase-config-textarea');
-
-      if (syncKeyInput && syncKeyInput.value.trim()) {
-        localStorage.setItem(SYNC_KEY_STORAGE, syncKeyInput.value.trim());
-      }
-
-      if (configTextarea && !document.getElementById('standalone-config-section').classList.contains('hidden')) {
-        const raw = configTextarea.value.trim();
-        if (raw) {
-          const parsed = parseFirebaseConfigInput(raw);
-          if (!parsed || !parsed.projectId) {
-            showToast('Could not read config — please paste valid Firebase JSON/config.');
-            return;
-          }
-          localStorage.setItem(CLOUD_CONFIG_KEY, JSON.stringify(parsed, null, 2));
-        }
-      }
-
-      closeCloudSyncModal();
-      showToast('Connecting to Cloud Sync...');
-      await initCloudSync();
-    }
-
-    function forcePushCloudSync() {
-      if (!isCloudConnected) {
-        showToast('Connect Cloud Sync first using the settings form.');
-        return;
-      }
-      pushStateToCloud(true);
-      showToast('Synced your library to the cloud!');
     }
 
     // =========================================================================
-    // 3. SHIRE BACKGROUND UPLOAD & RESTORE HANDLERS
+    // 3. CUSTOM SHIRE BACKGROUND IMAGE HANDLERS
     // =========================================================================
+    const PERMANENT_SHIRE_BG = 'Gemini_Generated_Image_42zrez42zrez42zr.jpg';
+
     function applySavedCustomBg() {
       const savedBg = localStorage.getItem(CUSTOM_BG_KEY);
       const bgLayer = document.getElementById('shire-bg-layer');
       const defaultSvg = document.getElementById('default-shire-svg');
       const resetBtn = document.getElementById('reset-bg-btn');
 
-      if (!bgLayer) return;
-
-      if (savedBg) {
-        bgLayer.style.backgroundImage = `url('${savedBg}')`;
+      if (savedBg && bgLayer) {
+        bgLayer.style.backgroundImage = `url("${savedBg}")`;
         if (defaultSvg) defaultSvg.style.display = 'none';
         if (resetBtn) resetBtn.classList.remove('hidden');
-      } else {
-        const testImg = new Image();
-        testImg.onload = function () {
-          bgLayer.style.backgroundImage = "url('shire-bg.jpg')";
-          if (defaultSvg) defaultSvg.style.display = 'none';
-        };
-        testImg.onerror = function () {
-          bgLayer.style.backgroundImage = 'none';
-          if (defaultSvg) defaultSvg.style.display = 'block';
-        };
-        testImg.src = 'shire-bg.jpg';
+      } else if (bgLayer) {
+        bgLayer.style.backgroundImage = `url("${PERMANENT_SHIRE_BG}")`;
         if (resetBtn) resetBtn.classList.add('hidden');
       }
     }
 
     function handleCustomBgUpload(event) {
-      const file = event && event.target && event.target.files ? event.target.files[0] : null;
+      const file = event.target.files && event.target.files[0];
       if (!file) return;
+
       const reader = new FileReader();
-      reader.onload = function (e) {
+      reader.onload = function(e) {
+        const dataUrl = e.target.result;
         try {
-          localStorage.setItem(CUSTOM_BG_KEY, e.target.result);
+          localStorage.setItem(CUSTOM_BG_KEY, dataUrl);
           applySavedCustomBg();
-          showToast('Shire background image updated!');
+          showToast('Custom Shire background applied!');
         } catch (err) {
-          showToast('Image is too large for browser storage. Try a compressed JPG.');
+          // If image exceeds localStorage quota, still apply for current session
+          const bgLayer = document.getElementById('shire-bg-layer');
+          const defaultSvg = document.getElementById('default-shire-svg');
+          const resetBtn = document.getElementById('reset-bg-btn');
+          if (bgLayer) bgLayer.style.backgroundImage = `url("${dataUrl}")`;
+          if (defaultSvg) defaultSvg.style.display = 'none';
+          if (resetBtn) resetBtn.classList.remove('hidden');
+          showToast('Background applied for this session!');
         }
       };
       reader.readAsDataURL(file);
@@ -1128,7 +1047,7 @@
     }
 
     // =========================================================================
-    // 4. HELPERS (Escaping, ThriftBooks URL, Cover Rendering, Toast)
+    // 4. HELPERS (ESCAPING, COVERS, THRIFTBOOKS URLS, TOAST)
     // =========================================================================
     function escapeHTML(str) {
       if (str === null || str === undefined) return '';
@@ -1141,50 +1060,48 @@
     }
 
     function getThriftBooksUrl(book) {
-      const query = `${book.title} ${book.author}`.trim();
-      return `https://www.thriftbooks.com/browse/?b.search=${encodeURIComponent(query)}`;
+      const query = encodeURIComponent(`${book.title} ${book.author}`);
+      return `https://www.thriftbooks.com/browse/?b.search=${query}`;
     }
 
     function getCoverHTML(book, size = 'sm') {
       const bg = book.color || '#163322';
-      const titleSize = size === 'lg' ? 'text-xs' : 'text-[9px]';
-      const coverUrl = book.isbn
-        ? `https://covers.openlibrary.org/b/isbn/${encodeURIComponent(book.isbn)}-M.jpg?default=false`
-        : '';
-
-      const fallbackSpine = `
-        <div class="w-full h-full flex flex-col justify-between p-1.5 text-center select-none border-l-4 border-black/30"
-             style="background: linear-gradient(135deg, ${bg} 0%, #0E2116 100%);">
-          <div class="w-full h-0.5 bg-goldAccent/60 rounded"></div>
-          <span class="font-serif font-bold text-ivoryField leading-tight line-clamp-3 ${titleSize}">${escapeHTML(book.title)}</span>
-          <div class="w-full h-0.5 bg-goldAccent/60 rounded"></div>
-        </div>
-      `;
-
-      if (!coverUrl) return fallbackSpine;
+      const titleClass = size === 'lg' ? 'text-xs leading-tight px-2' : 'text-[8px] leading-[1.15] px-1';
+      const authorClass = size === 'lg' ? 'text-[10px] px-2 mt-1' : 'text-[6.5px] px-1 mt-0.5';
+      const coverUrl = book.isbn ? `https://covers.openlibrary.org/b/isbn/${encodeURIComponent(book.isbn)}-M.jpg?default=false` : '';
 
       return `
-        <div class="relative w-full h-full bg-forestMid">
-          ${fallbackSpine}
-          <img src="${coverUrl}"
-               alt="${escapeHTML(book.title)} cover"
-               loading="lazy"
-               onload="if(this.naturalWidth <= 1){ this.style.display='none'; }"
-               onerror="this.style.display='none';"
-               class="absolute inset-0 w-full h-full object-cover" />
+        <div class="w-full h-full relative flex flex-col items-center justify-center text-center select-none overflow-hidden"
+             style="background: linear-gradient(145deg, ${bg} 0%, #0E2116 100%);">
+          <div class="absolute inset-y-0 left-0 w-1.5 bg-black/30"></div>
+          <div class="font-display font-bold text-goldAccent line-clamp-3 ${titleClass}" style="text-shadow: 0 1px 2px rgba(0,0,0,0.85);">
+            ${escapeHTML(book.title)}
+          </div>
+          <div class="font-sans text-white/85 truncate max-w-full ${authorClass}">
+            ${escapeHTML(book.author)}
+          </div>
+          ${coverUrl ? `
+            <img src="${coverUrl}"
+                 alt="${escapeHTML(book.title)} cover"
+                 loading="lazy"
+                 onerror="this.remove()"
+                 class="absolute inset-0 w-full h-full object-cover" />
+          ` : ''}
         </div>
       `;
     }
 
     let toastTimer = null;
-    function showToast(msg) {
+    function showToast(message) {
       const banner = document.getElementById('toast-banner');
-      const label = document.getElementById('toast-message');
-      if (!banner || !label) return;
-      label.textContent = msg;
+      const text = document.getElementById('toast-message');
+      if (!banner || !text) return;
+
+      text.textContent = message;
       banner.classList.remove('hidden');
       banner.classList.add('flex');
-      clearTimeout(toastTimer);
+
+      if (toastTimer) clearTimeout(toastTimer);
       toastTimer = setTimeout(() => {
         banner.classList.add('hidden');
         banner.classList.remove('flex');
@@ -1192,65 +1109,61 @@
     }
 
     // =========================================================================
-    // 5. PROGRESS, YEARLY COUNTS & FAVORITE QUOTES TICKER
+    // 5. PROGRESS, YEAR COUNTER, QUOTES TICKER & AUTHOR OPTIONS
     // =========================================================================
-    function getYearFromEntry(entry) {
-      if (!entry || !entry.read) return null;
-      if (entry.dateFinished && /^\d{4}/.test(entry.dateFinished)) {
-        return entry.dateFinished.slice(0, 4);
-      }
-      return CURRENT_YEAR;
-    }
-
     function updateProgressAndYearControls() {
       const totalBooks = state.books.length;
       let totalRead = 0;
       let notedCount = 0;
-      const yearSet = new Set([CURRENT_YEAR]);
+      const yearsSet = new Set([CURRENT_YEAR]);
 
       state.books.forEach(book => {
         const entry = state.userData[book.id] || {};
         if (entry.read) {
           totalRead++;
-          const yr = getYearFromEntry(entry);
-          if (yr) yearSet.add(yr);
+          if (entry.dateFinished && entry.dateFinished.length >= 4) {
+            yearsSet.add(entry.dateFinished.slice(0, 4));
+          }
         }
         if ((entry.notes && entry.notes.trim()) || (entry.quote && entry.quote.trim()) || (entry.headline && entry.headline.trim())) {
           notedCount++;
         }
       });
 
-      const years = Array.from(yearSet).sort((a, b) => Number(b) - Number(a));
-      if (!years.includes(state.selectedYear)) {
-        state.selectedYear = years[0] || CURRENT_YEAR;
+      const sortedYears = Array.from(yearsSet).sort((a, b) => b.localeCompare(a));
+      if (!yearsSet.has(state.selectedYear)) {
+        state.selectedYear = CURRENT_YEAR;
       }
 
       const yearSelect = document.getElementById('progress-year-select');
       if (yearSelect) {
-        yearSelect.innerHTML = years
-          .map(y => `<option value="${y}" ${y === state.selectedYear ? 'selected' : ''}>${y}</option>`)
-          .join('');
+        yearSelect.innerHTML = sortedYears.map(yr =>
+          `<option value="${yr}" class="bg-forest text-white" ${yr === state.selectedYear ? 'selected' : ''}>${yr}</option>`
+        ).join('');
       }
 
       let yearlyRead = 0;
       state.books.forEach(book => {
         const entry = state.userData[book.id] || {};
-        if (entry.read && getYearFromEntry(entry) === state.selectedYear) {
-          yearlyRead++;
+        if (entry.read) {
+          const yr = entry.dateFinished && entry.dateFinished.length >= 4 ? entry.dateFinished.slice(0, 4) : CURRENT_YEAR;
+          if (yr === state.selectedYear) {
+            yearlyRead++;
+          }
         }
       });
 
       const yearlyCountEl = document.getElementById('yearly-read-count');
       const yearlyLabelEl = document.getElementById('yearly-read-label');
       const overallLabelEl = document.getElementById('overall-progress-label');
-      const barFillEl = document.getElementById('progress-bar-fill');
+      const progressBarEl = document.getElementById('progress-bar-fill');
 
       if (yearlyCountEl) yearlyCountEl.textContent = yearlyRead;
       if (yearlyLabelEl) yearlyLabelEl.textContent = `${yearlyRead === 1 ? 'book' : 'books'} in ${state.selectedYear}`;
       if (overallLabelEl) overallLabelEl.textContent = `${totalRead} / ${totalBooks} total`;
-      if (barFillEl) {
+      if (progressBarEl) {
         const pct = totalBooks > 0 ? Math.round((totalRead / totalBooks) * 100) : 0;
-        barFillEl.style.width = `${pct}%`;
+        progressBarEl.style.width = `${pct}%`;
       }
 
       const countAll = document.getElementById('count-all');
@@ -1264,6 +1177,35 @@
       if (countRead) countRead.textContent = totalRead;
       if (countNoted) countNoted.textContent = notedCount;
       if (journalBadge) journalBadge.textContent = notedCount;
+
+      populateAuthorFilterOptions();
+    }
+
+    function populateAuthorFilterOptions() {
+      const authorSelect = document.getElementById('author-filter-select');
+      if (!authorSelect) return;
+
+      const authorCounts = new Map();
+      state.books.forEach(book => {
+        const name = (book.author || '').trim();
+        if (name) {
+          authorCounts.set(name, (authorCounts.get(name) || 0) + 1);
+        }
+      });
+
+      const authors = Array.from(authorCounts.keys()).sort((a, b) => a.localeCompare(b));
+      if (state.selectedAuthor !== 'all' && !authorCounts.has(state.selectedAuthor)) {
+        state.selectedAuthor = 'all';
+      }
+
+      authorSelect.innerHTML = [
+        `<option value="all" class="bg-forest text-white">All Authors (${authors.length})</option>`,
+        ...authors.map(author => {
+          const count = authorCounts.get(author);
+          const selectedAttr = state.selectedAuthor === author ? 'selected' : '';
+          return `<option value="${escapeHTML(author)}" class="bg-forest text-white" ${selectedAttr}>${escapeHTML(author)} (${count})</option>`;
+        })
+      ].join('');
     }
 
     function handleYearChange(year) {
@@ -1276,75 +1218,50 @@
       const countEl = document.getElementById('quotes-feed-count');
       if (!container) return;
 
-      const completedQuotes = [];
-      state.books.forEach(book => {
-        const entry = state.userData[book.id];
-        if (entry && entry.read && entry.quote && entry.quote.trim().length > 0) {
-          completedQuotes.push({
-            bookId: book.id,
-            title: book.title,
-            author: book.author,
-            quote: entry.quote.trim()
-          });
-        }
-      });
+      const quotes = state.books
+        .map(book => ({ book, entry: state.userData[book.id] || {} }))
+        .filter(({ entry }) => entry.read && entry.quote && entry.quote.trim().length > 0);
 
       if (countEl) {
-        countEl.textContent = `${completedQuotes.length} ${completedQuotes.length === 1 ? 'quote' : 'quotes'} saved`;
+        countEl.textContent = `${quotes.length} ${quotes.length === 1 ? 'quote' : 'quotes'} saved`;
       }
 
-      if (completedQuotes.length === 0) {
+      if (quotes.length === 0) {
         container.innerHTML = `
-          <p class="font-serif italic text-white/90 text-base">
-            Check off a book you've finished and save a favorite passage in its notes to see your quotes scroll here.
+          <p class="font-serif italic text-base sm:text-lg text-white/90">
+            Mark a book as completed and save a favorite passage inside its notes to display your quotes here.
           </p>
         `;
         return;
       }
 
-      const makeQuotePill = (item) => `
-        <button type="button"
-                onclick="openReflection('${item.bookId}')"
-                title="Open journal notes for ${escapeHTML(item.title)}"
-                class="inline-flex items-center gap-3 px-4 py-2 mr-4 rounded-xl bg-forestMid/20 border border-borderWarm/70 hover:border-goldAccent text-left transition cursor-pointer shrink-0 max-w-xl">
-          <span class="font-serif italic text-white text-base leading-snug line-clamp-2">“${escapeHTML(item.quote)}”</span>
-          <span class="text-xs font-display uppercase tracking-wider text-white font-semibold shrink-0">— ${escapeHTML(item.title)}</span>
+      const itemsHTML = quotes.map(({ book, entry }) => `
+        <button type="button" onclick="openReflection('${book.id}')"
+                class="inline-flex items-center gap-2.5 text-left pr-10 hover:text-goldAccent transition cursor-pointer">
+          <span class="font-serif italic text-base sm:text-lg text-white">“${escapeHTML(entry.quote.trim())}”</span>
+          <span class="text-xs font-display uppercase tracking-wider text-goldAccent font-bold shrink-0">— ${escapeHTML(book.title)}</span>
         </button>
-      `;
+      `).join('');
 
-      if (completedQuotes.length === 1) {
-        container.innerHTML = `<div class="w-full overflow-x-auto">${makeQuotePill(completedQuotes[0])}</div>`;
-        return;
-      }
-
-      const singlePassHTML = completedQuotes.map(makeQuotePill).join('');
-      container.innerHTML = `
-        <div class="quote-marquee-wrap w-full overflow-hidden">
-          <div class="quote-marquee-track">
-            ${singlePassHTML}
-            ${singlePassHTML}
+      if (quotes.length === 1) {
+        container.innerHTML = `<div class="overflow-hidden">${itemsHTML}</div>`;
+      } else {
+        container.innerHTML = `
+          <div class="quote-marquee-wrap w-full overflow-hidden">
+            <div class="quote-marquee-track">
+              ${itemsHTML}${itemsHTML}
+            </div>
           </div>
-        </div>
-      `;
-    }
-
-    function refreshAllViews() {
-      updateProgressAndYearControls();
-      renderQuotesTicker();
-      if (state.currentView === 'list') {
-        renderBookList();
-      } else if (state.currentView === 'blog') {
-        renderBlogFeed();
+        `;
       }
     }
 
     // =========================================================================
     // 6. READING LIST VIEW & ACTIONS
     // =========================================================================
-    function setFilter(filterName) {
-      state.filter = filterName;
+    function syncFilterTabStyles() {
       document.querySelectorAll('.filter-tab').forEach(btn => {
-        const isActive = btn.getAttribute('data-filter') === filterName;
+        const isActive = btn.getAttribute('data-filter') === state.filter;
         if (isActive) {
           btn.className = 'filter-tab px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer bg-goldAccent text-ink';
           btn.style.textShadow = 'none';
@@ -1353,48 +1270,109 @@
           btn.style.textShadow = '';
         }
       });
+    }
+
+    function setFilter(filterName) {
+      state.filter = filterName;
+      syncFilterTabStyles();
+      renderBookList();
+    }
+
+    function setAuthorFilter(authorValue) {
+      state.selectedAuthor = authorValue || 'all';
+      renderBookList();
+    }
+
+    function setRatingFilter(ratingValue) {
+      state.selectedRating = ratingValue || 'all';
+      renderBookList();
+    }
+
+    function resetAllFilters() {
+      state.filter = 'all';
+      state.selectedAuthor = 'all';
+      state.selectedRating = 'all';
+
+      const searchInput = document.getElementById('search-input');
+      const authorSelect = document.getElementById('author-filter-select');
+      const ratingSelect = document.getElementById('rating-filter-select');
+
+      if (searchInput) searchInput.value = '';
+      if (authorSelect) authorSelect.value = 'all';
+      if (ratingSelect) ratingSelect.value = 'all';
+
+      syncFilterTabStyles();
       renderBookList();
     }
 
     function toggleRead(bookId) {
-      const current = state.userData[bookId] || {};
-      const nextRead = !current.read;
+      const existing = state.userData[bookId] || {};
+      const nextRead = !existing.read;
       const today = new Date().toISOString().split('T')[0];
 
       state.userData[bookId] = {
-        ...current,
+        ...existing,
         read: nextRead,
-        dateFinished: nextRead ? (current.dateFinished || today) : current.dateFinished
+        dateFinished: nextRead ? (existing.dateFinished || today) : existing.dateFinished
       };
+
       if (nextRead && state.userData[bookId].dateFinished) {
         state.selectedYear = state.userData[bookId].dateFinished.slice(0, 4);
       }
-      saveState();
+
+      saveState(true);
       updateProgressAndYearControls();
       renderQuotesTicker();
       renderBookList();
 
       const book = state.books.find(b => b.id === bookId);
       if (book) {
-        showToast(nextRead ? `Marked "${book.title}" as completed!` : `Marked "${book.title}" as unread.`);
+        showToast(nextRead ? `Completed "${book.title}"!` : `Marked "${book.title}" as unread.`);
       }
     }
 
     function renderBookList() {
       const container = document.getElementById('book-list-container');
       const searchInput = document.getElementById('search-input');
+      const clearBtn = document.getElementById('clear-filters-btn');
       if (!container) return;
 
       const query = searchInput ? searchInput.value.trim().toLowerCase() : '';
+      const hasActiveFilters =
+        state.filter !== 'all' ||
+        state.selectedAuthor !== 'all' ||
+        state.selectedRating !== 'all' ||
+        query.length > 0;
+
+      if (clearBtn) {
+        if (hasActiveFilters) {
+          clearBtn.classList.remove('hidden');
+        } else {
+          clearBtn.classList.add('hidden');
+        }
+      }
 
       const filtered = state.books.filter(book => {
         const entry = state.userData[book.id] || {};
         const isRead = Boolean(entry.read);
         const hasNotes = Boolean((entry.notes && entry.notes.trim()) || (entry.quote && entry.quote.trim()) || (entry.headline && entry.headline.trim()));
+        const bookRating = Number(entry.rating) || 0;
 
         if (state.filter === 'read' && !isRead) return false;
         if (state.filter === 'unread' && isRead) return false;
         if (state.filter === 'noted' && !hasNotes) return false;
+
+        if (state.selectedAuthor !== 'all' && book.author !== state.selectedAuthor) {
+          return false;
+        }
+
+        if (state.selectedRating !== 'all') {
+          if (state.selectedRating === 'unrated') {
+            if (bookRating > 0) return false;
+          } else if (bookRating !== Number(state.selectedRating)) {
+            return false;
+          }
+        }
 
         if (query) {
           const hay = `${book.title} ${book.author} ${book.series || ''}`.toLowerCase();
@@ -1407,7 +1385,10 @@
         container.innerHTML = `
           <div class="bg-forest/18 backdrop-blur-[2px] border border-borderWarm/70 rounded-2xl p-8 text-center text-white shadow-xl">
             <p class="font-display text-lg font-bold text-white">No matching volumes found</p>
-            <p class="text-sm text-white/95 mt-1">Try clearing your search or switching filter tabs.</p>
+            <p class="text-sm text-white/95 mt-1">Try adjusting your author, star rating, or status filters.</p>
+            <button type="button" onclick="resetAllFilters()" class="mt-4 px-4 py-2 rounded-xl bg-goldAccent text-ink text-xs sm:text-sm font-bold hover:brightness-105 cursor-pointer" style="text-shadow: none;">
+              Reset All Filters
+            </button>
           </div>
         `;
         return;
@@ -1417,6 +1398,8 @@
         const entry = state.userData[book.id] || {};
         const isRead = Boolean(entry.read);
         const hasNotes = Boolean((entry.notes && entry.notes.trim()) || (entry.quote && entry.quote.trim()) || (entry.headline && entry.headline.trim()));
+        const rating = Number(entry.rating) || 0;
+        const starsDisplay = rating > 0 ? '★'.repeat(rating) + '☆'.repeat(5 - rating) : '';
         const thriftUrl = getThriftBooksUrl(book);
 
         return `
@@ -1446,6 +1429,7 @@
                     ${escapeHTML(book.title)}
                   </button>
                   ${isRead ? `<span class="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-forestMid/25 text-white border border-goldAccent/85">Read${entry.dateFinished ? ' · ' + escapeHTML(entry.dateFinished) : ''}</span>` : ''}
+                  ${starsDisplay ? `<span class="text-xs font-bold px-2 py-0.5 rounded-full bg-forestMid/30 text-goldAccent border border-goldAccent/60" title="${rating} out of 5 stars">${starsDisplay}</span>` : ''}
                   ${hasNotes ? `<span class="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-forestMid/25 text-white border border-white/60">Notes Saved</span>` : ''}
                 </div>
                 <p class="text-xs sm:text-sm text-white/95 font-medium mt-0.5">
@@ -1748,7 +1732,7 @@
     }
 
     // =========================================================================
-    // 9. ADD NEW BOOK MODAL, SEAL MODAL & MARKDOWN EXPORT
+    // 9. ADD NEW BOOK MODAL, SEAL MODAL, CLOUD SYNC MODAL & MARKDOWN EXPORT
     // =========================================================================
     function openAddBookModal() {
       const modal = document.getElementById('add-book-modal');
@@ -1782,6 +1766,121 @@
       if (modal) {
         modal.classList.add('hidden');
         modal.classList.remove('flex');
+      }
+    }
+
+    function openCloudSyncModal() {
+      const modal = document.getElementById('cloud-sync-modal');
+      const keyInput = document.getElementById('sync-key-input');
+      const configTextarea = document.getElementById('firebase-config-textarea');
+      const statusDesc = document.getElementById('cloud-modal-status-desc');
+
+      if (keyInput) keyInput.value = getSyncKey();
+      if (configTextarea) {
+        const savedRaw = localStorage.getItem(CLOUD_CONFIG_KEY);
+        if (savedRaw) {
+          try {
+            configTextarea.value = JSON.stringify(JSON.parse(savedRaw), null, 2);
+          } catch (e) {
+            configTextarea.value = savedRaw;
+          }
+        } else if (GITHUB_FIREBASE_CONFIG.apiKey) {
+          configTextarea.value = JSON.stringify(GITHUB_FIREBASE_CONFIG, null, 2);
+        } else {
+          configTextarea.value = '';
+        }
+      }
+
+      if (statusDesc) {
+        if (isCloudConnected) {
+          statusDesc.innerHTML = `<span class="text-emerald-300 font-bold">Status: Connected & Synced</span> under key <code class="text-goldAccent">${escapeHTML(getSyncKey())}</code>. Use the same Family Sync Key on any device to keep your library in sync.`;
+        } else {
+          statusDesc.textContent = 'Keep your checkmarks, quotes, and journal notes backed up in the cloud and synced across your phone and computer—even if you clear your browser cache.';
+        }
+      }
+
+      if (modal) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+    }
+
+    function closeCloudSyncModal() {
+      const modal = document.getElementById('cloud-sync-modal');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
+    function parseFlexibleConfigInput(rawText) {
+      const trimmed = (rawText || '').trim();
+      if (!trimmed) return null;
+
+      // Try direct JSON parse first
+      try {
+        return JSON.parse(trimmed);
+      } catch (_) {}
+
+      // Extract object literal from pasted JS snippet like `const firebaseConfig = { ... };`
+      const firstBrace = trimmed.indexOf('{');
+      const lastBrace = trimmed.lastIndexOf('}');
+      if (firstBrace !== -1 && lastBrace > firstBrace) {
+        const objStr = trimmed.slice(firstBrace, lastBrace + 1);
+        const jsonified = objStr
+          .replace(/\/\*[\s\S]*?\*\/|\/\/.*/g, '')
+          .replace(/([{,]\s*)([a-zA-Z0-9_$]+)\s*:/g, '$1"$2":')
+          .replace(/'/g, '"')
+          .replace(/,\s*}/g, '}');
+        return JSON.parse(jsonified);
+      }
+
+      throw new Error('Could not parse config');
+    }
+
+    async function saveCloudSyncSettings(event) {
+      event.preventDefault();
+      const keyInput = document.getElementById('sync-key-input');
+      const configTextarea = document.getElementById('firebase-config-textarea');
+
+      if (keyInput && keyInput.value.trim()) {
+        localStorage.setItem(SYNC_KEY_STORAGE, keyInput.value.trim());
+      }
+
+      if (configTextarea) {
+        const rawConfig = configTextarea.value.trim();
+        if (rawConfig) {
+          try {
+            const parsed = parseFlexibleConfigInput(rawConfig);
+            if (!parsed || !parsed.apiKey || !parsed.projectId) {
+              showToast('Config needs at least "apiKey" and "projectId".');
+              return;
+            }
+            localStorage.setItem(CLOUD_CONFIG_KEY, JSON.stringify(parsed));
+          } catch (err) {
+            showToast('Invalid Firebase config format. Check your snippet and try again.');
+            return;
+          }
+        } else {
+          localStorage.removeItem(CLOUD_CONFIG_KEY);
+        }
+      }
+
+      hasLoadedInitialCloudSnapshot = false;
+      closeCloudSyncModal();
+      await initCloudSync();
+      showToast(isCloudConnected ? 'Connected to Cloud Sync!' : 'Sync settings saved.');
+    }
+
+    async function forcePushCloudSync() {
+      if (!isCloudConnected) {
+        await initCloudSync();
+      }
+      if (isCloudConnected) {
+        await pushToCloud();
+        showToast('Library synced to cloud!');
+      } else {
+        showToast('Not connected yet — add your Firebase config first.');
       }
     }
 
@@ -1842,27 +1941,43 @@
       showToast('Exported woodruff-library-journal.md!');
     }
 
+    function refreshAllUI() {
+      updateProgressAndYearControls();
+      renderQuotesTicker();
+      if (state.currentView === 'reflection' && state.activeBookId) {
+        openReflection(state.activeBookId);
+      } else if (state.currentView === 'blog') {
+        renderBlogFeed();
+      } else {
+        renderBookList();
+      }
+    }
+
     // Expose all interactive functions on window for inline HTML handlers inside ES module
     Object.assign(window, {
       switchView,
       setFilter,
+      setAuthorFilter,
+      setRatingFilter,
+      resetAllFilters,
       toggleRead,
       openReflection,
       setReflectionRating,
       saveReflection,
       handleYearChange,
+      renderBookList,
       openAddBookModal,
       closeAddBookModal,
       addNewBook,
       openSealModal,
       closeSealModal,
-      exportMarkdown,
-      handleCustomBgUpload,
-      resetCustomBg,
       openCloudSyncModal,
       closeCloudSyncModal,
       saveCloudSyncSettings,
-      forcePushCloudSync
+      forcePushCloudSync,
+      handleCustomBgUpload,
+      resetCustomBg,
+      exportMarkdown
     });
 
     // =========================================================================
@@ -1870,27 +1985,10 @@
     // =========================================================================
     function init() {
       applySavedCustomBg();
-
-      const saved = localStorage.getItem(STORAGE_KEY);
-      if (saved) {
-        try {
-          const parsed = JSON.parse(saved);
-          state.books = Array.isArray(parsed.books) && parsed.books.length > 0 ? parsed.books : [...INITIAL_BOOKS];
-          state.userData = parsed.userData && typeof parsed.userData === 'object' ? parsed.userData : {};
-        } catch (e) {
-          state.books = [...INITIAL_BOOKS];
-          state.userData = {};
-        }
-      } else {
-        state.books = [...INITIAL_BOOKS];
-        state.userData = {};
-      }
-
+      loadLocalState();
       updateProgressAndYearControls();
       renderQuotesTicker();
       renderBookList();
-
-      // Connect automatic cloud sync
       initCloudSync();
     }
 
